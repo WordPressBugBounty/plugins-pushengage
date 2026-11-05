@@ -211,24 +211,36 @@ class NotificationHandler {
 				$send_customer_notification = self::send_notification_to_users( (array) $customer_hashes, $customer_notification_data );
 
 				if ( is_wp_error( $send_customer_notification ) ) {
-					// if called from AJAX, return error message.
-					if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
+					// Only end the request for our own order action. Status hooks also
+					// fire inside WooCommerce's AJAX checkout after payment, where exiting
+					// would hide the order confirmation from a charged customer.
+					if ( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_REQUEST['action'] ) && 'pe_woocommerce_order_action' === $_REQUEST['action'] ) {
 						wp_send_json_error(
 							array(
 								'message' => $send_customer_notification->get_error_message(),
 							)
 						);
 					}
-				}
 
-				// Add private order note for notification sent.
-				$order->add_order_note(
-					sprintf(
-						// translators: %s: Order Action Type.
-						__( 'Push Notification sent to customer for order status - %s.', 'pushengage' ),
-						$action
-					)
-				);
+					// Add private order note for notification failure.
+					$order->add_order_note(
+						sprintf(
+							// translators: 1: Order Action Type, 2: Error message.
+							__( 'Push Notification to customer failed for order status - %1$s: %2$s', 'pushengage' ),
+							$action,
+							$send_customer_notification->get_error_message()
+						)
+					);
+				} else {
+					// Add private order note for notification sent.
+					$order->add_order_note(
+						sprintf(
+							// translators: %s: Order Action Type.
+							__( 'Push Notification sent to customer for order status - %s.', 'pushengage' ),
+							$action
+						)
+					);
+				}
 			}
 		}
 

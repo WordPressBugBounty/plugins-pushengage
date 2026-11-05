@@ -2,6 +2,7 @@
 namespace Pushengage;
 
 use Pushengage\Includes\WPMetricsTracker;
+use Pushengage\Utils\Options;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) && ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -31,6 +32,7 @@ class Uninstaller {
 				'pe_review_notice_options',
 				'pushengage_whatsapp_settings',
 				'pushengage_whatsapp_access_token_invalid',
+				'pushengage_api_key_invalid',
 				'pushengage_whatsapp_click_to_chat',
 				'pushengage_wa_automation_campaigns',
 				'pushengage_encryption_key',
@@ -62,6 +64,16 @@ class Uninstaller {
 			"DELETE FROM {$wpdb->usermeta} WHERE meta_key IN (
 				'pushengage_review_notice'
 			)"
+		);
+
+		/**
+		 * Delete invalid API key notice dismissals. They are stored per site
+		 * with a blog prefix, e.g. wp_2_pushengage_api_key_invalid_dismissed.
+		 *
+		 * @since 4.3.0
+		 */
+		$wpdb->query(
+			"DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '%pushengage\\_api\\_key\\_invalid\\_dismissed'"
 		);
 
 		/**
@@ -118,5 +130,9 @@ class Uninstaller {
 
 		// Clear the scheduled hook for weekly metrics tracking.
 		wp_clear_scheduled_hook( 'pushengage_send_weekly_metrics' );
+
+		// Forget a rejected API key; the next API call flags it again if it
+		// is still invalid after reactivation.
+		Options::clear_api_key_invalid();
 	}
 }

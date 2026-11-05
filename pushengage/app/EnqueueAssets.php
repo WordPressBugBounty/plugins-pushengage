@@ -189,6 +189,8 @@ class EnqueueAssets {
 			'wpAdminUrl'         => admin_url( '/' ),
 			'apiBaseUrl'         => PUSHENGAGE_API_URL,
 			'appDashboardUrl'    => PUSHENGAGE_APP_DASHBOARD_URL,
+			// Lets the dashboard clear the flag once the stored key works again.
+			'apiKeyInvalid'      => (bool) Options::get_api_key_invalid_since(),
 		);
 
 		$whatsapp_click_to_chat_settings = get_option( 'pushengage_whatsapp_click_to_chat', array() );

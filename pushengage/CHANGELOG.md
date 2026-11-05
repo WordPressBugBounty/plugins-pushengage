@@ -2,6 +2,12 @@
 
 All notable changes to the PushEngage plugin will be documented in this file.
 
+### 4.3.0
+* NEW: Segments and Audience Groups on the Free plan, within your plan's limit, and you can target them from the composer, post editor and Gutenberg panel.
+* NEW: API Keys page in Settings to view and revoke connected keys, plus an admin notice with one-click Reconnect when your API key stops working.
+* Improved: Your site no longer disconnects itself on a temporary error, and the dashboard skips requests it knows will fail.
+* Fix: Resolved issues with WooCommerce checkout, the duplicate chat widget prompt, usage metrics and onboarding segment setup.
+
 ### 4.2.11
 * Improved: Abilities API fixes and improvements — AI assistants can now save notification drafts, target saved audience groups or segments when sending, and get clearer, more accurate error messages.
 * Improved: Minor bug fixes and enhancements.

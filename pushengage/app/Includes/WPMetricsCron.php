@@ -303,9 +303,14 @@ class WPMetricsCron {
 						'no_of_active_channels'   => absint( $no_of_active_channels ),
 						'no_of_agents'            => absint( $no_of_agents ),
 						'avg_channels_per_widget' => $avg_channels_per_widget,
-						'most_popular_channel'    => $most_popular_channel,
-						'least_popular_channel'   => $least_popular_channel,
 					);
+					// The API rejects empty strings, so only send these when a channel was found.
+					if ( '' !== $most_popular_channel ) {
+						$metrics['data']['chat_widget']['most_popular_channel'] = $most_popular_channel;
+					}
+					if ( '' !== $least_popular_channel ) {
+						$metrics['data']['chat_widget']['least_popular_channel'] = $least_popular_channel;
+					}
 					if ( ! empty( $first_created_at ) ) {
 						$metrics['data']['chat_widget']['widget_created_at_first'] = $first_created_at;
 					}

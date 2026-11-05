@@ -97,6 +97,98 @@ class Options {
 	}
 
 	/**
+	 * Record whether PushEngage rejected the stored API key.
+	 *
+	 * The flag holds a hash of the key it applies to, so it only ever describes
+	 * the key that is stored now: a 401 for a candidate key during onboarding,
+	 * or a flag left over from a key that has since been replaced, is ignored.
+	 * The timestamp is kept while the same key stays invalid, so a dismissed
+	 * admin notice stays dismissed until the key breaks again.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @param string $api_key The key the API accepted or rejected.
+	 * @param bool   $invalid Whether the key was rejected. Defaults to true.
+	 * @return void
+	 */
+	public static function set_api_key_invalid( $api_key, $invalid = true ) {
+		$settings = self::get_site_settings();
+		if ( empty( $api_key ) || empty( $settings['api_key'] ) || ! hash_equals( (string) $settings['api_key'], (string) $api_key ) ) {
+			return;
+		}
+
+		if ( ! $invalid ) {
+			if ( false !== get_option( 'pushengage_api_key_invalid', false ) ) {
+				delete_option( 'pushengage_api_key_invalid' );
+			}
+			return;
+		}
+
+		if ( self::get_api_key_invalid_since() ) {
+			return;
+		}
+
+		update_option(
+			'pushengage_api_key_invalid',
+			array(
+				'key_hash' => hash( 'sha256', $api_key ),
+				'since'    => time(),
+			)
+		);
+	}
+
+	/**
+	 * When PushEngage started rejecting the stored API key.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return int Unix timestamp, or 0 when the stored key is not known to be invalid.
+	 */
+	public static function get_api_key_invalid_since() {
+		$flag     = get_option( 'pushengage_api_key_invalid', false );
+		$settings = self::get_site_settings();
+		if ( ! is_array( $flag ) || empty( $flag['key_hash'] ) || empty( $settings['api_key'] ) ) {
+			return 0;
+		}
+
+		if ( ! hash_equals( (string) $flag['key_hash'], hash( 'sha256', (string) $settings['api_key'] ) ) ) {
+			return 0;
+		}
+
+		return isset( $flag['since'] ) ? (int) $flag['since'] : 0;
+	}
+
+	/**
+	 * Clear the invalid API key flag, e.g. when the site is connected again.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return void
+	 */
+	public static function clear_api_key_invalid() {
+		delete_option( 'pushengage_api_key_invalid' );
+	}
+
+	/**
+	 * The stored API key, read again from the database instead of this
+	 * request's caches. For decisions made after a slow request, during which
+	 * another admin may have connected the site again.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return string
+	 */
+	public static function get_fresh_api_key() {
+		self::$site_settings = array();
+		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( 'pushengage_settings', 'options' );
+		wp_cache_delete( 'pushengage_api_key_invalid', 'options' );
+
+		$settings = self::get_site_settings();
+		return isset( $settings['api_key'] ) ? (string) $settings['api_key'] : '';
+	}
+
+	/**
 	 * Get all the post types which are allowed for auto push
 	 *
 	 * @since 4.0.5

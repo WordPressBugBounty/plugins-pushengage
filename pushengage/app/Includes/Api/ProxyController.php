@@ -1,6 +1,7 @@
 <?php
 namespace Pushengage\Includes\Api;
 
+use Pushengage\HttpClient;
 use Pushengage\Logger;
 use Pushengage\Utils\Helpers;
 use Pushengage\Utils\Options;
@@ -206,6 +207,8 @@ class ProxyController {
 			}
 			$data = $decoded;
 		}
+
+		HttpClient::record_api_key_status( $api_key, $status, $data );
 
 		$rest_response = new WP_REST_Response( $data, $status ? $status : 502 );
 		if ( '' !== $content_type && 0 === stripos( $content_type, 'application/json' ) ) {

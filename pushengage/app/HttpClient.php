@@ -15,6 +15,15 @@ class HttpClient {
 	const SITES_ACTION_PREFIX = 'sites/';
 
 	/**
+	 * Verdict of the last response passed to record_api_key_status(): true
+	 * when it rejected the key, false when it accepted it, null otherwise.
+	 *
+	 * @since 4.3.0
+	 * @var bool|null
+	 */
+	private static $last_api_key_verdict = null;
+
+	/**
 	 * Send Api request to external services like pushengage api
 	 * to fetch, store, update or delete data.
 	 *
@@ -47,14 +56,91 @@ class HttpClient {
 				$request_args['body'] = wp_json_encode( $data['body'], JSON_UNESCAPED_UNICODE );
 			}
 
-			$res  = wp_remote_request( esc_url_raw( $request_url ), $request_args );
-			$body = wp_remote_retrieve_body( $res );
-			return Helpers::json_decode( $body );
+			$res = wp_remote_request( esc_url_raw( $request_url ), $request_args );
+			if ( is_wp_error( $res ) ) {
+				Logger::get_instance()->error( 'Request to ' . $request_url . ' failed', $res );
+			} elseif ( wp_remote_retrieve_response_code( $res ) >= 400 ) {
+				Logger::get_instance()->error(
+					'Request to ' . $request_url . ' returned HTTP ' . wp_remote_retrieve_response_code( $res ),
+					array( 'body' => substr( wp_remote_retrieve_body( $res ), 0, 1000 ) )
+				);
+			}
+			$body    = wp_remote_retrieve_body( $res );
+			$decoded = Helpers::json_decode( $body );
+			if ( ! is_wp_error( $res ) ) {
+				self::record_api_key_status( $data['api_key'], wp_remote_retrieve_response_code( $res ), $decoded );
+			}
+			return $decoded;
 		} catch ( \Exception $e ) {
 			$logger = Logger::get_instance();
 			$logger->error( 'Failed to send request to endpoint ' . $request_url, $e );
 			return array( 'error' => array( 'message' => $e->getMessage() ) );
 		}
+	}
+
+	/**
+	 * Flag or clear the stored API key from a PushEngage API response.
+	 *
+	 * Only an InvalidApiKey 401 flags the key: other 401s can come from an
+	 * endpoint-specific auth rule and don't mean the key itself is dead. Any
+	 * 2xx with a JSON body and no error clears the flag, so a key restored on
+	 * the PushEngage side recovers on the next successful request. Options::set_api_key_invalid() ignores
+	 * keys other than the stored one.
+	 *
+	 * Only pass responses from endpoints that authenticate the key: a 2xx from
+	 * a public endpoint (misc/*) proves nothing and would clear a real flag.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @param string     $api_key The key the request was sent with.
+	 * @param int|string $status  HTTP status code.
+	 * @param mixed      $body    Decoded response body.
+	 * @return bool|null True when the response rejected the key, false when it
+	 *                   accepted it, null when it shows neither.
+	 */
+	public static function record_api_key_status( $api_key, $status, $body ) {
+		$status  = (int) $status;
+		$verdict = null;
+		if ( $status >= 200 && $status < 300 ) {
+			// A non-JSON page (WAF, captive portal) or an error envelope on a
+			// 2xx doesn't show the key was accepted.
+			if ( is_array( $body ) && empty( $body['error'] ) ) {
+				Options::set_api_key_invalid( $api_key, false );
+				$verdict = false;
+			}
+		} else {
+			$error_name = is_array( $body ) && isset( $body['error']['name'] ) ? $body['error']['name'] : '';
+			if ( 401 === $status && 'InvalidApiKey' === $error_name ) {
+				Options::set_api_key_invalid( $api_key );
+				$verdict = true;
+			}
+		}
+
+		self::$last_api_key_verdict = $verdict;
+		return $verdict;
+	}
+
+	/**
+	 * Ask PushEngage whether the stored API key still works, recording the
+	 * result through record_api_key_status().
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return bool|null True when the key is rejected, false when PushEngage
+	 *                   accepted it, null when the check got no answer (timeout,
+	 *                   blocked request, unexpected response) and nothing is known.
+	 */
+	public static function verify_stored_api_key() {
+		$settings = Options::get_site_settings();
+		if ( empty( $settings['api_key'] ) ) {
+			return null;
+		}
+
+		// Decided by this response alone: a flag left from an earlier rejection
+		// says nothing when this check times out or is blocked.
+		self::$last_api_key_verdict = null;
+		self::get_site_info( $settings['api_key'] );
+		return self::$last_api_key_verdict;
 	}
 
 	/**
@@ -92,6 +178,12 @@ class HttpClient {
 		);
 
 		$res = self::request( $request_data );
+		if ( ! isset( $res['data'] ) ) {
+			Logger::get_instance()->error(
+				'Site info (auth) request returned no data from ' . PUSHENGAGE_API_URL . 'auth',
+				array( 'response' => substr( (string) wp_json_encode( $res ), 0, 1000 ) )
+			);
+		}
 		return isset( $res['data'] ) ? $res['data'] : array();
 	}
 

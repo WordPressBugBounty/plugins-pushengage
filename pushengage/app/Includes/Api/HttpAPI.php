@@ -1,6 +1,7 @@
 <?php
 namespace Pushengage\Includes\Api;
 
+use Pushengage\HttpClient;
 use Pushengage\Utils\Helpers;
 use Pushengage\Utils\Options;
 use WP_Error;
@@ -206,6 +207,9 @@ class HttpAPI {
 			}
 
 			$data = Helpers::json_decode( $body );
+			// Only this client: the REST API uses another auth service, and
+			// unauthenticated misc/* calls succeed with any key.
+			HttpClient::record_api_key_status( $headers['x-pe-api-key'], wp_remote_retrieve_response_code( $res ), $data );
 			if ( empty( $data ) ) {
 				return self::invalid_response_error();
 			}

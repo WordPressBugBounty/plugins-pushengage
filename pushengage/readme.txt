@@ -4,7 +4,7 @@ Tags: push notifications, web push notifications, woocommerce, cart abandonment,
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.2.11
+Stable tag: 4.3.0
 License: GNU General Public License v2.0 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -405,6 +405,12 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 == Changelog ==
 
 **Most Recent Changes:**
+= 4.3.0 =
+* NEW: Segments and Audience Groups on the Free plan, within your plan's limit, and you can target them from the composer, post editor and Gutenberg panel.
+* NEW: API Keys page in Settings to view and revoke connected keys, plus an admin notice with one-click Reconnect when your API key stops working.
+* Improved: Your site no longer disconnects itself on a temporary error, and the dashboard skips requests it knows will fail.
+* Fix: Resolved issues with WooCommerce checkout, the duplicate chat widget prompt, usage metrics and onboarding segment setup.
+
 = 4.2.11 =
 * Improved: Abilities API fixes and improvements — AI assistants can now save notification drafts, target saved audience groups or segments when sending, and get clearer, more accurate error messages.
 * Improved: Minor bug fixes and enhancements.
@@ -594,6 +600,9 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 * Please refer to the [PushEngage changelog](https://plugins.svn.wordpress.org/pushengage/trunk/CHANGELOG.md) for the full version history.
 
 == Upgrade Notice ==
+
+= 4.3.0 =
+Brings Segments and Audience Groups to the Free plan, adds an API Keys page, and makes connection problems easy to spot and fix with a one-click Reconnect. Your site also no longer disconnects itself on a temporary error.
 
 = 4.2.11 =
 Fixes saving draft notifications through the Abilities API (AI assistants and MCP clients), and adds audience group and segment targeting to the send-notification ability.

@@ -3,6 +3,7 @@ namespace Pushengage;
 
 use Pushengage\Utils\ArrayHelper;
 use Pushengage\Utils\Helpers;
+use Pushengage\Utils\NonceChecker;
 use Pushengage\Utils\Options;
 use Pushengage\Integrations\WooCommerce\Woo;
 use Pushengage\Includes\PluginFeedback;
@@ -24,6 +25,8 @@ class Admin {
 			add_action( 'admin_enqueue_scripts', array( $this, 'pushengage_hide_admin_notices' ) );
 			add_action( 'admin_notices', array( $this, 'pushengage_display_admin_notices' ) );
 			add_action( 'admin_notices', array( $this, 'maybe_display_woo_integration_admin_notice' ) );
+			add_action( 'admin_notices', array( $this, 'maybe_display_api_key_invalid_notice' ) );
+			add_action( 'admin_post_pushengage_reconnect', array( $this, 'reconnect' ) );
 
 			add_action( 'admin_enqueue_scripts', array( $this, 'add_admin_menu_css' ) );
 
@@ -117,7 +120,9 @@ class Admin {
 			Pushengage::output_view( 'site-not-connected.php' );
 		}
 
-		if ( Options::has_credentials() ) {
+		// The service worker check calls the PushEngage API, which can't
+		// succeed while the stored key is rejected.
+		if ( Options::has_credentials() && ! Options::get_api_key_invalid_since() ) {
 			// 1 means show error and 0 means ignore sw error
 			$service_worker_error = 0;
 			if ( isset( $settings['service_worker_error'] ) ) {
@@ -126,6 +131,84 @@ class Admin {
 
 			$this->maybe_display_sw_error_notice( $settings['site_id'], $service_worker_error );
 		}
+	}
+
+	/**
+	 * Display a dismissible notice when PushEngage rejects the stored API key.
+	 *
+	 * Shown on every admin screen except the plugin's own pages, which show the
+	 * reconnect modal instead. A dismissal lasts until the key breaks again.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return void
+	 */
+	public function maybe_display_api_key_invalid_notice() {
+		// Dismiss and Reconnect both need manage_options.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+		if ( ! $screen || 'toplevel_page_pushengage' === $screen->base ) {
+			return;
+		}
+
+		$since = Options::get_api_key_invalid_since();
+		if ( ! $since ) {
+			return;
+		}
+
+		$dismissed = (int) get_user_option( 'pushengage_api_key_invalid_dismissed' );
+		if ( $dismissed >= $since ) {
+			return;
+		}
+
+		Pushengage::output_view(
+			'api-key-invalid-notice.php',
+			array(
+				'nonce'         => NonceChecker::create_nonce(),
+				'reconnect_url' => wp_nonce_url( admin_url( 'admin-post.php?action=pushengage_reconnect' ), 'pushengage_reconnect' ),
+			)
+		);
+	}
+
+	/**
+	 * Reconnect from the invalid API key notice: clear the rejected
+	 * credentials, as the dashboard's Reconnect does, and open the connect
+	 * flow.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return void
+	 */
+	public function reconnect() {
+		check_admin_referer( 'pushengage_reconnect' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'pushengage' ), 403 );
+		}
+
+		// Only a key PushEngage still rejects is cleared: a stale notice link
+		// can't disconnect a site that has since been reconnected, and a key
+		// reactivated since the notice appeared is re-checked first.
+		$settings    = Options::get_site_settings();
+		$checked_key = isset( $settings['api_key'] ) ? (string) $settings['api_key'] : '';
+		if ( Options::get_api_key_invalid_since() ) {
+			HttpClient::verify_stored_api_key();
+		}
+
+		// The check can take seconds. Clear only if the key checked is still
+		// the stored one, so a connection another admin saved meanwhile stays.
+		$fresh_key = Options::get_fresh_api_key();
+		if ( '' === $checked_key || ! hash_equals( $checked_key, $fresh_key ) || ! Options::get_api_key_invalid_since() ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=pushengage' ) );
+			exit;
+		}
+
+		Ajax::clear_site_connection();
+
+		wp_safe_redirect( admin_url( 'admin.php?page=pushengage#/onboarding' ) );
+		exit;
 	}
 
 	/**

@@ -77,11 +77,13 @@ class Ajax {
 		'get_misc_settings',
 		'update_misc_settings',
 
-		'update_api_key',
 		'get_help_docs',
 		'verify_installation',
 
 		'update_sw_error_settings',
+
+		'update_api_key_status',
+		'dismiss_api_key_invalid_notice',
 
 		'get_woo_integration_settings',
 		'update_woo_integration_settings',
@@ -187,6 +189,7 @@ class Ajax {
 		}
 
 		Options::update_site_settings( $pushengage_settings );
+		Options::clear_api_key_invalid();
 
 		wp_send_json_success( null, 200 );
 	}
@@ -219,17 +222,40 @@ class Ajax {
 
 		$site_info = HttpClient::get_site_info( $data['api_key'] );
 
-		if (
-				empty( $site_info ) ||
-				ArrayHelper::get( $site_info, 'site.site_id' ) !== intval( $data['site_id'] ) ||
-				ArrayHelper::get( $site_info, 'site.owner_id' ) !== intval( $data['owner_id'] ) ||
-				ArrayHelper::get( $site_info, 'site.site_key' ) !== $data['site_key'] ||
-				ArrayHelper::get( $site_info, 'site.site_subdomain' ) !== $data['site_subdomain']
-			) {
+		// No site info means the auth call itself failed (network error,
+		// firewall block, invalid key), not that the keys disagree. Say so,
+		// rather than telling the user their keys don't match. HttpClient logs
+		// the underlying response.
+		if ( empty( $site_info ) ) {
+			$error['message'] = __(
+				'We could not verify your account with PushEngage. Please try again, and contact support if the problem persists.',
+				'pushengage'
+			);
+			$error['code']    = 'site_info_unavailable';
+			wp_send_json_error( $error, 502 );
+		}
+
+		$mismatch = array();
+		foreach ( array( 'site_id', 'owner_id', 'site_key', 'site_subdomain' ) as $field ) {
+			$expected = ArrayHelper::get( $site_info, 'site.' . $field );
+			$received = in_array( $field, array( 'site_id', 'owner_id' ), true ) ? intval( $data[ $field ] ) : $data[ $field ];
+			if ( $expected !== $received ) {
+				// site_key is a credential: record that it differed, not its values.
+				$mismatch[ $field ] = 'site_key' === $field ? '[redacted]' : array(
+					'api'      => $expected,
+					'received' => $received,
+				);
+			}
+		}
+
+		if ( ! empty( $mismatch ) ) {
+			// The API key is deliberately left out, and site_key values are
+			// redacted above: the log file is not protected.
+			Logger::get_instance()->error( 'Onboarding keys_mismatch', array( 'mismatch' => $mismatch ) );
+
 			$error['message'] = $err_msg;
 			$error['code']    = 'keys_mismatch';
 			wp_send_json_error( $error, 400 );
-
 		}
 	}
 
@@ -417,27 +443,6 @@ class Ajax {
 	}
 
 	/**
-	 * Update api key to wp local database
-	 *
-	 * @since 4.0.0
-	 *
-	 * @return void
-	 */
-	public function update_api_key() {
-		NonceChecker::check();
-		$this->check_capability( 'manage_options' );
-
-		$pushengage_settings = Options::get_site_settings();
-
-		$pushengage_settings['api_key'] = isset( $_POST['apiKey'] )
-			? sanitize_text_field( $_POST['apiKey'] )
-			: ( isset( $pushengage_settings['api_key'] ) ? $pushengage_settings['api_key'] : '' );
-
-		Options::update_site_settings( $pushengage_settings );
-		wp_send_json_success();
-	}
-
-	/**
 	 * Fetch auto push data from wp local database
 	 *
 	 * @since 4.0.0
@@ -516,6 +521,29 @@ class Ajax {
 		NonceChecker::check();
 		$this->check_capability( 'manage_options' );
 
+		// A tab still holding a replaced key must not clear the connection
+		// another admin saved since. Callers without a key (proxy pages)
+		// aren't checked.
+		$api_key  = isset( $_POST['apiKey'] ) ? sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) : '';
+		$settings = Options::get_site_settings();
+		if ( $api_key && ( empty( $settings['api_key'] ) || ! hash_equals( (string) $settings['api_key'], $api_key ) ) ) {
+			wp_send_json_success( array( 'stale' => true ) );
+		}
+
+		self::clear_site_connection();
+
+		wp_send_json_success();
+	}
+
+	/**
+	 * Clear the stored PushEngage credentials so the site can be connected
+	 * again. Shared by the dashboard's Reconnect and the admin notice's.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return void
+	 */
+	public static function clear_site_connection() {
 		$pushengage_settings = Options::get_site_settings();
 		if ( $pushengage_settings ) {
 			$pushengage_settings['api_key']               = null;
@@ -527,9 +555,8 @@ class Ajax {
 		}
 
 		Options::update_site_settings( $pushengage_settings );
+		Options::clear_api_key_invalid();
 		ReviewNotice::delete_review_notice_settings();
-
-		wp_send_json_success();
 	}
 
 	/**
@@ -1013,6 +1040,60 @@ class Ajax {
 	}
 
 	/**
+	 * Re-check the stored API key when the dashboard saw PushEngage reject it,
+	 * or accept a key PHP had flagged.
+	 *
+	 * The dashboard calls the PushEngage API from the browser, so PHP never
+	 * sees those responses. The browser's report is only a hint: the flag is
+	 * set or cleared by one server-side `auth` request, so a stale tab can't
+	 * flip it either way. The key is compared with the stored one, so a tab
+	 * still holding an old key triggers nothing.
+	 *
+	 * TODO: drop with the browser's report once every dashboard call goes
+	 * through the REST proxy (#598), which records status itself.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return void
+	 */
+	public function update_api_key_status() {
+		NonceChecker::check();
+		$this->check_capability( 'manage_options' );
+
+		$api_key  = isset( $_POST['apiKey'] ) ? sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) : '';
+		$settings = Options::get_site_settings();
+		$invalid  = null;
+		if ( $api_key && ! empty( $settings['api_key'] ) && hash_equals( (string) $settings['api_key'], $api_key ) ) {
+			$invalid = HttpClient::verify_stored_api_key();
+		}
+
+		// null tells the browser nothing is known: a failed check must not
+		// read as a working key.
+		wp_send_json_success( array( 'invalid' => $invalid ) );
+	}
+
+	/**
+	 * Hide the invalid API key notice for the current user until the key
+	 * breaks again.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @return void
+	 */
+	public function dismiss_api_key_invalid_notice() {
+		NonceChecker::check();
+		$this->check_capability( 'manage_options' );
+
+		$since = Options::get_api_key_invalid_since();
+		if ( $since ) {
+			// Per-site: on multisite the invalid flag is a site option.
+			update_user_option( get_current_user_id(), 'pushengage_api_key_invalid_dismissed', $since );
+		}
+
+		wp_send_json_success();
+	}
+
+	/**
 	 * Update onboarding campaign settings
 	 *
 	 * @since 4.0.0
@@ -1137,7 +1218,14 @@ class Ajax {
 		}
 
 		$segment_settings = json_decode( stripslashes_deep( $_POST['segmentSettings'] ), true );
-		$site_settings    = Options::get_site_settings();
+
+		if ( ! is_array( $segment_settings ) ) {
+			wp_send_json_error( __( 'Invalid request. Retargeting Settings data missing.', 'pushengage' ), 400 );
+		}
+
+		// The only settings this handler knows how to save; anything else in the payload is ignored.
+		$known_setting_ids = array( 'primary_categories', 'customers', 'leads' );
+		$site_settings     = Options::get_site_settings();
 		$category_segmentations = ArrayHelper::get( $site_settings, 'category_segmentation', array() );
 		$category_segmentation_settings = array();
 
@@ -1146,50 +1234,92 @@ class Ajax {
 			$category_segmentation_settings = ArrayHelper::get( $category_segmentations, 'settings', array() );
 		}
 
+		// Segments that could not be created (e.g. the account segment limit
+		// was reached), returned so the UI can tell the user.
+		$failed_segments = array();
+
 		// For each item in the retargeting settings, switch case statement based on id.
 		foreach ( $segment_settings as $key => $setting ) {
-			switch ( $setting['id'] ) {
-				case 'primary_categories':
-					if ( $setting['enabled'] ) {
-						if ( ! empty( $setting['categories'] ) ) {
-							foreach ( $setting['categories'] as $category ) {
-								$segment = pushengage()->create_segment(
-									array(
-										'segment_name' => $category,
-									)
-								);
+			$setting_id = is_array( $setting ) && isset( $setting['id'] ) ? sanitize_key( $setting['id'] ) : '';
 
-								if ( ! is_wp_error( $segment ) ) {
-									$category_segmentation_settings = $this->transform_wp_category_segments(
-										$segment['data'],
-										array( $category ),
-										$category_segmentation_settings
-									);
-									$site_settings['category_segmentation'] = wp_json_encode( array( 'settings' => $category_segmentation_settings ) );
+			if ( ! in_array( $setting_id, $known_setting_ids, true ) ) {
+				continue;
+			}
+
+			switch ( $setting_id ) {
+				case 'primary_categories':
+					if ( ! empty( $setting['enabled'] ) ) {
+						// Category names come straight from the request and become segment names
+						// and an upstream query, so they are sanitised like every other $_POST value.
+						$categories = isset( $setting['categories'] ) && is_array( $setting['categories'] )
+							? array_filter( array_map( 'sanitize_text_field', $setting['categories'] ) )
+							: array();
+
+						if ( ! empty( $categories ) ) {
+							// The create error that says the account has no quota left. Once it has
+							// been seen, every later create would fail the same way, so the rest of
+							// the categories are only looked up: that still maps a segment the site
+							// already has, at one request each instead of a create plus a lookup.
+							$limit_error = null;
+
+							foreach ( $categories as $category ) {
+								if ( $limit_error ) {
+									$segment = $this->find_segment_by_name( $category );
+
+									if ( ! is_array( $segment ) ) {
+										// A failed lookup is reported as itself; a name that simply has no
+										// segment is reported as the limit that stopped the create.
+										$failed_segments[] = $this->format_failed_segment(
+											$category,
+											is_wp_error( $segment ) ? $segment : $limit_error
+										);
+										continue;
+									}
+								} else {
+									// A segment named after the category may already exist; map
+									// that one instead of failing the category.
+									$segment = $this->create_or_get_segment( $category );
+
+									if ( is_wp_error( $segment ) ) {
+										$failed = $this->format_failed_segment( $category, $segment );
+										$failed_segments[] = $failed;
+
+										if ( $failed['limit_reached'] ) {
+											$limit_error = $segment;
+										}
+										continue;
+									}
 								}
+
+								$category_segmentation_settings = $this->transform_wp_category_segments(
+									$segment,
+									array( $category ),
+									$category_segmentation_settings
+								);
+								$site_settings['category_segmentation'] = wp_json_encode( array( 'settings' => $category_segmentation_settings ) );
 							}
 						}
 						Options::update_site_settings( $site_settings );
 					}
 					break;
 				case 'customers':
-					if ( $setting['enabled'] ) {
-						$site_settings['enabled_customers_segment'] = true;
-						pushengage()->create_segment(
-							array(
-								'segment_name' => 'Customers',
-							)
-						);
-					}
-					break;
 				case 'leads':
-					if ( $setting['enabled'] ) {
-						$site_settings['enabled_leads_segment'] = true;
-						pushengage()->create_segment(
-							array(
-								'segment_name' => 'Leads',
-							)
-						);
+					// These segments only exist for WooCommerce stores. The step hides and disables
+					// them when WooCommerce is inactive, but an older cached bundle can still post
+					// the pre-4.3 default of enabled, so the server decides too.
+					if ( ! empty( $setting['enabled'] ) && class_exists( 'WooCommerce' ) ) {
+						$segment_name = 'customers' === $setting_id ? 'Customers' : 'Leads';
+						// Only turn the segment on when it was created or an existing
+						// segment with that name was found. A deleted segment's name stays
+						// reserved upstream, so an "already exists" error alone is not
+						// proof that the segment is there.
+						$segment = $this->create_or_get_segment( $segment_name );
+
+						if ( is_wp_error( $segment ) ) {
+							$failed_segments[] = $this->format_failed_segment( $segment_name, $segment );
+						} else {
+							$site_settings[ 'enabled_' . $setting_id . '_segment' ] = true;
+						}
 					}
 					break;
 			}
@@ -1197,7 +1327,157 @@ class Ajax {
 
 		Options::update_site_settings( $site_settings );
 
-		wp_send_json_success();
+		wp_send_json_success(
+			array(
+				'failed_segments' => $failed_segments,
+			)
+		);
+	}
+
+	/**
+	 * Whether a create segment error means a segment with that name already exists.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @param WP_Error $error Error returned while creating the segment.
+	 *
+	 * @return bool
+	 */
+	private function is_existing_segment_error( $error ) {
+		return false !== stripos( $error->get_error_message(), 'segment already exists' );
+	}
+
+	/**
+	 * Create a segment, or return the existing segment that already uses the name.
+	 *
+	 * The API rejects duplicate names without returning the existing segment,
+	 * and may report the account limit before the duplicate, so the segment is
+	 * looked up by name after any create error. Names of deleted segments stay
+	 * reserved upstream; those still resolve to the create error.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @param string $segment_name Segment name.
+	 *
+	 * @return array|WP_Error Segment data (with `segment_id` and `segment_name`) or WP_Error.
+	 */
+	private function create_or_get_segment( $segment_name ) {
+		$segment = pushengage()->create_segment( array( 'segment_name' => $segment_name ) );
+
+		if ( ! is_wp_error( $segment ) ) {
+			return $segment['data'];
+		}
+
+		// Look the name up on any create error: upstream may report the account
+		// limit before the duplicate name, and an existing segment costs no quota.
+		$existing = $this->find_segment_by_name( $segment_name );
+
+		if ( is_array( $existing ) ) {
+			return $existing;
+		}
+
+		if ( is_wp_error( $existing ) && $this->is_existing_segment_error( $segment ) ) {
+			// Duplicate name but the lookup failed, so it is unknown whether the
+			// name is reserved. Report the lookup failure, not a reserved name.
+			return new WP_Error( 'segment-lookup-failed', $existing->get_error_message(), $segment->get_error_data() );
+		}
+
+		return $segment;
+	}
+
+	/**
+	 * Find a site segment by its exact (case-insensitive) name.
+	 *
+	 * The list endpoint filters by substring and returns at most 100 rows per page, so a
+	 * site with many like-named segments could hide the exact match on a later page and
+	 * a one-page read would wrongly report the name as reserved. Pages are walked until
+	 * the match is found or a short page marks the end of the list.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @param string $segment_name Segment name.
+	 *
+	 * @return array|WP_Error|null Segment data, null when no segment has that name,
+	 *                             or WP_Error when the segments could not be loaded or
+	 *                             the lookup could not be completed.
+	 */
+	private function find_segment_by_name( $segment_name ) {
+		$per_page  = 100; // The API's maximum page size.
+		$max_pages = 20;
+
+		for ( $page = 1; $page <= $max_pages; $page++ ) {
+			$response = pushengage()->get_segments(
+				array(
+					'segment_name_like' => $segment_name,
+					'limit'             => $per_page,
+					'page'              => $page,
+				)
+			);
+
+			if ( is_wp_error( $response ) ) {
+				return $response;
+			}
+
+			$segments = (array) ArrayHelper::get( $response, 'data', array() );
+
+			foreach ( $segments as $segment ) {
+				if ( isset( $segment['segment_name'] ) && 0 === strcasecmp( $segment['segment_name'], $segment_name ) ) {
+					return $segment;
+				}
+			}
+
+			if ( count( $segments ) < $per_page ) {
+				// A short page is the last page: no segment carries this exact name.
+				return null;
+			}
+		}
+
+		// Every page was full and none carried the name, so whether it exists is unknown.
+		// Report that rather than a reserved name the caller would tell the user about.
+		return new WP_Error(
+			'segment-lookup-incomplete',
+			__( 'Could not check whether a segment with this name already exists. Please try again.', 'pushengage' )
+		);
+	}
+
+	/**
+	 * Build the failed segment entry returned by the onboarding retargeting handler.
+	 *
+	 * @since 4.3.0
+	 *
+	 * @param string   $segment_name Name of the segment that could not be created.
+	 * @param WP_Error $error        Error returned while creating the segment.
+	 *
+	 * @return array { name: string, message: string, limit_reached: bool, reason: "limit_reached"|"name_reserved"|"error" }
+	 */
+	private function format_failed_segment( $segment_name, $error ) {
+		$data    = $error->get_error_data();
+		$details = is_array( $data ) ? ArrayHelper::get( $data, 'error.details', array() ) : array();
+		$message = $error->get_error_message();
+
+		// Newer API versions send a detail code, older ones only the message.
+		$limit_reached = false !== stripos( $message, 'segment limit exceeded' );
+		foreach ( (array) $details as $detail ) {
+			if ( is_array( $detail ) && isset( $detail['type'] ) && 'segment_limit_reached' === $detail['type'] ) {
+				$limit_reached = true;
+			}
+		}
+
+		$reason = 'error';
+		if ( $limit_reached ) {
+			$reason = 'limit_reached';
+		} elseif ( $this->is_existing_segment_error( $error ) ) {
+			// The create was rejected as a duplicate but no segment with the name
+			// was found, so the name belongs to a deleted segment.
+			$reason = 'name_reserved';
+		}
+
+		return array(
+			'name'          => $segment_name,
+			'message'       => $message,
+			'limit_reached' => $limit_reached,
+			'reason'        => $reason,
+		);
 	}
 
 	/**

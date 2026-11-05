@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later..
 msgid ""
 msgstr ""
-"Project-Id-Version: PushEngage 4.2.11\n"
+"Project-Id-Version: PushEngage 4.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pushengage-wordpress-plugin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-22T09:48:20+00:00\n"
+"POT-Creation-Date: 2026-11-03T12:16:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pushengage\n"
@@ -97,13 +97,31 @@ msgstr ""
 msgid "Offer will be applied automatically"
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:67
-#: src/components/campaign/pushBroadcast/PushTableSorter.tsx:34
-msgid "Okay"
+#: src/components/ServerErrorModal.tsx:105
+msgid "Try again"
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:105
+msgid "Reconnect"
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:73
+msgid "This plugin's PushEngage API key isn't working (it may have been revoked). Reconnect your account to continue."
 msgstr ""
 
 #: src/components/ServerErrorModal.tsx:78
-msgid "Your PushEngage site's API key has been changed. Please use the setup wizard to reconnect your site."
+msgid "The plugin could not be disconnected so you can reconnect. Please try again."
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:92
+#: src/components/headers/AlertNotificationDrawer.tsx:200
+msgid "Dismiss"
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:92
+#: src/components/campaign/pushBroadcast/PushTableSorter.tsx:34
+#: src/pages/settings/siteDetails/index.tsx:186
+msgid "Okay"
 msgstr ""
 
 #: src/components/ai/AiCreditSummary.tsx:102
@@ -189,19 +207,20 @@ msgstr ""
 #: src/components/ai/AiTextGenerator.tsx:290
 #: src/components/audience/CleanupSubscriberList.tsx:527
 #: src/components/audience/CreateOrEditAttributeForm.tsx:184
-#: src/components/audience/CreateOrEditSegmentForm.tsx:377
+#: src/components/audience/CreateOrEditSegmentForm.tsx:425
 #: src/components/audience/TagCategoryForm.tsx:136
 #: src/components/campaign/workflow/WorkflowTable.tsx:97
 #: src/components/common/DateRangeDropdownButton.tsx:152
 #: src/components/whatsapp/WhatsappCampaignModal.tsx:575
 #: src/components/woocommerce/WooPushCampaignModal.tsx:430
 #: src/components/woocommerce/WooTriggerSettingsModal.tsx:261
-#: src/pages/audience/AudienceGroups.tsx:124
-#: src/pages/audience/Segments.tsx:173
+#: src/pages/audience/AudienceGroups.tsx:139
+#: src/pages/audience/Segments.tsx:160
 #: src/pages/chatWidget/ChannelSettingsDrawer.tsx:514
 #: src/pages/chatWidget/components/WidgetCard.tsx:302
 #: src/pages/drip/List.tsx:221
 #: src/pages/pushBroadcast/List.tsx:256
+#: src/pages/settings/apiKeys/index.tsx:126
 #: src/pages/workflow/List.tsx:95
 #: app/Includes/PluginFeedback.php:136
 msgid "Cancel"
@@ -279,6 +298,7 @@ msgstr ""
 #: src/components/analytics/AnalyticsReportCard.tsx:66
 #: src/components/analytics/OptinSettings.tsx:16
 #: src/components/audience/SegmentTable.tsx:59
+#: src/components/headers/PageNavigationHeader.tsx:52
 msgid "Subscribers"
 msgstr ""
 
@@ -569,7 +589,6 @@ msgstr ""
 #: src/components/audience/AttributesTable.tsx:102
 #: src/components/audience/SubscriberFieldsTable.tsx:114
 #: src/components/common/IntegrationCode.tsx:42
-#: src/pages/settings/siteDetails/index.tsx:506
 msgid "Copied to clipboard"
 msgstr ""
 
@@ -595,8 +614,8 @@ msgstr ""
 #: src/components/campaign/pushBroadcast/PushTable.tsx:289
 #: src/components/campaign/workflow/WorkflowTable.tsx:217
 #: src/components/common/NotificationActionDropdownMenu.tsx:73
-#: src/pages/audience/AudienceGroups.tsx:122
-#: src/pages/audience/Segments.tsx:170
+#: src/pages/audience/AudienceGroups.tsx:137
+#: src/pages/audience/Segments.tsx:157
 #: src/pages/chatWidget/components/WidgetCard.tsx:301
 #: src/pages/debug/DebugLogs.tsx:171
 #: src/pages/drip/List.tsx:220
@@ -617,7 +636,7 @@ msgid "Yes"
 msgstr ""
 
 #: src/components/audience/AttributesTable.tsx:120
-#: src/constants/confirmationModal.ts:70
+#: src/constants/confirmationModal.ts:62
 #: src/pages/chatWidget/components/DisplayRules.tsx:130
 #: src/pages/debug/DebugLogs.tsx:200
 #: src/pages/debug/SystemInfo.tsx:53
@@ -630,7 +649,7 @@ msgid "Create Attribute"
 msgstr ""
 
 #: src/components/audience/AttributesTable.tsx:159
-#: src/pages/audience/AudienceGroups.tsx:229
+#: src/pages/audience/AudienceGroups.tsx:249
 #: src/pages/audience/Subscribers.tsx:174
 #: src/pages/pushBroadcast/List.tsx:455
 msgid "Need some help? Check out this tutorial on"
@@ -664,13 +683,12 @@ msgstr ""
 #: src/components/audience/AttributesTable.tsx:89
 #: src/components/audience/AudienceGroupTable.tsx:69
 #: src/components/audience/SegmentTable.tsx:115
-#: src/constants/workflow.ts:138
+#: src/constants/workflow.ts:139
 msgid "Action"
 msgstr ""
 
 #: src/components/audience/AttributesTable.tsx:95
 #: src/components/common/IntegrationCode.tsx:49
-#: src/pages/settings/siteDetails/index.tsx:509
 #: src/pages/tools/components/AbilitiesDetail.tsx:127
 msgid "Copy"
 msgstr ""
@@ -697,8 +715,21 @@ msgstr ""
 msgid "Subscriber Count"
 msgstr ""
 
+#: src/components/audience/AudienceLimitModal.tsx:15
+msgid "You have reached the maximum number of segments allowed for your account. Please upgrade your plan to add more segments."
+msgstr ""
+
+#: src/components/audience/AudienceLimitModal.tsx:20
+msgid "You have reached the maximum number of audience groups allowed for your account. Please upgrade your plan to add more audience groups."
+msgstr ""
+
+#: src/components/audience/AudienceLimitModal.tsx:33
+#: src/pages/audience/Attributes.tsx:361
+msgid "OOPS!"
+msgstr ""
+
 #: src/components/audience/CleanupSubscriberList.tsx:178
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:80
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:87
 #: src/pages/drip/CreateOrEdit.tsx:276
 msgid "Please fix the validation error"
 msgstr ""
@@ -754,8 +785,8 @@ msgid "Inactive Subscribers"
 msgstr ""
 
 #: src/components/audience/CleanupSubscriberList.tsx:394
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:194
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1245
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:215
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1309
 msgid "Selected Subscribers"
 msgstr ""
 
@@ -825,141 +856,154 @@ msgid "Search and select user meta"
 msgstr ""
 
 #: src/components/audience/CreateOrEditAttributeForm.tsx:173
-#: src/components/audience/CreateOrEditSegmentForm.tsx:366
-#: src/pages/audience/AudienceGroups.tsx:262
-#: src/pages/audience/Segments.tsx:270
+#: src/components/audience/CreateOrEditSegmentForm.tsx:414
+#: src/pages/audience/AudienceGroups.tsx:282
+#: src/pages/audience/Segments.tsx:257
 #: src/pages/dashboard/CampaignDropdownMenuBtn.tsx:44
 msgid "Create"
 msgstr ""
 
 #: src/components/audience/CreateOrEditAttributeForm.tsx:173
-#: src/components/audience/CreateOrEditSegmentForm.tsx:366
+#: src/components/audience/CreateOrEditSegmentForm.tsx:414
 #: app/Integrations/WooCommerce/Woo.php:56
 msgid "Update"
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:101
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:115
 msgid "Audience group updated successfully"
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:102
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:116
 msgid "Audience group created successfully"
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:135
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:156
 msgid "<a>Audience Groups</a> can help you send more personalized and targeted push notifications to increase your conversions."
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:154
-#: src/components/campaign/PushBroadcastAudienceDetailsForm.tsx:48
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:175
+#: src/components/campaign/PushBroadcastAudienceDetailsForm.tsx:66
 #: src/pages/debug/SystemInfo.tsx:180
 msgid "Name"
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:167
-#: src/components/campaign/PushBroadcastAudienceDetailsForm.tsx:62
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:188
+#: src/components/campaign/PushBroadcastAudienceDetailsForm.tsx:80
+#: src/pages/settings/apiKeys/index.tsx:141
 msgid "Description"
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:177
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:198
 msgid "Select Your Criteria"
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:209
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1260
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:230
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1324
 msgid "Refresh count"
 msgstr ""
 
-#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:221
+#: src/components/audience/CreateOrEditAudienceGroupForm.tsx:242
 msgid "Save Audience Group"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:103
+#: src/components/audience/CreateOrEditSegmentForm.tsx:109
 msgid "Please enter rule value"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:133
+#: src/components/audience/CreateOrEditSegmentForm.tsx:139
 msgid "More Patterns"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:213
+#: src/components/audience/CreateOrEditSegmentForm.tsx:235
 msgid "Segment updated successfully"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:214
+#: src/components/audience/CreateOrEditSegmentForm.tsx:236
 msgid "Segment created successfully"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:219
+#: src/components/audience/CreateOrEditSegmentForm.tsx:246
+msgid "Segment updated, but linking it to your categories failed"
+msgstr ""
+
+#: src/components/audience/CreateOrEditSegmentForm.tsx:247
+msgid "Segment created, but linking it to your categories failed"
+msgstr ""
+
+#: src/components/audience/CreateOrEditSegmentForm.tsx:248
+msgid "You can set the categories again from Audience > Segments."
+msgstr ""
+
+#: src/components/audience/CreateOrEditSegmentForm.tsx:267
 msgid "Failed to update segment"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:220
+#: src/components/audience/CreateOrEditSegmentForm.tsx:268
 msgid "Failed to create segment"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:261
+#: src/components/audience/CreateOrEditSegmentForm.tsx:309
 msgid "Segments help you send targeted campaigns that get more conversions. Check out our <a>guide for creating segments</a> if you need some inspiration."
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:277
+#: src/components/audience/CreateOrEditSegmentForm.tsx:325
 msgid "Segment name is required"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:281
+#: src/components/audience/CreateOrEditSegmentForm.tsx:329
 #: src/components/audience/SegmentTable.tsx:53
 msgid "Segment Name"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:287
+#: src/components/audience/CreateOrEditSegmentForm.tsx:335
 msgid "Specify Your Segment Addition URL Pattern"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:293
+#: src/components/audience/CreateOrEditSegmentForm.tsx:341
 #: src/components/audience/SegmentTable.tsx:69
 msgid "Include Patterns"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:304
+#: src/components/audience/CreateOrEditSegmentForm.tsx:352
 #: src/components/audience/SegmentTable.tsx:77
 msgid "Exclude Patterns"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:325
+#: src/components/audience/CreateOrEditSegmentForm.tsx:373
 msgid "By default, subscribers who subscribed through URLs matching the defined pattern will be added to the Segment. Turn on the option to evaluate the segment criteria on every page visit."
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:341
-#: src/components/audience/TagCategoryForm.tsx:101
-msgid "Category Segment Name"
-msgstr ""
-
-#: src/components/audience/CreateOrEditSegmentForm.tsx:347
-#: src/components/audience/TagCategoryForm.tsx:107
-msgid "Add users to this segment if they visit a post or page with the selected categories."
-msgstr ""
-
-#: src/components/audience/CreateOrEditSegmentForm.tsx:358
-#: src/components/audience/TagCategoryForm.tsx:119
-msgid "Name of the category segments"
-msgstr ""
-
-#: src/components/audience/CreateOrEditSegmentForm.tsx:37
+#: src/components/audience/CreateOrEditSegmentForm.tsx:38
 #: src/pages/chatWidget/components/WidgetCard.tsx:120
 msgid "Starts With"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:41
+#: src/components/audience/CreateOrEditSegmentForm.tsx:389
+#: src/components/audience/TagCategoryForm.tsx:101
+msgid "Category Segment Name"
+msgstr ""
+
+#: src/components/audience/CreateOrEditSegmentForm.tsx:395
+#: src/components/audience/TagCategoryForm.tsx:107
+msgid "Add users to this segment if they visit a post or page with the selected categories."
+msgstr ""
+
+#: src/components/audience/CreateOrEditSegmentForm.tsx:406
+#: src/components/audience/TagCategoryForm.tsx:119
+msgid "Name of the category segments"
+msgstr ""
+
+#: src/components/audience/CreateOrEditSegmentForm.tsx:42
 #: src/pages/chatWidget/components/DisplayRules.tsx:271
 #: src/pages/chatWidget/components/WidgetCard.tsx:121
 msgid "Contains"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:45
+#: src/components/audience/CreateOrEditSegmentForm.tsx:46
 msgid "Exact Match"
 msgstr ""
 
-#: src/components/audience/CreateOrEditSegmentForm.tsx:81
+#: src/components/audience/CreateOrEditSegmentForm.tsx:87
 msgid "Please select rule name"
 msgstr ""
 
@@ -1414,7 +1458,7 @@ msgid "Please use send to custom audience option or create new audience group."
 msgstr ""
 
 #: src/components/campaign/AudienceGroupDropdown.tsx:71
-#: src/pages/audience/AudienceGroups.tsx:225
+#: src/pages/audience/AudienceGroups.tsx:245
 msgid "Create New Audience Group"
 msgstr ""
 
@@ -1457,14 +1501,14 @@ msgstr ""
 #: src/components/campaign/AutomationUtmParams.tsx:30
 #: src/components/campaign/NotificationContent.tsx:193
 #: src/components/campaign/details/SentNotificationDetails.tsx:136
-#: src/components/postEditor/PostEditorMetabox.tsx:1043
+#: src/components/postEditor/PostEditorMetabox.tsx:1072
 #: src/pages/settings/defaultSettings/index.tsx:270
 msgid "UTM Parameters"
 msgstr ""
 
 #: src/components/campaign/AutomationUtmParams.tsx:42
 #: src/components/campaign/NotificationContent.tsx:204
-#: src/components/postEditor/PostEditorMetabox.tsx:1062
+#: src/components/postEditor/PostEditorMetabox.tsx:1091
 msgid "Improve your analytics with custom link attribution."
 msgstr ""
 
@@ -1563,14 +1607,14 @@ msgid "Exclude Country"
 msgstr ""
 
 #: src/components/campaign/NotificationContent.tsx:114
-#: src/components/campaign/notification/MultiAction.tsx:87
-#: src/components/postEditor/PostEditorMetabox.tsx:872
+#: src/components/campaign/notification/MultiAction.tsx:86
+#: src/components/postEditor/PostEditorMetabox.tsx:901
 msgid "Multi Action Notification"
 msgstr ""
 
 #: src/components/campaign/NotificationContent.tsx:128
-#: src/components/campaign/notification/MultiAction.tsx:101
-#: src/components/postEditor/PostEditorMetabox.tsx:889
+#: src/components/campaign/notification/MultiAction.tsx:100
+#: src/components/postEditor/PostEditorMetabox.tsx:918
 msgid "Get more clicks with multiple call-to-action buttons."
 msgstr ""
 
@@ -1602,74 +1646,82 @@ msgid "Show Large Image"
 msgstr ""
 
 #: src/components/campaign/NotificationContent.tsx:97
-#: src/components/postEditor/PostEditorMetabox.tsx:851
+#: src/components/postEditor/PostEditorMetabox.tsx:880
 msgid "Make your notifications stand out with larger images."
 msgstr ""
 
-#: src/components/campaign/PushAudience.tsx:122
+#: src/components/campaign/PushAudience.tsx:125
 #: src/components/campaign/details/CustomAudienceDetails.tsx:204
 #: src/components/campaign/details/NotificationDetailSections.tsx:300
 #: src/components/campaign/drip/DripAudience.tsx:229
-#: src/components/postEditor/PostEditorMetabox.tsx:943
+#: src/components/postEditor/PostEditorMetabox.tsx:972
 msgid "Send to All Subscribers"
 msgstr ""
 
-#: src/components/campaign/PushAudience.tsx:125
-#: src/components/postEditor/PostEditorMetabox.tsx:946
+#: src/components/campaign/PushAudience.tsx:128
+#: src/components/postEditor/PostEditorMetabox.tsx:975
 msgid "This broadcast message will go to all subscribers."
 msgstr ""
 
-#: src/components/campaign/PushAudience.tsx:155
+#: src/components/campaign/PushAudience.tsx:158
 #: src/components/campaign/details/CustomAudienceDetails.tsx:186
-#: src/components/postEditor/PostEditorMetabox.tsx:983
+#: src/components/postEditor/PostEditorMetabox.tsx:1012
 msgid "Send to Audience Group"
 msgstr ""
 
-#: src/components/campaign/PushAudience.tsx:161
-#: src/components/postEditor/PostEditorMetabox.tsx:986
+#: src/components/campaign/PushAudience.tsx:164
+#: src/components/postEditor/PostEditorMetabox.tsx:1015
 msgid "Personalize your notification based on predefined audience group."
 msgstr ""
 
-#: src/components/campaign/PushAudience.tsx:203
+#: src/components/campaign/PushAudience.tsx:206
 #: src/components/campaign/details/CustomAudienceDetails.tsx:148
 #: src/components/campaign/drip/DripAudience.tsx:257
 msgid "Send to Custom Audience"
 msgstr ""
 
-#: src/components/campaign/PushAudience.tsx:209
+#: src/components/campaign/PushAudience.tsx:212
 msgid "Personalize your notification based on segments, user's geolocation, device, and more."
 msgstr ""
 
+#: src/components/campaign/PushBroadcastAudienceDetailsForm.tsx:37
+msgid "You have reached the maximum number of audience groups allowed for your account. Upgrade your plan to save more audience groups."
+msgstr ""
+
+#: src/components/campaign/PushBroadcastAudienceDetailsForm.tsx:46
+msgid "Save as audience group"
+msgstr ""
+
 #: src/components/campaign/PushMultiAction.tsx:116
-#: src/components/campaign/notification/MultiAction.tsx:155
+#: src/components/campaign/notification/MultiAction.tsx:154
 msgid "Show Second Button"
 msgstr ""
 
 #: src/components/campaign/PushMultiAction.tsx:121
-#: src/components/campaign/notification/MultiAction.tsx:163
+#: src/components/campaign/notification/MultiAction.tsx:162
 msgid "Second Button Title"
 msgstr ""
 
 #: src/components/campaign/PushMultiAction.tsx:146
-#: src/components/campaign/notification/MultiAction.tsx:172
+#: src/components/campaign/notification/MultiAction.tsx:171
 msgid "Second Button URL"
 msgstr ""
 
 #: src/components/campaign/PushMultiAction.tsx:160
 #: src/components/campaign/PushNotification.tsx:85
-#: src/components/campaign/notification/MultiAction.tsx:176
+#: src/components/campaign/notification/MultiAction.tsx:175
 #: src/components/onboarding/setup/EditWelcomeNotification.tsx:76
 #: src/pages/settings/defaultSettings/index.tsx:466
 msgid "Example Notification URL : https://www.pushengage.com"
 msgstr ""
 
 #: src/components/campaign/PushMultiAction.tsx:42
-#: src/components/campaign/notification/MultiAction.tsx:110
+#: src/components/campaign/notification/MultiAction.tsx:109
 msgid "First Button Title"
 msgstr ""
 
 #: src/components/campaign/PushMultiAction.tsx:67
-#: src/components/campaign/notification/MultiAction.tsx:119
+#: src/components/campaign/notification/MultiAction.tsx:118
 msgid "First Button URL"
 msgstr ""
 
@@ -1680,7 +1732,7 @@ msgstr ""
 
 #: src/components/campaign/PushNotification.tsx:46
 #: src/components/onboarding/setup/EditWelcomeNotification.tsx:48
-#: src/components/postEditor/PostEditorMetabox.tsx:755
+#: src/components/postEditor/PostEditorMetabox.tsx:784
 #: src/components/woocommerce/WooPushCampaignModal.tsx:362
 #: src/pages/settings/defaultSettings/index.tsx:420
 #: app/Integrations/WooCommerce/NotificationSettings.php:176
@@ -1689,7 +1741,7 @@ msgstr ""
 
 #: src/components/campaign/PushNotification.tsx:63
 #: src/components/onboarding/setup/EditWelcomeNotification.tsx:59
-#: src/components/postEditor/PostEditorMetabox.tsx:780
+#: src/components/postEditor/PostEditorMetabox.tsx:809
 #: src/components/woocommerce/WooPushCampaignModal.tsx:384
 #: src/pages/settings/defaultSettings/index.tsx:435
 #: app/Integrations/WooCommerce/NotificationSettings.php:185
@@ -1718,14 +1770,14 @@ msgid "Expires in"
 msgstr ""
 
 #: src/components/campaign/PushNotificationDuration.tsx:52
-#: src/components/postEditor/PostEditorMetabox.tsx:807
+#: src/components/postEditor/PostEditorMetabox.tsx:836
 msgid "How long to keep retrying delivery if the subscriber's browser is offline. After this window, the notification is dropped. Maximum: 28 days."
 msgstr ""
 
 #: src/components/campaign/PushNotificationPreview.tsx:82
 #: src/components/campaign/drip/NotificationGenerator.tsx:634
 #: src/components/campaign/trigger/NotificationGenerator.tsx:582
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1358
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1422
 #: src/pages/settings/defaultSettings/index.tsx:412
 msgid "Test Notification"
 msgstr ""
@@ -1865,7 +1917,7 @@ msgstr ""
 #: src/components/campaign/automation/AutomationDetails.tsx:150
 #: src/components/campaign/drip/DripTable.tsx:249
 #: src/components/campaign/trigger/TriggerTable.tsx:270
-#: src/constants/workflow.ts:148
+#: src/constants/workflow.ts:149
 msgid "Start"
 msgstr ""
 
@@ -1888,7 +1940,7 @@ msgstr ""
 #: src/components/campaign/automation/AutomationDetails.tsx:184
 #: src/components/campaign/details/SentNotificationDetails.tsx:102
 #: src/components/campaign/pushBroadcast/PageBreadcrumb.tsx:37
-#: src/components/postEditor/PostEditorMetabox.tsx:928
+#: src/components/postEditor/PostEditorMetabox.tsx:957
 #: app/Utils/AdminNavMenuItems.php:71
 #: app/Utils/ToolsStatus.php:211
 msgid "Audience"
@@ -1935,6 +1987,7 @@ msgid "Include Browsers"
 msgstr ""
 
 #: src/components/campaign/automation/AutomationDetails.tsx:261
+#: src/components/headers/PageNavigationHeader.tsx:49
 #: src/pages/analytics/GoalTracking.tsx:179
 msgid "Goal Tracking"
 msgstr ""
@@ -2097,7 +2150,7 @@ msgid "minutes"
 msgstr ""
 
 #: src/components/campaign/details/NotificationDetailSections.tsx:107
-#: src/pages/settings/misc/index.tsx:354
+#: src/pages/settings/misc/index.tsx:356
 msgid "Info"
 msgstr ""
 
@@ -2162,7 +2215,7 @@ msgstr ""
 #: src/components/campaign/drip/DripTable.tsx:148
 #: src/components/campaign/trigger/TriggerTable.tsx:160
 #: src/components/campaign/workflow/WorkflowNotificationList.tsx:61
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:963
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1015
 msgid "Notification"
 msgstr ""
 
@@ -2219,12 +2272,12 @@ msgid "Goal"
 msgstr ""
 
 #: src/components/campaign/details/WinnerNotificationDetails.tsx:76
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1151
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1214
 msgid "Notification A"
 msgstr ""
 
 #: src/components/campaign/details/WinnerNotificationDetails.tsx:96
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1172
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1235
 msgid "Notification B"
 msgstr ""
 
@@ -2288,7 +2341,7 @@ msgstr ""
 #: src/components/campaign/workflow/WorkflowAnalyticsLineGraph.tsx:79
 #: src/components/campaign/workflow/WorkflowStats.tsx:22
 #: src/components/whatsapp/WhatsappCampaignCard.tsx:126
-#: src/constants/workflow.ts:176
+#: src/constants/workflow.ts:177
 #: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:42
 #: src/pages/debug/SystemInfo.tsx:153
 #: src/pages/drip/helper.ts:48
@@ -2300,7 +2353,7 @@ msgstr ""
 
 #: src/components/campaign/drip/DripStatus.tsx:12
 #: src/components/campaign/trigger/TriggerStatus.tsx:12
-#: src/constants/workflow.ts:178
+#: src/constants/workflow.ts:179
 #: src/pages/drip/helper.ts:53
 #: src/pages/pushBroadcast/helpers.ts:63
 #: src/pages/triggeredCampaign/helper.ts:72
@@ -2460,7 +2513,7 @@ msgid "Insert Notification Image"
 msgstr ""
 
 #: src/components/campaign/notification/Image.tsx:46
-#: src/pages/settings/siteDetails/index.tsx:492
+#: src/pages/settings/siteDetails/index.tsx:451
 msgid "Recommended size: 192px x 192px (JPG, PNG up to 1 MB)"
 msgstr ""
 
@@ -2472,15 +2525,15 @@ msgstr ""
 msgid "Chrome 56+ supports displaying a large image in your campaign. The recommended size of the image is 360*180px. The appearance may vary based on the user’s browser and device."
 msgstr ""
 
-#: src/components/campaign/notification/MultiAction.tsx:128
+#: src/components/campaign/notification/MultiAction.tsx:127
 msgid "First Button Image"
 msgstr ""
 
-#: src/components/campaign/notification/MultiAction.tsx:182
+#: src/components/campaign/notification/MultiAction.tsx:181
 msgid "Second Button Image"
 msgstr ""
 
-#: src/components/campaign/notification/MultiAction.tsx:55
+#: src/components/campaign/notification/MultiAction.tsx:54
 msgid "Multi action is a pro feature"
 msgstr ""
 
@@ -2544,7 +2597,7 @@ msgid "Google Chrome"
 msgstr ""
 
 #: src/components/campaign/pushBroadcast/PageBreadcrumb.tsx:38
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1406
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1470
 msgid "Send / Schedule"
 msgstr ""
 
@@ -2566,7 +2619,7 @@ msgid "API"
 msgstr ""
 
 #: src/components/campaign/pushBroadcast/PushAdvancedFilterDropdown.tsx:167
-#: src/pages/dashboard/Dashboard.tsx:180
+#: src/pages/dashboard/Dashboard.tsx:191
 #: app/Utils/AdminNavMenuItems.php:30
 msgid "Dashboard"
 msgstr ""
@@ -3045,6 +3098,7 @@ msgstr ""
 #: src/components/common/UpgradeBanner.tsx:73
 #: src/components/dashboardWidget/DashboardWidget.tsx:782
 #: src/components/dashboardWidget/OnboardingPrompt.tsx:33
+#: src/components/headers/PageNavigationHeader.tsx:97
 #: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:381
 #: src/pages/dashboard/siteNotConnected/WooCommerceDashboard.tsx:328
 #: app/Utils/AdminNavMenuItems.php:89
@@ -3141,6 +3195,7 @@ msgid "Popular Agent"
 msgstr ""
 
 #: src/components/dashboardWidget/DashboardWidget.tsx:494
+#: src/components/headers/PageNavigationHeader.tsx:89
 msgid "Templates"
 msgstr ""
 
@@ -3167,7 +3222,7 @@ msgid "Performance across your channels"
 msgstr ""
 
 #: src/components/dashboardWidget/DashboardWidget.tsx:745
-#: src/components/postEditor/PostEditorMetabox.tsx:652
+#: src/components/postEditor/PostEditorMetabox.tsx:681
 #: app/Integrations/Abilities/NotificationAbilities.php:70
 #: app/Integrations/WooCommerce/NotificationSettings.php:205
 msgid "Send Notification"
@@ -3260,10 +3315,6 @@ msgstr ""
 msgid "Dismiss All"
 msgstr ""
 
-#: src/components/headers/AlertNotificationDrawer.tsx:200
-msgid "Dismiss"
-msgstr ""
-
 #: src/components/headers/MainHeader.tsx:183
 msgid "What's New?"
 msgstr ""
@@ -3272,8 +3323,131 @@ msgstr ""
 msgid "What's New"
 msgstr ""
 
-#: src/components/headers/PageNavigationHeader.tsx:134
+#: src/components/headers/PageNavigationHeader.tsx:101
+#: src/pages/dashboard/siteNotConnected/components/WhyPushEngage.tsx:48
+msgid "Overview"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:105
+#: src/pages/onboarding/channelConfig.ts:106
+#: src/pages/whatsapp/WhatsappSettings.tsx:211
+#: app/Utils/AdminNavMenuItems.php:94
+msgid "Chat Widgets"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:151
 msgid "New!"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:40
+#: app/Utils/AdminNavMenuItems.php:114
+msgid "About Us"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:41
+msgid "Getting Started"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:46
+msgid "Opt-in Analytics"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:53
+msgid "Segments"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:54
+msgid "Audience Groups"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:56
+#: src/pages/audience/Attributes.tsx:227
+msgid "Attributes"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:62
+msgid "Popup Modals"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:63
+msgid "Widgets"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:64
+msgid "Targeting Rule"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:67
+msgid "System Status"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:68
+msgid "Logs"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:71
+#: src/pages/settings/siteDetails/index.tsx:328
+msgid "Site Details"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:72
+#: src/pages/settings/apiKeys/index.tsx:216
+msgid "API Keys"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:73
+#: src/components/onboarding/FinalStep.tsx:229
+#: src/pages/settings/autoPush/index.tsx:216
+msgid "Auto Push Settings"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:75
+msgid "Default Settings"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:79
+msgid "Advanced Settings"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:82
+msgid "Misc"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:83
+msgid "Billing"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:84
+msgid "User Management"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:85
+#: src/pages/settings/integrations/index.tsx:121
+msgid "Integrations"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:88
+#: src/components/onboarding/setup/SetupWhatsappAutomation.tsx:146
+#: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:184
+#: src/pages/whatsapp/WhatsappAutomation.tsx:168
+#: src/pages/woocommerce/WooAutomations.tsx:694
+#: src/pages/woocommerce/WooWhatsappAutomation.tsx:158
+msgid "Automation"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:90
+#: src/pages/analytics/OptinAnalytics.tsx:288
+#: src/pages/chatWidget/ChannelSettingsDrawer.tsx:175
+#: app/Utils/AdminNavMenuItems.php:102
+#: app/Utils/ToolsStatus.php:215
+msgid "Settings"
+msgstr ""
+
+#: src/components/headers/PageNavigationHeader.tsx:94
+#: src/pages/onboarding/channelConfig.ts:42
+#: app/Integrations/WooCommerce/NotificationActions.php:110
+#: app/Integrations/WooCommerce/NotificationSettings.php:226
+msgid "Push Notifications"
 msgstr ""
 
 #: src/components/headers/siteAlert/EmailVerificationAlert.tsx:25
@@ -3436,11 +3610,6 @@ msgstr ""
 msgid "Create a Campaign"
 msgstr ""
 
-#: src/components/onboarding/FinalStep.tsx:229
-#: src/pages/settings/autoPush/index.tsx:202
-msgid "Auto Push Settings"
-msgstr ""
-
 #: src/components/onboarding/FinalStep.tsx:240
 msgid "PushEngage Dashboard"
 msgstr ""
@@ -3495,7 +3664,7 @@ msgstr ""
 #: src/components/onboarding/Welcome.tsx:184
 #: src/components/onboarding/setup/AddCampaigns.tsx:110
 #: src/components/onboarding/setup/RecoverSales.tsx:250
-#: src/components/onboarding/setup/SetupRetargeting.tsx:228
+#: src/components/onboarding/setup/SetupRetargeting.tsx:294
 msgid "Error code: %1s"
 msgstr ""
 
@@ -3512,12 +3681,12 @@ msgid "Let’s get you set up."
 msgstr ""
 
 #: src/components/onboarding/Welcome.tsx:336
-#: src/pages/settings/siteDetails/index.tsx:408
+#: src/pages/settings/siteDetails/index.tsx:367
 msgid "Claim Your Free Account"
 msgstr ""
 
 #: src/components/onboarding/Welcome.tsx:346
-#: src/pages/settings/siteDetails/index.tsx:419
+#: src/pages/settings/siteDetails/index.tsx:378
 msgid "Connect Your Existing Account"
 msgstr ""
 
@@ -3630,10 +3799,10 @@ msgstr ""
 #: src/pages/chatWidget/ChannelSettingsDrawer.tsx:512
 #: src/pages/design/TargetingRule.tsx:482
 #: src/pages/settings/advancedSettings/index.tsx:438
-#: src/pages/settings/autoPush/index.tsx:354
+#: src/pages/settings/autoPush/index.tsx:368
 #: src/pages/settings/defaultSettings/index.tsx:610
-#: src/pages/settings/misc/index.tsx:394
-#: src/pages/settings/siteDetails/index.tsx:620
+#: src/pages/settings/misc/index.tsx:396
+#: src/pages/settings/siteDetails/index.tsx:574
 #: src/pages/whatsapp/WhatsappSettings.tsx:231
 msgid "Save Changes"
 msgstr ""
@@ -3686,7 +3855,7 @@ msgstr[1] ""
 #: src/components/onboarding/setup/SetupWhatsappAutomation.tsx:126
 #: src/components/whatsapp/WhatsappTemplateAnalytics.tsx:435
 #: src/helper/displayPushNotification.tsx:232
-#: src/pages/settings/misc/index.tsx:356
+#: src/pages/settings/misc/index.tsx:358
 #: src/pages/whatsapp/WhatsappAutomation.tsx:136
 #: src/pages/whatsapp/WhatsappSettings.tsx:167
 #: src/pages/whatsapp/WhatsappTemplates.tsx:110
@@ -3709,7 +3878,7 @@ msgid " Mobile"
 msgstr ""
 
 #: src/components/onboarding/setup/EditSubscriptionDialog.tsx:121
-#: src/pages/settings/siteDetails/index.tsx:426
+#: src/pages/settings/siteDetails/index.tsx:385
 msgid "Site Name"
 msgstr ""
 
@@ -3881,68 +4050,82 @@ msgstr ""
 msgid "Upgrade for advanced features"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:106
+#: src/components/onboarding/setup/SetupRetargeting.tsx:129
 msgid "Primary Categories"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:119
+#: src/components/onboarding/setup/SetupRetargeting.tsx:142
 msgid "Target users based on their primary category interactions"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:128
+#: src/components/onboarding/setup/SetupRetargeting.tsx:151
 msgid "Customers"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:140
+#: src/components/onboarding/setup/SetupRetargeting.tsx:163
 msgid "Reach out to users who have made purchases"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:144
+#: src/components/onboarding/setup/SetupRetargeting.tsx:167
 msgid "Leads"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:156
+#: src/components/onboarding/setup/SetupRetargeting.tsx:179
 msgid "Connect with potential customers showing interest"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:221
+#. 1 - Comma separated segment names
+#: src/components/onboarding/setup/SetupRetargeting.tsx:275
+msgid "Some segments could not be created: %1s"
+msgstr ""
+
+#: src/components/onboarding/setup/SetupRetargeting.tsx:287
 msgid "An error was encountered while saving the retargeting settings, please try again."
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:265
+#: src/components/onboarding/setup/SetupRetargeting.tsx:387
 msgid "Step %s: Setup Retargeting"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:270
+#: src/components/onboarding/setup/SetupRetargeting.tsx:392
 msgid "Audience Segments"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:276
+#: src/components/onboarding/setup/SetupRetargeting.tsx:398
 msgid "Create Custom Segment"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:314
+#. 1 - Number of segments the account can still create
+#: src/components/onboarding/setup/SetupRetargeting.tsx:408
+msgid "Your plan allows %1$d more segment(s), so some options are limited. Upgrade your plan to add more segments."
+msgstr ""
+
+#: src/components/onboarding/setup/SetupRetargeting.tsx:414
+msgid "Your account has reached its segment limit, so no new segments can be created here. Upgrade your plan to add more segments."
+msgstr ""
+
+#: src/components/onboarding/setup/SetupRetargeting.tsx:453
 msgid "Business+"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:338
+#: src/components/onboarding/setup/SetupRetargeting.tsx:477
 msgid "View Categories"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:373
+#: src/components/onboarding/setup/SetupRetargeting.tsx:513
 msgid "Unlock Advanced Retargeting"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:374
+#: src/components/onboarding/setup/SetupRetargeting.tsx:514
 msgid "Get access to powerful retargeting features and more"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:375
+#: src/components/onboarding/setup/SetupRetargeting.tsx:515
 msgid "Upgrade Now For $49/year →"
 msgstr ""
 
-#: src/components/onboarding/setup/SetupRetargeting.tsx:393
-#: src/pages/audience/Segments.tsx:338
+#: src/components/onboarding/setup/SetupRetargeting.tsx:533
+#: src/pages/audience/Segments.tsx:317
 msgid "Create a New Segment"
 msgstr ""
 
@@ -3950,14 +4133,6 @@ msgstr ""
 #: src/pages/whatsapp/WhatsappAutomation.tsx:108
 #: src/pages/woocommerce/WooWhatsappAutomation.tsx:101
 msgid "Failed to load WhatsApp automation campaigns"
-msgstr ""
-
-#: src/components/onboarding/setup/SetupWhatsappAutomation.tsx:146
-#: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:184
-#: src/pages/whatsapp/WhatsappAutomation.tsx:168
-#: src/pages/woocommerce/WooAutomations.tsx:694
-#: src/pages/woocommerce/WooWhatsappAutomation.tsx:158
-msgid "Automation"
 msgstr ""
 
 #: src/components/onboarding/setup/SetupWhatsappAutomation.tsx:148
@@ -4036,6 +4211,18 @@ msgstr ""
 msgid "Contact Customer Care"
 msgstr ""
 
+#: src/components/onboarding/setup/retargetingQuota.ts:221
+msgid "Your account has reached its segment limit. Upgrade your plan to add more segments."
+msgstr ""
+
+#: src/components/onboarding/setup/retargetingQuota.ts:227
+msgid "These names belong to deleted segments and are still reserved. Rename the categories or contact support to free the names."
+msgstr ""
+
+#: src/components/onboarding/setup/retargetingQuota.ts:232
+msgid "You can create them later from the Audience > Segments page."
+msgstr ""
+
 #: src/components/onboarding/tasksList/Banner.tsx:112
 msgid "You're making great progress! %1$s/%2$s steps completed"
 msgstr ""
@@ -4072,91 +4259,99 @@ msgstr ""
 msgid "In progress"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:1028
+#: src/components/postEditor/PostEditorMetabox.tsx:1057
 msgid "Upgrade to Business Plan"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:367
+#: src/components/postEditor/PostEditorMetabox.tsx:374
 msgid "Your account does not contain any audience groups."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:372
-msgid "Audience group is a pro feature, not available on the Free Plan."
+#: src/components/postEditor/PostEditorMetabox.tsx:379
+msgid "Audience groups are not included in your current plan. Upgrade your plan to target audience groups."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:387
+#: src/components/postEditor/PostEditorMetabox.tsx:394
 #: src/helper/validateNotification.ts:128
 #: src/pages/settings/validateSettings.ts:42
 msgid "Expiry must be minimum of 1 minute"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:389
+#: src/components/postEditor/PostEditorMetabox.tsx:396
 #: src/helper/validateNotification.ts:127
 #: src/pages/settings/validateSettings.ts:41
 msgid "Expiry can be maximum of 28 days"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:483
+#: src/components/postEditor/PostEditorMetabox.tsx:490
 msgid "Send Push Notification on Update"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:484
+#: src/components/postEditor/PostEditorMetabox.tsx:491
 #: src/constants/workflow.ts:48
 #: app/Integrations/WooCommerce/NotificationSettings.php:165
 msgid "Send Push Notification"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:598
+#: src/components/postEditor/PostEditorMetabox.tsx:607
 msgid "Your account's notification sending feature is currently disabled. To enable it, please upgrade your plan"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:615
+#: src/components/postEditor/PostEditorMetabox.tsx:624
 #: src/pages/settings/Billing/index.tsx:193
 msgid "Update Plan"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:641
+#: src/components/postEditor/PostEditorMetabox.tsx:652
+msgid "Push notifications can't be sent because this site couldn't connect to your PushEngage account. The site's API key may be inactive. Reconnect PushEngage, or ask a site administrator to."
+msgstr ""
+
+#: src/components/postEditor/PostEditorMetabox.tsx:658
+msgid "Go to PushEngage"
+msgstr ""
+
+#: src/components/postEditor/PostEditorMetabox.tsx:670
 msgid "Please verify your email address to begin sending push notifications. Please click the link in the verification email we have sent you."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:680
+#: src/components/postEditor/PostEditorMetabox.tsx:709
 msgid "You have an active RSS auto push campaign for this site. Please ensure that you really want to send this post in Push Notification."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:695
+#: src/components/postEditor/PostEditorMetabox.tsx:724
 msgid "Note: You have 0 active subscribers."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:702
+#: src/components/postEditor/PostEditorMetabox.tsx:731
 msgid "Need help"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:715
+#: src/components/postEditor/PostEditorMetabox.tsx:744
 #: src/pages/settings/defaultSettings/index.tsx:378
 msgid "Notification Preview"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:770
+#: src/components/postEditor/PostEditorMetabox.tsx:799
 msgid "By default, the post title is used as the notification title. However, you have the option to provide a custom notification title in this field."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:796
+#: src/components/postEditor/PostEditorMetabox.tsx:825
 msgid "By default, the post excerpt/content is used as the notification message. However, you have the option to provide a custom notification message in this field."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:805
+#: src/components/postEditor/PostEditorMetabox.tsx:834
 msgid "Notification Expiry"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:829
+#: src/components/postEditor/PostEditorMetabox.tsx:858
 msgid "Large Image"
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:847
+#: src/components/postEditor/PostEditorMetabox.tsx:876
 msgid "The featured image will be used as the large image, but if you have a better image available, you can update it here and use it in the campaign."
 msgstr ""
 
-#: src/components/postEditor/PostEditorMetabox.tsx:900
+#: src/components/postEditor/PostEditorMetabox.tsx:929
 msgid "The notification button URL ensures that subscribers land on the designated page. By default, it will be set to the post URL. If you prefer to redirect them to a custom landing page, please update this field."
 msgstr ""
 
@@ -4170,7 +4365,7 @@ msgid "Please update the access token in PushEngage settings to continue sending
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCampaignCard.tsx:128
-#: src/constants/workflow.ts:177
+#: src/constants/workflow.ts:178
 #: src/pages/woocommerce/WooAutomations.tsx:737
 #: src/pages/workflow/helper.ts:20
 msgid "Inactive"
@@ -4464,7 +4659,7 @@ msgid "Configure your WhatsApp Cloud API settings to enable WhatsApp messaging f
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:130
-#: app/Ajax.php:1329
+#: app/Ajax.php:1590
 msgid "WhatsApp Business ID"
 msgstr ""
 
@@ -4473,7 +4668,7 @@ msgid "The unique identifier for your WhatsApp Business account"
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:142
-#: app/Ajax.php:1330
+#: app/Ajax.php:1591
 msgid "Phone Number ID"
 msgstr ""
 
@@ -4482,7 +4677,7 @@ msgid "The ID of the phone number associated with your WhatsApp Business account
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:156
-#: app/Ajax.php:1332
+#: app/Ajax.php:1593
 msgid "WhatsApp Phone Number"
 msgstr ""
 
@@ -4499,7 +4694,7 @@ msgid "The phone number associated with your WhatsApp Business account in intern
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:190
-#: app/Ajax.php:1331
+#: app/Ajax.php:1592
 msgid "Access Token"
 msgstr ""
 
@@ -4990,7 +5185,7 @@ msgstr ""
 
 #: src/components/whatsapp/whatsappHelper.ts:61
 #: src/constants/wooOrderNotificationTags.ts:33
-#: src/pages/settings/siteDetails/index.tsx:441
+#: src/pages/settings/siteDetails/index.tsx:400
 msgid "Site URL"
 msgstr ""
 
@@ -5176,23 +5371,15 @@ msgstr ""
 msgid "All statistics associated with the deleted segments will be lost. Please ensure that you really want to delete the segment."
 msgstr ""
 
-#: src/constants/confirmationModal.ts:57
-msgid "The current API key will be deactivated. Are you sure you want to generate a new API key?"
-msgstr ""
-
-#: src/constants/confirmationModal.ts:61
-msgid "Yes, Regenerate"
-msgstr ""
-
-#: src/constants/confirmationModal.ts:67
+#: src/constants/confirmationModal.ts:56
 msgid "Are you sure?"
 msgstr ""
 
-#: src/constants/confirmationModal.ts:68
-msgid "Do you want to disconnect your site?"
+#: src/constants/confirmationModal.ts:57
+msgid "Do you want to disconnect your site? This disconnects the plugin and revokes its API key on PushEngage."
 msgstr ""
 
-#: src/constants/confirmationModal.ts:69
+#: src/constants/confirmationModal.ts:61
 msgid "Yes, Disconnect"
 msgstr ""
 
@@ -5521,7 +5708,7 @@ msgid "Point to your RSS feed and Send automatic campaigns to the user for every
 msgstr ""
 
 #: src/constants/planFeatures.ts:15
-msgid "Segment users based on their actions"
+msgid "Create more segments to target users"
 msgstr ""
 
 #: src/constants/planFeatures.ts:156
@@ -5529,7 +5716,7 @@ msgid "Upgrade to PushEngage Business and Select an Audience Group for Your Push
 msgstr ""
 
 #: src/constants/planFeatures.ts:16
-msgid "Create Audience Groups for retargeting"
+msgid "Create more Audience Groups for retargeting"
 msgstr ""
 
 #: src/constants/planFeatures.ts:17
@@ -5864,35 +6051,35 @@ msgstr ""
 msgid "Wait"
 msgstr ""
 
-#: src/constants/workflow.ts:118
+#: src/constants/workflow.ts:119
 msgid "Decision"
 msgstr ""
 
-#: src/constants/workflow.ts:123
+#: src/constants/workflow.ts:124
 msgid "Split Path"
 msgstr ""
 
-#: src/constants/workflow.ts:128
+#: src/constants/workflow.ts:129
 msgid "Exit"
 msgstr ""
 
-#: src/constants/workflow.ts:133
+#: src/constants/workflow.ts:134
 msgid "End"
 msgstr ""
 
-#: src/constants/workflow.ts:143
+#: src/constants/workflow.ts:144
 msgid "Connector"
 msgstr ""
 
-#: src/constants/workflow.ts:153
+#: src/constants/workflow.ts:154
 msgid "Placeholder"
 msgstr ""
 
-#: src/constants/workflow.ts:158
+#: src/constants/workflow.ts:159
 msgid "Skeleton"
 msgstr ""
 
-#: src/constants/workflow.ts:179
+#: src/constants/workflow.ts:180
 msgid "Deleted"
 msgstr ""
 
@@ -6703,7 +6890,7 @@ msgstr ""
 #: src/pages/analytics/OptinAnalytics.tsx:181
 #: src/pages/analytics/Overview.tsx:123
 #: src/pages/audience/Subscribers.tsx:132
-#: src/pages/dashboard/Dashboard.tsx:165
+#: src/pages/dashboard/Dashboard.tsx:176
 msgid "You can only view analytics of maximum 12 months at a time."
 msgstr ""
 
@@ -6717,13 +6904,6 @@ msgstr ""
 
 #: src/pages/analytics/OptinAnalytics.tsx:259
 msgid "Optin Analytics"
-msgstr ""
-
-#: src/pages/analytics/OptinAnalytics.tsx:288
-#: src/pages/chatWidget/ChannelSettingsDrawer.tsx:175
-#: app/Utils/AdminNavMenuItems.php:102
-#: app/Utils/ToolsStatus.php:215
-msgid "Settings"
 msgstr ""
 
 #: src/pages/analytics/OptinAnalytics.tsx:365
@@ -6782,7 +6962,7 @@ msgid "Failed to export attributes"
 msgstr ""
 
 #: src/pages/audience/Attributes.tsx:221
-#: src/pages/audience/AudienceGroups.tsx:179
+#: src/pages/audience/AudienceGroups.tsx:196
 #: src/pages/audience/Subscribers.tsx:163
 #: src/pages/chatWidget/List.tsx:376
 #: src/pages/chatWidget/components/OverviewTab.tsx:90
@@ -6794,10 +6974,6 @@ msgstr ""
 #: src/pages/woocommerce/WooWhatsappAutomation.tsx:140
 #: src/pages/workflow/List.tsx:442
 msgid "Complete Your Setup"
-msgstr ""
-
-#: src/pages/audience/Attributes.tsx:227
-msgid "Attributes"
 msgstr ""
 
 #: src/pages/audience/Attributes.tsx:231
@@ -6844,105 +7020,97 @@ msgstr ""
 msgid "Create a New Attribute"
 msgstr ""
 
-#: src/pages/audience/Attributes.tsx:361
-msgid "OOPS!"
-msgstr ""
-
 #: src/pages/audience/Attributes.tsx:364
 msgid "You have reached the maximum number of subscriber attributes allowed for your account. Need our help? Contact us at"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:143
+#: src/pages/audience/AudienceGroups.tsx:159
 msgid "Audience group removed successfully"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:185
-#: src/pages/audience/Segments.tsx:310
+#: src/pages/audience/AudienceGroups.tsx:205
+#: src/pages/audience/Segments.tsx:289
 msgid "You don't have permission to create/modify segment. Please contact your admin."
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:201
+#: src/pages/audience/AudienceGroups.tsx:221
 msgid "Looks like you haven’t created any Audience Groups yet."
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:202
+#: src/pages/audience/AudienceGroups.tsx:222
 msgid "You can use Audience Groups to combine multiple segments and behavioral patterns to retarget specific parts of your subscriber list."
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:210
+#: src/pages/audience/AudienceGroups.tsx:230
 msgid "Combine segments for precise targeting"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:214
+#: src/pages/audience/AudienceGroups.tsx:234
 msgid "Retarget high‑value audiences easily"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:218
+#: src/pages/audience/AudienceGroups.tsx:238
 msgid "Save time with reusable groups"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:222
+#: src/pages/audience/AudienceGroups.tsx:242
 msgid "Keep audiences organized at scale"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:239
+#: src/pages/audience/AudienceGroups.tsx:259
 msgid "how to create Audience Groups"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:293
+#: src/pages/audience/AudienceGroups.tsx:313
 msgid "Edit Audience Group"
 msgstr ""
 
-#: src/pages/audience/AudienceGroups.tsx:294
+#: src/pages/audience/AudienceGroups.tsx:314
 msgid "Create an Audience Group"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:186
+#: src/pages/audience/Segments.tsx:173
 msgid "Segment deleted successfully!"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:213
+#: src/pages/audience/Segments.tsx:200
 msgid "Looks like you haven’t created any segments yet."
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:214
+#: src/pages/audience/Segments.tsx:201
 msgid "You can use segmentation to send targeted push campaigns that get more views and clicks. Use your WordPress blog categories to create segments."
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:222
+#: src/pages/audience/Segments.tsx:209
 msgid "Target the right audience precisely"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:224
+#: src/pages/audience/Segments.tsx:211
 msgid "Improve engagement with relevance"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:227
+#: src/pages/audience/Segments.tsx:214
 msgid "Use tags and categories instantly"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:231
+#: src/pages/audience/Segments.tsx:218
 msgid "Reusable audiences for all campaigns"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:238
+#: src/pages/audience/Segments.tsx:225
 #: src/pages/triggeredCampaign/List.tsx:286
 msgid "Need some help? Check out this tutorial on how to"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:248
+#: src/pages/audience/Segments.tsx:235
 msgid "create segments"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:301
-msgid "You have reached the maximum number of segments allowed for your account. Please upgrade your plan to add more segments."
-msgstr ""
-
-#: src/pages/audience/Segments.tsx:337
+#: src/pages/audience/Segments.tsx:316
 msgid "Edit Segment"
 msgstr ""
 
-#: src/pages/audience/Segments.tsx:370
+#: src/pages/audience/Segments.tsx:357
 msgid "Tag Category"
 msgstr ""
 
@@ -6951,7 +7119,7 @@ msgid "how to start collecting web push subscribers"
 msgstr ""
 
 #: src/pages/audience/Subscribers.tsx:193
-#: src/pages/dashboard/Dashboard.tsx:211
+#: src/pages/dashboard/Dashboard.tsx:222
 msgid "Quick Stats"
 msgstr ""
 
@@ -8319,27 +8487,27 @@ msgstr ""
 msgid "Triggered Campaigns"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:200
+#: src/pages/dashboard/Dashboard.tsx:211
 msgid "Add a Chat Widget"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:214
+#: src/pages/dashboard/Dashboard.tsx:225
 msgid "An overview of the analytics to understand your web push subscribers."
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:278
+#: src/pages/dashboard/Dashboard.tsx:289
 msgid "Read PushEngage Guide"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:291
+#: src/pages/dashboard/Dashboard.tsx:302
 msgid "Access our premium support today"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:300
+#: src/pages/dashboard/Dashboard.tsx:311
 msgid "View the changelog"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:314
+#: src/pages/dashboard/Dashboard.tsx:325
 msgid "Getting started? Read the beginner's guide"
 msgstr ""
 
@@ -9457,10 +9625,6 @@ msgstr ""
 msgid "If you activate WooCommerce, you can automate:"
 msgstr ""
 
-#: src/pages/dashboard/siteNotConnected/components/WhyPushEngage.tsx:48
-msgid "Overview"
-msgstr ""
-
 #: src/pages/debug/DebugLogs.tsx:116
 msgid "File Name"
 msgstr ""
@@ -9518,6 +9682,7 @@ msgid "File Size"
 msgstr ""
 
 #: src/pages/debug/DebugLogs.tsx:277
+#: src/pages/settings/apiKeys/index.tsx:164
 msgid "Created"
 msgstr ""
 
@@ -9941,12 +10106,6 @@ msgstr ""
 msgid "Complete"
 msgstr ""
 
-#: src/pages/onboarding/channelConfig.ts:106
-#: src/pages/whatsapp/WhatsappSettings.tsx:211
-#: app/Utils/AdminNavMenuItems.php:94
-msgid "Chat Widgets"
-msgstr ""
-
 #: src/pages/onboarding/channelConfig.ts:107
 msgid "Let customers reach you instantly with a one-tap chat experience"
 msgstr ""
@@ -10008,12 +10167,6 @@ msgstr ""
 msgid "WooCommerce is required for WhatsApp integration"
 msgstr ""
 
-#: src/pages/onboarding/channelConfig.ts:42
-#: app/Integrations/WooCommerce/NotificationActions.php:110
-#: app/Integrations/WooCommerce/NotificationSettings.php:226
-msgid "Push Notifications"
-msgstr ""
-
 #: src/pages/onboarding/channelConfig.ts:43
 msgid "Convert visitors with real-time browser notifications"
 msgstr ""
@@ -10069,125 +10222,133 @@ msgstr ""
 msgid "You’re all set to grow your audience and maximize engagement."
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1031
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1017
+msgid "saved"
+msgstr ""
+
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1019
+msgid "sent"
+msgstr ""
+
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1020
+msgid "scheduled"
+msgstr ""
+
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1025
+msgid "Audience group not saved"
+msgstr ""
+
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1026
+msgid "Your account has reached its audience group limit, so the custom audience was used without saving it as an audience group."
+msgstr ""
+
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1037
+msgid "An error occurred!"
+msgstr ""
+
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1094
 msgid "Create New Push Broadcast"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1078
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1141
 msgid "You don't have write permission to perform this action. Please contact your admin."
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1091
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1154
 msgid "Edit Push Broadcast"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1092
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1155
 msgid "New Push Broadcast"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1109
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1172
 msgid "Remove A/B Testing"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1116
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1179
 msgid "Add A/B Testing"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1318
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1382
 msgid "Send to a sample"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1324
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1388
 msgid "Recipient Count"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1376
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1440
 msgid "Send Notification Now"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1377
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1441
 msgid "Schedule Notification"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1388
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1452
 msgid "Save as Draft"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:1405
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:1469
 msgid "Save & Select Audience"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:357
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:382
 msgid "Selected Audience group used in this campaign no longer exists. Please verify the selected audience before sending the campaign."
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:389
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:414
 msgid "Custom audience filter in this campaign has been updated because used segments no longer exist. Please verify the selected audience before sending the campaign."
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:457
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:482
 #: src/pages/pushBroadcast/formatter.ts:130
 msgid "Please select audience group"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:466
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:491
 msgid "Selected audience group no longer exists. Please select another audience group"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:498
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:523
 msgid "An error has occurred!"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:600
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:625
 msgid "Please fix the following issues:"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:622
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:647
 msgid "Notification A has the following errors."
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:628
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:653
 msgid "Notification B has the following errors."
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:709
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:734
 msgid "Please fix the error in custom audience selection."
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:717
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:742
 msgid "Please select an audience group"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:749
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:774
 msgid "Cannot create Intelligent AB Test notification for a sample size less than"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:752
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:777
 msgid "subscribers"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:755
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:780
 msgid "only"
 msgstr ""
 
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:755
+#: src/pages/pushBroadcast/CreateOrEdit.tsx:780
 msgid "subscribers matched"
-msgstr ""
-
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:965
-msgid "saved"
-msgstr ""
-
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:967
-msgid "sent"
-msgstr ""
-
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:968
-msgid "scheduled"
-msgstr ""
-
-#: src/pages/pushBroadcast/CreateOrEdit.tsx:975
-msgid "An error occurred!"
 msgstr ""
 
 #: src/pages/pushBroadcast/List.tsx:281
@@ -10402,80 +10563,152 @@ msgstr ""
 msgid "The Webpage should be opened in"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:149
+#: src/pages/settings/apiKeys/apiKeyHelpers.ts:30
+msgid "Never"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:110
+msgid "Revoke this API key?"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:117
+msgid "Anything using this key stops working immediately. This cannot be undone."
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:124
+msgid "Yes, revoke"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:130
+msgid "API key revoked"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:132
+msgid "Could not revoke the API key."
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:148
+msgid "No description"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:152
+msgid "This plugin"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:159
+msgid "Key"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:169
+msgid "Last used"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:179
+msgid "Used by this plugin. Disconnect the plugin to revoke it."
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:180
+msgid "Revoke key"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:207
+msgid "Only account admins can manage API keys."
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:219
+msgid "API keys let your own code and integrations send notifications and manage subscribers for this site. Each key is independent: create a new one, move your integration to it, then revoke the old one."
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:231
+msgid "Create API key"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:234
+msgid "For security, new keys are created in your PushEngage dashboard, where the key is shown once. This list updates when you come back."
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:242
+msgid "No API keys yet"
+msgstr ""
+
+#: src/pages/settings/apiKeys/index.tsx:55
+msgid "Could not load API keys. Please try again."
+msgstr ""
+
+#: src/pages/settings/autoPush/index.tsx:163
 msgid "Auto push settings updated successfully"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:155
+#: src/pages/settings/autoPush/index.tsx:169
 msgid "Failed to update auto push settings."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:181
+#: src/pages/settings/autoPush/index.tsx:195
 msgid "You don't have permission to create/modify auto push settings. Please contact your admin."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:207
+#: src/pages/settings/autoPush/index.tsx:221
 msgid "Auto Push is a convenient feature designed to streamline your workflow by automatically sending push notifications whenever you publish or edit a post. With Auto Push, you can ensure that your audience is promptly notified of any updates or new content you create."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:219
+#: src/pages/settings/autoPush/index.tsx:233
 #: src/pages/settings/integrations/components/IntegrationModal.tsx:50
 msgid "Watch How to Get Started"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:226
+#: src/pages/settings/autoPush/index.tsx:240
 msgid "You have an active RSS auto push campaign for this site. Please ensure that you really want to send your posts in Push Notification."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:236
+#: src/pages/settings/autoPush/index.tsx:250
 msgid "Auto Push"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:241
+#: src/pages/settings/autoPush/index.tsx:255
 msgid "Automatically send a push notification to your subscribers every time you publish a new post."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:260
+#: src/pages/settings/autoPush/index.tsx:274
 msgid "Use featured image from post as notification large image"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:277
+#: src/pages/settings/autoPush/index.tsx:291
 msgid "Enable Multi-action buttons"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:282
+#: src/pages/settings/autoPush/index.tsx:296
 msgid "Post Types"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:289
+#: src/pages/settings/autoPush/index.tsx:303
 msgid "Select Post Types"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:296
+#: src/pages/settings/autoPush/index.tsx:310
 msgid "Choose post types for automatic push notifications. Whenever a post is published with one of the selected post types, a push notification will be sent to the specified users."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:305
+#: src/pages/settings/autoPush/index.tsx:319
 msgid "Roles allowed"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:315
+#: src/pages/settings/autoPush/index.tsx:329
 msgid "Select roles…"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:322
+#: src/pages/settings/autoPush/index.tsx:336
 msgid "Users with these roles can see PushEngage settings in the post editor (e.g. the auto-push checkbox and pre-publish checklist). Administrators always have access."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:331
+#: src/pages/settings/autoPush/index.tsx:345
 msgid "Notification Icon Image "
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:335
+#: src/pages/settings/autoPush/index.tsx:349
 msgid "Use featured image from post"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:339
+#: src/pages/settings/autoPush/index.tsx:353
 msgid "Use site icon"
 msgstr ""
 
@@ -10535,10 +10768,6 @@ msgstr ""
 msgid "Show Plugin Details"
 msgstr ""
 
-#: src/pages/settings/integrations/index.tsx:121
-msgid "Integrations"
-msgstr ""
-
 #: src/pages/settings/integrations/index.tsx:125
 msgid "Manage PushEngage integrations with third-party apps and services."
 msgstr ""
@@ -10569,209 +10798,221 @@ msgstr ""
 msgid "Recover lost sales and boost revenue with intelligent Cart and Browse Abandonment automations. Re-engage customers who leave without completing their purchase by sending timely, personalized reminders that bring them back to your store."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:106
+#: src/pages/settings/misc/index.tsx:112
 msgid "Debug mode disabled and log files deleted successfully"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:116
+#: src/pages/settings/misc/index.tsx:122
 msgid "Failed to initialize debug log."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:117
+#: src/pages/settings/misc/index.tsx:123
 msgid "Failed to delete debug log files."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:123
+#: src/pages/settings/misc/index.tsx:129
 msgid "Permission Issue Detected"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:124
+#: src/pages/settings/misc/index.tsx:130
 msgid "Please ensure the WordPress uploads directory has write permissions (755 or 775). Contact your hosting provider if needed."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:132
+#: src/pages/settings/misc/index.tsx:138
 msgid "Storage Issue Detected"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:133
+#: src/pages/settings/misc/index.tsx:139
 msgid "Please free up some disk space on your server to enable debug logging."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:143
+#: src/pages/settings/misc/index.tsx:149
 msgid "Delete Logs Error"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:216
+#: src/pages/settings/misc/index.tsx:218
 msgid "Failed to validate debug log directory."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:234
+#: src/pages/settings/misc/index.tsx:236
 msgid "Debug Mode Validation Failed"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:235
+#: src/pages/settings/misc/index.tsx:237
 msgid "Debug mode was previously enabled but the log directory is no longer accessible. Debug mode has been disabled."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:248
+#: src/pages/settings/misc/index.tsx:250
 msgid "Failed to fetch misc data"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:275
+#: src/pages/settings/misc/index.tsx:277
 msgid "You don't have permission to create/modify misc settings. Please contact your admin."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:293
+#: src/pages/settings/misc/index.tsx:295
 msgid "Misc Settings"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:294
+#: src/pages/settings/misc/index.tsx:296
 msgid "Hide Admin Bar Menu"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:298
+#: src/pages/settings/misc/index.tsx:300
 msgid "Check this option to hide the PushEngage admin bar menu."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:303
+#: src/pages/settings/misc/index.tsx:305
 msgid "Hide PushEngage Dashboard widget"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:307
+#: src/pages/settings/misc/index.tsx:309
 msgid "Check this option to hide the PushEngage dashboard widget."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:312
+#: src/pages/settings/misc/index.tsx:314
 msgid "Enable Debug Mode"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:321
+#: src/pages/settings/misc/index.tsx:323
 msgid "Enabling this option will log events in the custom PushEngage debug log file."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:328
+#: src/pages/settings/misc/index.tsx:330
 msgid "Debug Mode Error"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:345
+#: src/pages/settings/misc/index.tsx:347
 msgid "View Logs"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:350
+#: src/pages/settings/misc/index.tsx:352
 msgid "Minimum Debug Level"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:353
+#: src/pages/settings/misc/index.tsx:355
 #: app/Utils/AdminNavMenuItems.php:122
 #: app/Utils/ToolsStatus.php:217
 msgid "Debug"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:355
+#: src/pages/settings/misc/index.tsx:357
 msgid "Warning"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:357
+#: src/pages/settings/misc/index.tsx:359
 msgid "Fatal"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:361
+#: src/pages/settings/misc/index.tsx:363
 msgid "Please select the minimum debug level to log in the debug log file. This will help you to filter the logs and see only the logs that you need."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:368
+#: src/pages/settings/misc/index.tsx:370
 msgid "Enable Analytics Tracking"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:379
+#: src/pages/settings/misc/index.tsx:381
 msgid "Collect non-sensitive information from your website, such as PHP version and features used, to help us make smarter decisions, and build features that actually matter to you."
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:58
+#: src/pages/settings/misc/index.tsx:64
 msgid "Misc settings updated successfully"
 msgstr ""
 
-#: src/pages/settings/misc/index.tsx:67
+#: src/pages/settings/misc/index.tsx:73
 msgid "Failed to update misc settings."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:250
+#: src/pages/settings/siteDetails/index.tsx:181
+msgid "Site disconnected"
+msgstr ""
+
+#: src/pages/settings/siteDetails/index.tsx:182
+msgid "The plugin's API key could not be revoked on PushEngage, so it may still be active. Revoke it from the API Keys page in your PushEngage dashboard."
+msgstr ""
+
+#: src/pages/settings/siteDetails/index.tsx:194
+msgid "Disconnect did not finish. Please try again."
+msgstr ""
+
+#: src/pages/settings/siteDetails/index.tsx:262
 msgid "Site details updated successfully"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:289
-msgid "Api key generated successfully"
-msgstr ""
-
-#: src/pages/settings/siteDetails/index.tsx:347
+#: src/pages/settings/siteDetails/index.tsx:306
 msgid "You don't have permission to create/modify settings. Please contact your admin."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:369
-msgid "Site Details"
-msgstr ""
-
-#: src/pages/settings/siteDetails/index.tsx:373
+#: src/pages/settings/siteDetails/index.tsx:332
 msgid "We make it effortless for you to implement web push notifications and send push notifications, right inside the WordPress dashboard."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:380
+#: src/pages/settings/siteDetails/index.tsx:339
 msgid "License"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:397
+#: src/pages/settings/siteDetails/index.tsx:356
 msgid "Disconnect"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:411
+#: src/pages/settings/siteDetails/index.tsx:370
 msgid "or"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:454
+#: src/pages/settings/siteDetails/index.tsx:413
 msgid "Upload Your Site icon"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:471
+#: src/pages/settings/siteDetails/index.tsx:430
 msgid "Change Image"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:486
+#: src/pages/settings/siteDetails/index.tsx:445
 msgid "Upload Image"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:496
+#: src/pages/settings/siteDetails/index.tsx:456
 msgid "API Key"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:521
-msgid "Regenerate API Key"
+#: src/pages/settings/siteDetails/index.tsx:461
+msgid "Not available"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:525
+#: src/pages/settings/siteDetails/index.tsx:465
+msgid "This plugin uses this key automatically. PushEngage stores only a fingerprint of it, so it cannot be shown again."
+msgstr ""
+
+#: src/pages/settings/siteDetails/index.tsx:473
+msgid "Manage API keys"
+msgstr ""
+
+#: src/pages/settings/siteDetails/index.tsx:479
 msgid "Website Time Zone"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:545
+#: src/pages/settings/siteDetails/index.tsx:499
 msgid "Geolocation"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:551
+#: src/pages/settings/siteDetails/index.tsx:505
 msgid "This helps you personalize your website notifications based on user’s location & timezones."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:557
+#: src/pages/settings/siteDetails/index.tsx:511
 msgid "PushEngage branding"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:571
+#: src/pages/settings/siteDetails/index.tsx:525
 msgid "Remove \"Powered By PushEngage\""
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:577
+#: src/pages/settings/siteDetails/index.tsx:531
 msgid "Toggle the switch to enable/disable the \"Powered by PushEngage\" label. The changes may take up to 2 minutes to reflect on your site."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:603
+#: src/pages/settings/siteDetails/index.tsx:557
 msgid "The \"Powered by PushEngage\" label cannot be removed on the free plan. <a>Upgrade to PushEngage Pro</a> to remove it."
 msgstr ""
 
@@ -11575,7 +11816,11 @@ msgstr ""
 msgid "https://www.pushengage.com/?utm_source=WordPress&utm_campaign=Plugin&utm_medium=pluginHeader&utm_content=author-uri-link"
 msgstr ""
 
-#: app/Ajax.php:146
+#: app/Admin.php:183
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: app/Ajax.php:148
 #: app/Integrations/WooCommerce/NotificationActions.php:191
 #: app/Integrations/WooCommerce/NotificationActions.php:256
 #: app/Integrations/WooCommerce/Woo.php:548
@@ -11586,72 +11831,81 @@ msgstr ""
 msgid "Permission denied. Please make sure you have required permission to perform this action."
 msgstr ""
 
-#: app/Ajax.php:204
+#: app/Ajax.php:207
 msgid "An error was encountered while connecting your account, please try again"
 msgstr ""
 
-#: app/Ajax.php:623
+#: app/Ajax.php:230
+msgid "We could not verify your account with PushEngage. Please try again, and contact support if the problem persists."
+msgstr ""
+
+#: app/Ajax.php:641
 msgid "Invalid attribute key."
 msgstr ""
 
-#: app/Ajax.php:1027
+#: app/Ajax.php:1089
 msgid "Invalid request. Campaign Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1136
+#: app/Ajax.php:1198
+#: app/Ajax.php:1204
 msgid "Invalid request. Retargeting Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1215
+#: app/Ajax.php:1420
+msgid "Could not check whether a segment with this name already exists. Please try again."
+msgstr ""
+
+#: app/Ajax.php:1476
 msgid "Invalid request. Recover Sales Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1307
-#: app/Ajax.php:1849
+#: app/Ajax.php:1568
+#: app/Ajax.php:2110
 msgid "Please enter the WhatsApp phone number in international format with country code without + sign (e.g. 919876543210)"
 msgstr ""
 
-#: app/Ajax.php:1319
-#: app/Ajax.php:1861
+#: app/Ajax.php:1580
+#: app/Ajax.php:2122
 msgid "WhatsApp phone number should be between 10 and 15 digits including country code."
 msgstr ""
 
 #. translators: %s: field label
-#: app/Ajax.php:1341
+#: app/Ajax.php:1602
 #, php-format
 msgid "%s is required."
 msgstr ""
 
-#: app/Ajax.php:1482
-#: app/Ajax.php:1652
+#: app/Ajax.php:1743
+#: app/Ajax.php:1913
 msgid "Campaign data is required."
 msgstr ""
 
-#: app/Ajax.php:1489
+#: app/Ajax.php:1750
 msgid "Invalid campaign id."
 msgstr ""
 
-#: app/Ajax.php:1495
+#: app/Ajax.php:1756
 msgid "Unknown campaign id."
 msgstr ""
 
-#: app/Ajax.php:1666
+#: app/Ajax.php:1927
 msgid "Campaign ID is required."
 msgstr ""
 
-#: app/Ajax.php:1879
+#: app/Ajax.php:2140
 msgid "Horizontal offset must be between 0 and 200 pixels."
 msgstr ""
 
-#: app/Ajax.php:1889
+#: app/Ajax.php:2150
 msgid "Vertical offset must be between 0 and 200 pixels."
 msgstr ""
 
-#: app/Ajax.php:1900
+#: app/Ajax.php:2161
 msgid "Z-Index must be between 1 and 999999."
 msgstr ""
 
-#: app/Ajax.php:1911
+#: app/Ajax.php:2172
 msgid "WhatsApp phone number is required when the feature is enabled."
 msgstr ""
 
@@ -11678,18 +11932,18 @@ msgstr ""
 msgid "PushEngage Push Notification Settings"
 msgstr ""
 
-#: app/EnqueueAssets.php:284
+#: app/EnqueueAssets.php:286
 msgid "Give us a 5-star rating!"
 msgstr ""
 
 #. Translators: 1 - The plugin name ("PushEngage"), - 2 - This placeholder will be replaced with star icons, - 3 - "WordPress.org" - 4 - The plugin name ("PushEngage").
-#: app/EnqueueAssets.php:299
+#: app/EnqueueAssets.php:301
 #, php-format
 msgid "Please rate %1$s %2$s on %3$s to help us spread the word. Thank you from the PushEngage team!"
 msgstr ""
 
 #. Translators: 1 - WordPress Version, - 2 - The plugin version
-#: app/EnqueueAssets.php:314
+#: app/EnqueueAssets.php:316
 #, php-format
 msgid "WordPress %1$s | PushEngage %2$s"
 msgstr ""
@@ -11698,22 +11952,19 @@ msgstr ""
 msgid "Upstream API error."
 msgstr ""
 
-#: app/Includes/Api/HttpAPI.php:131
-#: app/Includes/Api/HttpAPI.php:205
+#: app/Includes/Api/HttpAPI.php:116
 msgid "Site not connected. Please make sure to connect your site first."
 msgstr ""
 
-#: app/Includes/Api/HttpAPI.php:174
-#: app/Includes/Api/HttpAPI.php:248
-#: app/Includes/Api/HttpAPI.php:326
+#: app/Includes/Api/HttpAPI.php:133
 msgid "Invalid response from server"
 msgstr ""
 
-#: app/Includes/Api/ProxyController.php:90
+#: app/Includes/Api/ProxyController.php:91
 msgid "You don't have permission to access this PushEngage resource."
 msgstr ""
 
-#: app/Includes/Api/ProxyController.php:200
+#: app/Includes/Api/ProxyController.php:201
 msgid "Upstream returned a non-JSON response."
 msgstr ""
 
@@ -11857,7 +12108,7 @@ msgstr ""
 msgid "Total active subscribers."
 msgstr ""
 
-#: app/Integrations/Abilities/AnalyticsAbilities.php:223
+#: app/Integrations/Abilities/AnalyticsAbilities.php:217
 msgid "start_created_at and end_created_at must be valid dates in YYYY-MM-DD format."
 msgstr ""
 
@@ -11953,61 +12204,61 @@ msgstr ""
 msgid "Notification status: sent or draft."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:115
+#: app/Integrations/Abilities/NotificationAbilities.php:107
 msgid "Optional. Send only to these saved audience group IDs (1-20). Discover IDs with list-audience-groups. Omit to send to all subscribers. Cannot be combined with segment_ids."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:126
+#: app/Integrations/Abilities/NotificationAbilities.php:110
 msgid "Optional. Send only to subscribers in these segment IDs (1-20). Discover IDs with list-segments. Omit to send to all subscribers. Cannot be combined with audience_groups."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:153
+#: app/Integrations/Abilities/NotificationAbilities.php:137
 msgid "Get Notification"
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:154
+#: app/Integrations/Abilities/NotificationAbilities.php:138
 msgid "Returns details for a single notification."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:165
+#: app/Integrations/Abilities/NotificationAbilities.php:149
 msgid "The notification ID."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:198
+#: app/Integrations/Abilities/NotificationAbilities.php:182
 msgid "List Notifications"
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:199
+#: app/Integrations/Abilities/NotificationAbilities.php:183
 msgid "Lists push notifications, with optional status filter and pagination."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:211
+#: app/Integrations/Abilities/NotificationAbilities.php:195
 msgid "Filter by notification status."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:217
+#: app/Integrations/Abilities/NotificationAbilities.php:201
 msgid "Number of notifications to return (1-100, default 10)."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:222
+#: app/Integrations/Abilities/NotificationAbilities.php:206
 msgid "Page number for pagination (default 1)."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:379
-msgid "Pass either audience_groups or segment_ids, not both."
-msgstr ""
-
-#: app/Integrations/Abilities/NotificationAbilities.php
+#: app/Integrations/Abilities/NotificationAbilities.php:319
 msgid "title, message and notification_url must not be empty."
 msgstr ""
 
+#: app/Integrations/Abilities/NotificationAbilities.php:397
+msgid "Pass either audience_groups or segment_ids, not both."
+msgstr ""
+
 #. translators: %s: input parameter name
-#: app/Integrations/Abilities/NotificationAbilities.php
+#: app/Integrations/Abilities/NotificationAbilities.php:442
 #, php-format
 msgid "%s must contain only positive integer IDs."
 msgstr ""
 
-#: app/Integrations/Abilities/NotificationAbilities.php:410
+#: app/Integrations/Abilities/NotificationAbilities.php:461
 msgid "A valid notification_id is required."
 msgstr ""
 
@@ -12300,14 +12551,20 @@ msgstr ""
 msgid "Notification for order status ( %s ) is disabled for both admin and customers"
 msgstr ""
 
+#. translators: 1: Order Action Type, 2: Error message.
+#: app/Integrations/WooCommerce/NotificationHandler.php:229
+#, php-format
+msgid "Push Notification to customer failed for order status - %1$s: %2$s"
+msgstr ""
+
 #. translators: %s: Order Action Type.
-#: app/Integrations/WooCommerce/NotificationHandler.php:228
+#: app/Integrations/WooCommerce/NotificationHandler.php:239
 #, php-format
 msgid "Push Notification sent to customer for order status - %s."
 msgstr ""
 
 #. translators: %s: Order Action Type.
-#: app/Integrations/WooCommerce/NotificationHandler.php:268
+#: app/Integrations/WooCommerce/NotificationHandler.php:280
 #, php-format
 msgid "Push Notification sent to admin for order status - %s."
 msgstr ""
@@ -12608,10 +12865,6 @@ msgstr ""
 msgid "Design"
 msgstr ""
 
-#: app/Utils/AdminNavMenuItems.php:114
-msgid "About Us"
-msgstr ""
-
 #: app/Utils/NonceChecker.php:18
 #: app/WhatsNew.php:105
 msgid "Invalid security token sent."
@@ -12831,6 +13084,18 @@ msgstr ""
 
 #: app/Utils/ToolsStatus.php:218
 msgid "Other"
+msgstr ""
+
+#: views/api-key-invalid-notice.php:3
+msgid "PushEngage can’t connect to your account."
+msgstr ""
+
+#: views/api-key-invalid-notice.php:7
+msgid "This site’s PushEngage API key isn’t working (it may have been revoked), so push notifications can’t be sent. Reconnect your account to continue."
+msgstr ""
+
+#: views/api-key-invalid-notice.php:15
+msgid "Reconnect PushEngage"
 msgstr ""
 
 #: views/encryption-key-mismatch-error-notice.php:3
