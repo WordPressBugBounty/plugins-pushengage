@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later..
 msgid ""
 msgstr ""
-"Project-Id-Version: PushEngage 4.3.0\n"
+"Project-Id-Version: PushEngage 4.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pushengage-wordpress-plugin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-03T12:16:33+00:00\n"
+"POT-Creation-Date: 2026-11-25T17:17:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pushengage\n"
@@ -36,11 +36,11 @@ msgid "Upgrade to %1s Plan"
 msgstr ""
 
 #: src/components/FlyoutButton.tsx:126
-msgid "Setup Chat Widget"
+msgid "Set Up Chat Widget"
 msgstr ""
 
 #: src/components/FlyoutButton.tsx:137
-msgid "Setup WhatsApp"
+msgid "Set Up WhatsApp"
 msgstr ""
 
 #: src/components/FlyoutButton.tsx:170
@@ -97,31 +97,41 @@ msgstr ""
 msgid "Offer will be applied automatically"
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:105
-msgid "Try again"
-msgstr ""
-
-#: src/components/ServerErrorModal.tsx:105
-msgid "Reconnect"
-msgstr ""
-
-#: src/components/ServerErrorModal.tsx:73
+#: src/components/ServerErrorModal.tsx:104
 msgid "This plugin's PushEngage API key isn't working (it may have been revoked). Reconnect your account to continue."
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:78
+#: src/components/ServerErrorModal.tsx:108
+msgid "PushEngage could not authorize this request. If it keeps happening, reconnect your account."
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:113
+msgid "Your API key is working, so the plugin stays connected. Please try again in a few minutes."
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:119
 msgid "The plugin could not be disconnected so you can reconnect. Please try again."
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:92
+#: src/components/ServerErrorModal.tsx:133
 #: src/components/headers/AlertNotificationDrawer.tsx:200
+#: src/pages/dashboard/IntegrationNotice.tsx:47
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:192
 msgid "Dismiss"
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:92
+#: src/components/ServerErrorModal.tsx:133
 #: src/components/campaign/pushBroadcast/PushTableSorter.tsx:34
-#: src/pages/settings/siteDetails/index.tsx:186
+#: src/pages/settings/siteDetails/index.tsx:193
 msgid "Okay"
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:146
+msgid "Try again"
+msgstr ""
+
+#: src/components/ServerErrorModal.tsx:146
+msgid "Reconnect"
 msgstr ""
 
 #: src/components/ai/AiCreditSummary.tsx:102
@@ -529,18 +539,18 @@ msgid "cannot be longer than 255 characters"
 msgstr ""
 
 #: src/components/audience/AdvanceAudienceFilterForm.tsx:588
-msgid "only alphabets, numbers,(-) and (_) allowed"
+msgid "Only letters, numbers, hyphens (-) and underscores (_) are allowed."
 msgstr ""
 
-#: src/components/audience/AdvanceAudienceFilterForm.tsx:592
+#: src/components/audience/AdvanceAudienceFilterForm.tsx:595
 msgid "attribute name"
 msgstr ""
 
-#: src/components/audience/AdvanceAudienceFilterForm.tsx:633
+#: src/components/audience/AdvanceAudienceFilterForm.tsx:636
 msgid "Remove this group rule"
 msgstr ""
 
-#: src/components/audience/AdvanceAudienceFilterForm.tsx:646
+#: src/components/audience/AdvanceAudienceFilterForm.tsx:649
 #: src/components/campaign/drip/CustomSegmentSelection.tsx:150
 msgid "all"
 msgstr ""
@@ -553,7 +563,7 @@ msgstr ""
 msgid "of the following rule"
 msgstr ""
 
-#: src/components/audience/AdvanceAudienceFilterForm.tsx:730
+#: src/components/audience/AdvanceAudienceFilterForm.tsx:733
 msgid "Condition is required"
 msgstr ""
 
@@ -561,15 +571,15 @@ msgstr ""
 msgid "Remove this filter rule"
 msgstr ""
 
-#: src/components/audience/AdvanceAudienceFilterForm.tsx:791
+#: src/components/audience/AdvanceAudienceFilterForm.tsx:794
 msgid "Click here to add a new 'AND' rule in the current group"
 msgstr ""
 
-#: src/components/audience/AdvanceAudienceFilterForm.tsx:809
+#: src/components/audience/AdvanceAudienceFilterForm.tsx:812
 msgid "Add filter rule"
 msgstr ""
 
-#: src/components/audience/AdvanceAudienceFilterForm.tsx:832
+#: src/components/audience/AdvanceAudienceFilterForm.tsx:835
 msgid "Add group rule"
 msgstr ""
 
@@ -1111,7 +1121,7 @@ msgid "Gender"
 msgstr ""
 
 #: src/components/audience/SubscriberFieldsTable.tsx:34
-msgid "Date Of birth"
+msgid "Date of birth"
 msgstr ""
 
 #: src/components/audience/SubscriberFieldsTable.tsx:38
@@ -1454,7 +1464,7 @@ msgid "No Audience Group Found!"
 msgstr ""
 
 #: src/components/campaign/AudienceGroupDropdown.tsx:59
-msgid "Please use send to custom audience option or create new audience group."
+msgid "Use the Send to Custom Audience option, or create a new audience group."
 msgstr ""
 
 #: src/components/campaign/AudienceGroupDropdown.tsx:71
@@ -1799,7 +1809,7 @@ msgid "Send Notifications in Subscribers timezone"
 msgstr ""
 
 #: src/components/campaign/PushSend.tsx:139
-msgid "is enabled, multiple scheduled notifications will be created, each in different timezone of subscribers. If scheduled time is elapsed in a timezone, then notifications will be sent immediately to those subscribers."
+msgid "is enabled, one scheduled notification is created for each subscriber timezone. If the scheduled time has already passed in a timezone, the notification is sent to those subscribers immediately."
 msgstr ""
 
 #: src/components/campaign/PushSend.tsx:145
@@ -2513,7 +2523,7 @@ msgid "Insert Notification Image"
 msgstr ""
 
 #: src/components/campaign/notification/Image.tsx:46
-#: src/pages/settings/siteDetails/index.tsx:451
+#: src/pages/settings/siteDetails/index.tsx:458
 msgid "Recommended size: 192px x 192px (JPG, PNG up to 1 MB)"
 msgstr ""
 
@@ -2619,7 +2629,7 @@ msgid "API"
 msgstr ""
 
 #: src/components/campaign/pushBroadcast/PushAdvancedFilterDropdown.tsx:167
-#: src/pages/dashboard/Dashboard.tsx:191
+#: src/pages/dashboard/Dashboard.tsx:192
 #: app/Utils/AdminNavMenuItems.php:30
 msgid "Dashboard"
 msgstr ""
@@ -3150,7 +3160,7 @@ msgid "Priority Support"
 msgstr ""
 
 #: src/components/common/tables/DataTable.tsx:34
-msgid "No item found"
+msgid "No items found."
 msgstr ""
 
 #: src/components/dashboardWidget/DashboardWidget.tsx:153
@@ -3386,7 +3396,7 @@ msgid "Logs"
 msgstr ""
 
 #: src/components/headers/PageNavigationHeader.tsx:71
-#: src/pages/settings/siteDetails/index.tsx:328
+#: src/pages/settings/siteDetails/index.tsx:335
 msgid "Site Details"
 msgstr ""
 
@@ -3557,6 +3567,7 @@ msgid "Update Location"
 msgstr ""
 
 #: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:509
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:131
 msgid "Learn More"
 msgstr ""
 
@@ -3673,7 +3684,7 @@ msgid "An error was encountered while connecting your account, please try again.
 msgstr ""
 
 #: src/components/onboarding/Welcome.tsx:320
-msgid "Welcome to PushEngage Setup Wizard!"
+msgid "Welcome to the PushEngage Setup Wizard!"
 msgstr ""
 
 #: src/components/onboarding/Welcome.tsx:323
@@ -3681,12 +3692,12 @@ msgid "Let’s get you set up."
 msgstr ""
 
 #: src/components/onboarding/Welcome.tsx:336
-#: src/pages/settings/siteDetails/index.tsx:367
+#: src/pages/settings/siteDetails/index.tsx:374
 msgid "Claim Your Free Account"
 msgstr ""
 
 #: src/components/onboarding/Welcome.tsx:346
-#: src/pages/settings/siteDetails/index.tsx:378
+#: src/pages/settings/siteDetails/index.tsx:385
 msgid "Connect Your Existing Account"
 msgstr ""
 
@@ -3802,7 +3813,7 @@ msgstr ""
 #: src/pages/settings/autoPush/index.tsx:368
 #: src/pages/settings/defaultSettings/index.tsx:610
 #: src/pages/settings/misc/index.tsx:396
-#: src/pages/settings/siteDetails/index.tsx:574
+#: src/pages/settings/siteDetails/index.tsx:581
 #: src/pages/whatsapp/WhatsappSettings.tsx:231
 msgid "Save Changes"
 msgstr ""
@@ -3878,7 +3889,7 @@ msgid " Mobile"
 msgstr ""
 
 #: src/components/onboarding/setup/EditSubscriptionDialog.tsx:121
-#: src/pages/settings/siteDetails/index.tsx:385
+#: src/pages/settings/siteDetails/index.tsx:392
 msgid "Site Name"
 msgstr ""
 
@@ -4084,7 +4095,7 @@ msgid "An error was encountered while saving the retargeting settings, please tr
 msgstr ""
 
 #: src/components/onboarding/setup/SetupRetargeting.tsx:387
-msgid "Step %s: Setup Retargeting"
+msgid "Step %s: Set Up Retargeting"
 msgstr ""
 
 #: src/components/onboarding/setup/SetupRetargeting.tsx:392
@@ -4659,7 +4670,7 @@ msgid "Configure your WhatsApp Cloud API settings to enable WhatsApp messaging f
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:130
-#: app/Ajax.php:1590
+#: app/Ajax.php:1693
 msgid "WhatsApp Business ID"
 msgstr ""
 
@@ -4668,7 +4679,7 @@ msgid "The unique identifier for your WhatsApp Business account"
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:142
-#: app/Ajax.php:1591
+#: app/Ajax.php:1694
 msgid "Phone Number ID"
 msgstr ""
 
@@ -4677,7 +4688,7 @@ msgid "The ID of the phone number associated with your WhatsApp Business account
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:156
-#: app/Ajax.php:1593
+#: app/Ajax.php:1696
 msgid "WhatsApp Phone Number"
 msgstr ""
 
@@ -4694,7 +4705,7 @@ msgid "The phone number associated with your WhatsApp Business account in intern
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:190
-#: app/Ajax.php:1592
+#: app/Ajax.php:1695
 msgid "Access Token"
 msgstr ""
 
@@ -5185,7 +5196,7 @@ msgstr ""
 
 #: src/components/whatsapp/whatsappHelper.ts:61
 #: src/constants/wooOrderNotificationTags.ts:33
-#: src/pages/settings/siteDetails/index.tsx:400
+#: src/pages/settings/siteDetails/index.tsx:407
 msgid "Site URL"
 msgstr ""
 
@@ -5344,7 +5355,7 @@ msgid "The selected trigger is in draft mode. It will not be sent to subscribers
 msgstr ""
 
 #: src/constants/confirmationModal.ts:11
-msgid "Are you sure to resend this notification?"
+msgid "Are you sure you want to resend this notification?"
 msgstr ""
 
 #: src/constants/confirmationModal.ts:12
@@ -5804,7 +5815,7 @@ msgid "Increase average order value with cross-sells and upsells"
 msgstr ""
 
 #: src/constants/planFeatures.ts:262
-msgid "Multiple Notification in Triggered Campaign is a Pro Feature."
+msgid "Multiple notifications in triggered campaigns are a Pro feature."
 msgstr ""
 
 #: src/constants/planFeatures.ts:263
@@ -5888,7 +5899,7 @@ msgid "Upgrade to PushEngage Growth and Send Drip Autoresponder Push Notificatio
 msgstr ""
 
 #: src/constants/planFeatures.ts:36
-msgid "Use attributes tags for personalized campaigns"
+msgid "Use attribute tags for personalized campaigns"
 msgstr ""
 
 #: src/constants/planFeatures.ts:361
@@ -5896,7 +5907,7 @@ msgid "<a>Schedule a drip campaign</a> with multiple notifications for re-engage
 msgstr ""
 
 #: src/constants/planFeatures.ts:369
-msgid "Multiple Notification in Drip Autoresponders is a Pro Feature."
+msgid "Multiple notifications in Drip Autoresponders are a Pro feature."
 msgstr ""
 
 #: src/constants/planFeatures.ts:37
@@ -6152,7 +6163,7 @@ msgid "You did not allow push notification permission"
 msgstr ""
 
 #: src/helper/displayPushNotification.tsx:161
-msgid "You need to grant access to send notifications from this website. Please grant Allow access to send notification to your browser."
+msgid "Allow notifications for this site in your browser settings, then try again."
 msgstr ""
 
 #: src/helper/displayPushNotification.tsx:176
@@ -6432,7 +6443,7 @@ msgid "Minimum delay must be %1d minutes or above."
 msgstr ""
 
 #: src/helper/validateNotification.ts:448
-msgid "Maximum delay can be of 7 days."
+msgid "The maximum delay is 7 days."
 msgstr ""
 
 #: src/helper/validateNotification.ts:45
@@ -6890,7 +6901,7 @@ msgstr ""
 #: src/pages/analytics/OptinAnalytics.tsx:181
 #: src/pages/analytics/Overview.tsx:123
 #: src/pages/audience/Subscribers.tsx:132
-#: src/pages/dashboard/Dashboard.tsx:176
+#: src/pages/dashboard/Dashboard.tsx:177
 msgid "You can only view analytics of maximum 12 months at a time."
 msgstr ""
 
@@ -7029,8 +7040,7 @@ msgid "Audience group removed successfully"
 msgstr ""
 
 #: src/pages/audience/AudienceGroups.tsx:205
-#: src/pages/audience/Segments.tsx:289
-msgid "You don't have permission to create/modify segment. Please contact your admin."
+msgid "You don't have permission to create or modify audience groups. Please contact your admin."
 msgstr ""
 
 #: src/pages/audience/AudienceGroups.tsx:221
@@ -7106,6 +7116,10 @@ msgstr ""
 msgid "create segments"
 msgstr ""
 
+#: src/pages/audience/Segments.tsx:289
+msgid "You don't have permission to create or modify segments. Please contact your admin."
+msgstr ""
+
 #: src/pages/audience/Segments.tsx:316
 msgid "Edit Segment"
 msgstr ""
@@ -7119,7 +7133,7 @@ msgid "how to start collecting web push subscribers"
 msgstr ""
 
 #: src/pages/audience/Subscribers.tsx:193
-#: src/pages/dashboard/Dashboard.tsx:222
+#: src/pages/dashboard/Dashboard.tsx:224
 msgid "Quick Stats"
 msgstr ""
 
@@ -8487,27 +8501,27 @@ msgstr ""
 msgid "Triggered Campaigns"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:211
+#: src/pages/dashboard/Dashboard.tsx:213
 msgid "Add a Chat Widget"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:225
+#: src/pages/dashboard/Dashboard.tsx:227
 msgid "An overview of the analytics to understand your web push subscribers."
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:289
+#: src/pages/dashboard/Dashboard.tsx:291
 msgid "Read PushEngage Guide"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:302
+#: src/pages/dashboard/Dashboard.tsx:304
 msgid "Access our premium support today"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:311
+#: src/pages/dashboard/Dashboard.tsx:313
 msgid "View the changelog"
 msgstr ""
 
-#: src/pages/dashboard/Dashboard.tsx:325
+#: src/pages/dashboard/Dashboard.tsx:327
 msgid "Getting started? Read the beginner's guide"
 msgstr ""
 
@@ -8520,7 +8534,7 @@ msgid "See All Notifications"
 msgstr ""
 
 #: src/pages/dashboard/RecentNotifications.tsx:197
-msgid "You haven‘t created any broadcasts yet."
+msgid "You haven’t created any broadcasts yet."
 msgstr ""
 
 #: src/pages/dashboard/RecentNotifications.tsx:200
@@ -8633,6 +8647,62 @@ msgstr ""
 
 #: src/pages/dashboard/buildAbilitiesRecommendation.ts:95
 msgid "Explore AI Tools"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:123
+msgid "Sync WooCommerce to QuickBooks Online with LedgerPort"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:124
+msgid "Send your WooCommerce orders, customers and products to QuickBooks Online and skip the manual entry. The free LedgerPort plan covers up to 30 orders a month, no credit card required."
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:128
+msgid "Free plan"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:141
+msgid "Install LedgerPort"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:150
+msgid "Activate LedgerPort"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:162
+msgid "Installing and activating the plugin. This takes a few seconds."
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:169
+msgid "Installing"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:179
+msgid "LedgerPort is installed and active"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:182
+msgid "Next, connect QuickBooks Online so your WooCommerce orders start syncing."
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:189
+msgid "Connect QuickBooks Online"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:197
+msgid "We could not install LedgerPort"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:198
+msgid "The install did not finish. Try again in a minute, or add the plugin yourself from WordPress.org."
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:203
+msgid "Try Again"
+msgstr ""
+
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:206
+msgid "Get It From WordPress.org"
 msgstr ""
 
 #: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:100
@@ -9783,15 +9853,15 @@ msgid "Push Single Step opt-in cannot be enabled because the service worker file
 msgstr ""
 
 #: src/pages/design/PopUpModals.tsx:282
-msgid "Subscription dialogbox setting updated"
+msgid "Subscription popup settings updated"
 msgstr ""
 
 #: src/pages/design/PopUpModals.tsx:288
-msgid "Subscription dialogbox setting update failed"
+msgid "Subscription popup settings update failed"
 msgstr ""
 
 #: src/pages/design/PopUpModals.tsx:300
-msgid "You don't have permission to create/modify subscription dialogbox. Please contact your admin."
+msgid "You don't have permission to create or modify subscription popups. Please contact your admin."
 msgstr ""
 
 #: src/pages/design/PopUpModals.tsx:317
@@ -9971,7 +10041,7 @@ msgid "Push Single Step Opt-in"
 msgstr ""
 
 #: src/pages/design/constant.ts:49
-msgid "A single step browser native style for your visitors to opt-in to campaigns."
+msgid "A single-step, browser-native prompt that lets visitors opt in to your notifications."
 msgstr ""
 
 #: src/pages/design/constant.ts:56
@@ -10119,7 +10189,7 @@ msgid "Set up Chat Widgets and turn confused web browsing into engaged conversat
 msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:125
-msgid "Setup Widget"
+msgid "Set Up Widget"
 msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:139
@@ -10139,7 +10209,7 @@ msgid "Connect your WhatsApp Business account to start sending notifications"
 msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:162
-msgid "Setup Automation"
+msgid "Set Up Automation"
 msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:163
@@ -10147,7 +10217,7 @@ msgid "Create and configure your WhatsApp message templates"
 msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:166
-msgid "Setup Templates"
+msgid "Set Up Templates"
 msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:170
@@ -10197,7 +10267,7 @@ msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:80
 #: src/pages/onboarding/helpers.ts:36
-msgid "Setup Retargeting"
+msgid "Set Up Retargeting"
 msgstr ""
 
 #: src/pages/onboarding/channelConfig.ts:86
@@ -10211,7 +10281,7 @@ msgid "Recover Sales"
 msgstr ""
 
 #: src/pages/onboarding/helpers.ts:105
-msgid "Setup Your Site"
+msgid "Set Up Your Site"
 msgstr ""
 
 #: src/pages/onboarding/helpers.ts:107
@@ -10536,7 +10606,7 @@ msgid "Custom Sub Domain"
 msgstr ""
 
 #: src/pages/settings/advancedSettings/index.tsx:338
-msgid "This should be a HTTPS URL. If you decide to host your own sub-domain with HTTPS version on your website, or want us to collect subscribers for your website through a custom URL, you can mention it here. This will be where your subscription will happen and this will be the visible URL in each push notification."
+msgid "This should be an HTTPS URL. If you decide to host your own sub-domain with HTTPS version on your website, or want us to collect subscribers for your website through a custom URL, you can mention it here. This will be where your subscription will happen and this will be the visible URL in each push notification."
 msgstr ""
 
 #: src/pages/settings/advancedSettings/index.tsx:344
@@ -10924,95 +10994,95 @@ msgstr ""
 msgid "Failed to update misc settings."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:181
+#: src/pages/settings/siteDetails/index.tsx:188
 msgid "Site disconnected"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:182
+#: src/pages/settings/siteDetails/index.tsx:189
 msgid "The plugin's API key could not be revoked on PushEngage, so it may still be active. Revoke it from the API Keys page in your PushEngage dashboard."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:194
+#: src/pages/settings/siteDetails/index.tsx:201
 msgid "Disconnect did not finish. Please try again."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:262
+#: src/pages/settings/siteDetails/index.tsx:269
 msgid "Site details updated successfully"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:306
+#: src/pages/settings/siteDetails/index.tsx:313
 msgid "You don't have permission to create/modify settings. Please contact your admin."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:332
+#: src/pages/settings/siteDetails/index.tsx:339
 msgid "We make it effortless for you to implement web push notifications and send push notifications, right inside the WordPress dashboard."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:339
+#: src/pages/settings/siteDetails/index.tsx:346
 msgid "License"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:356
+#: src/pages/settings/siteDetails/index.tsx:363
 msgid "Disconnect"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:370
+#: src/pages/settings/siteDetails/index.tsx:377
 msgid "or"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:413
+#: src/pages/settings/siteDetails/index.tsx:420
 msgid "Upload Your Site icon"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:430
+#: src/pages/settings/siteDetails/index.tsx:437
 msgid "Change Image"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:445
+#: src/pages/settings/siteDetails/index.tsx:452
 msgid "Upload Image"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:456
+#: src/pages/settings/siteDetails/index.tsx:463
 msgid "API Key"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:461
+#: src/pages/settings/siteDetails/index.tsx:468
 msgid "Not available"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:465
+#: src/pages/settings/siteDetails/index.tsx:472
 msgid "This plugin uses this key automatically. PushEngage stores only a fingerprint of it, so it cannot be shown again."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:473
+#: src/pages/settings/siteDetails/index.tsx:480
 msgid "Manage API keys"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:479
+#: src/pages/settings/siteDetails/index.tsx:486
 msgid "Website Time Zone"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:499
+#: src/pages/settings/siteDetails/index.tsx:506
 msgid "Geolocation"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:505
+#: src/pages/settings/siteDetails/index.tsx:512
 msgid "This helps you personalize your website notifications based on user’s location & timezones."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:511
+#: src/pages/settings/siteDetails/index.tsx:518
 msgid "PushEngage branding"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:525
+#: src/pages/settings/siteDetails/index.tsx:532
 msgid "Remove \"Powered By PushEngage\""
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:531
+#: src/pages/settings/siteDetails/index.tsx:538
 msgid "Toggle the switch to enable/disable the \"Powered by PushEngage\" label. The changes may take up to 2 minutes to reflect on your site."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:557
+#: src/pages/settings/siteDetails/index.tsx:564
 msgid "The \"Powered by PushEngage\" label cannot be removed on the free plan. <a>Upgrade to PushEngage Pro</a> to remove it."
 msgstr ""
 
@@ -11555,11 +11625,11 @@ msgid "Send targeted messages to convert visitors who viewed certain pages, such
 msgstr ""
 
 #: src/pages/triggeredCampaign/Selection.tsx:191
-msgid "Recover lost sales and quickly boost revenue with automatically triggered abandon cart push notifications."
+msgid "Recover lost sales and quickly boost revenue with automatically triggered abandoned cart push notifications."
 msgstr ""
 
 #: src/pages/triggeredCampaign/Selection.tsx:224
-msgid "Re-engage your customers and increase conversion using Price Drop Alert Campaigns using the web push"
+msgid "Re-engage customers and increase conversions with price drop alert push notifications."
 msgstr ""
 
 #: src/pages/triggeredCampaign/Selection.tsx:254
@@ -11567,7 +11637,7 @@ msgid "Back in Stock Alert"
 msgstr ""
 
 #: src/pages/triggeredCampaign/Selection.tsx:257
-msgid "Re-engage your customers and increase conversion using Inventory Alert Campaigns using the web push"
+msgid "Re-engage customers and increase conversions with inventory alert push notifications."
 msgstr ""
 
 #: src/pages/triggeredCampaign/Selection.tsx:266
@@ -11816,11 +11886,11 @@ msgstr ""
 msgid "https://www.pushengage.com/?utm_source=WordPress&utm_campaign=Plugin&utm_medium=pluginHeader&utm_content=author-uri-link"
 msgstr ""
 
-#: app/Admin.php:183
+#: app/Admin.php:188
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: app/Ajax.php:148
+#: app/Ajax.php:151
 #: app/Integrations/WooCommerce/NotificationActions.php:191
 #: app/Integrations/WooCommerce/NotificationActions.php:256
 #: app/Integrations/WooCommerce/Woo.php:548
@@ -11831,81 +11901,81 @@ msgstr ""
 msgid "Permission denied. Please make sure you have required permission to perform this action."
 msgstr ""
 
-#: app/Ajax.php:207
+#: app/Ajax.php:210
 msgid "An error was encountered while connecting your account, please try again"
 msgstr ""
 
-#: app/Ajax.php:230
+#: app/Ajax.php:233
 msgid "We could not verify your account with PushEngage. Please try again, and contact support if the problem persists."
 msgstr ""
 
-#: app/Ajax.php:641
+#: app/Ajax.php:734
 msgid "Invalid attribute key."
 msgstr ""
 
-#: app/Ajax.php:1089
+#: app/Ajax.php:1192
 msgid "Invalid request. Campaign Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1198
-#: app/Ajax.php:1204
+#: app/Ajax.php:1301
+#: app/Ajax.php:1307
 msgid "Invalid request. Retargeting Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1420
+#: app/Ajax.php:1523
 msgid "Could not check whether a segment with this name already exists. Please try again."
 msgstr ""
 
-#: app/Ajax.php:1476
+#: app/Ajax.php:1579
 msgid "Invalid request. Recover Sales Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1568
-#: app/Ajax.php:2110
+#: app/Ajax.php:1671
+#: app/Ajax.php:2213
 msgid "Please enter the WhatsApp phone number in international format with country code without + sign (e.g. 919876543210)"
 msgstr ""
 
-#: app/Ajax.php:1580
-#: app/Ajax.php:2122
+#: app/Ajax.php:1683
+#: app/Ajax.php:2225
 msgid "WhatsApp phone number should be between 10 and 15 digits including country code."
 msgstr ""
 
 #. translators: %s: field label
-#: app/Ajax.php:1602
+#: app/Ajax.php:1705
 #, php-format
 msgid "%s is required."
 msgstr ""
 
-#: app/Ajax.php:1743
-#: app/Ajax.php:1913
+#: app/Ajax.php:1846
+#: app/Ajax.php:2016
 msgid "Campaign data is required."
 msgstr ""
 
-#: app/Ajax.php:1750
+#: app/Ajax.php:1853
 msgid "Invalid campaign id."
 msgstr ""
 
-#: app/Ajax.php:1756
+#: app/Ajax.php:1859
 msgid "Unknown campaign id."
 msgstr ""
 
-#: app/Ajax.php:1927
+#: app/Ajax.php:2030
 msgid "Campaign ID is required."
 msgstr ""
 
-#: app/Ajax.php:2140
+#: app/Ajax.php:2243
 msgid "Horizontal offset must be between 0 and 200 pixels."
 msgstr ""
 
-#: app/Ajax.php:2150
+#: app/Ajax.php:2253
 msgid "Vertical offset must be between 0 and 200 pixels."
 msgstr ""
 
-#: app/Ajax.php:2161
+#: app/Ajax.php:2264
 msgid "Z-Index must be between 1 and 999999."
 msgstr ""
 
-#: app/Ajax.php:2172
+#: app/Ajax.php:2275
 msgid "WhatsApp phone number is required when the feature is enabled."
 msgstr ""
 
@@ -11932,31 +12002,31 @@ msgstr ""
 msgid "PushEngage Push Notification Settings"
 msgstr ""
 
-#: app/EnqueueAssets.php:286
+#: app/EnqueueAssets.php:289
 msgid "Give us a 5-star rating!"
 msgstr ""
 
 #. Translators: 1 - The plugin name ("PushEngage"), - 2 - This placeholder will be replaced with star icons, - 3 - "WordPress.org" - 4 - The plugin name ("PushEngage").
-#: app/EnqueueAssets.php:301
+#: app/EnqueueAssets.php:304
 #, php-format
 msgid "Please rate %1$s %2$s on %3$s to help us spread the word. Thank you from the PushEngage team!"
 msgstr ""
 
 #. Translators: 1 - WordPress Version, - 2 - The plugin version
-#: app/EnqueueAssets.php:316
+#: app/EnqueueAssets.php:319
 #, php-format
 msgid "WordPress %1$s | PushEngage %2$s"
 msgstr ""
 
-#: app/Includes/Api/HttpAPI.php:58
+#: app/Includes/Api/HttpAPI.php:59
 msgid "Upstream API error."
 msgstr ""
 
-#: app/Includes/Api/HttpAPI.php:116
+#: app/Includes/Api/HttpAPI.php:117
 msgid "Site not connected. Please make sure to connect your site first."
 msgstr ""
 
-#: app/Includes/Api/HttpAPI.php:133
+#: app/Includes/Api/HttpAPI.php:134
 msgid "Invalid response from server"
 msgstr ""
 
@@ -12870,208 +12940,216 @@ msgstr ""
 msgid "Invalid security token sent."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:191
+#: app/Utils/RecommendedPlugins.php:199
 msgid "OptinMonster"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:192
+#: app/Utils/RecommendedPlugins.php:200
 msgid "Instantly get more subscribers, leads, and sales with the #1 conversion optimization toolkit. Create high converting popups, announcement bars, spin a wheel, and more with smart targeting and personalization."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:211
+#: app/Utils/RecommendedPlugins.php:219
 msgid "FunnelKit Automations Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:211
+#: app/Utils/RecommendedPlugins.php:219
 msgid "FunnelKit Automations"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:212
+#: app/Utils/RecommendedPlugins.php:220
 msgid "Elevate your WooCommerce store with FunnelKit Automations. This versatile WordPress plugin enables automated customer journeys, from abandoned cart recovery to targeted email sequences."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:234
+#: app/Utils/RecommendedPlugins.php:242
 msgid "WP Code Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:234
+#: app/Utils/RecommendedPlugins.php:242
 msgid "WP Code"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:235
+#: app/Utils/RecommendedPlugins.php:243
 msgid "Future proof your WordPress customizations with the most popular code snippet management plugin for WordPress. Trusted by over 1,500,000+ websites for easily adding code to WordPress right from the admin area."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:251
+#: app/Utils/RecommendedPlugins.php:259
 msgid "MonsterInsights Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:251
+#: app/Utils/RecommendedPlugins.php:259
 msgid "MonsterInsights"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:252
+#: app/Utils/RecommendedPlugins.php:260
 msgid "MonsterInsights makes it effortless to properly connect your WordPress site with Google Analytics, so you can start making data-driven decisions to grow your business."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:268
+#: app/Utils/RecommendedPlugins.php:276
 msgid "WPForms Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:268
+#: app/Utils/RecommendedPlugins.php:276
 msgid "WPForms"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:269
+#: app/Utils/RecommendedPlugins.php:277
 msgid "The best drag & drop WordPress form builder. Easily create beautiful contact forms, surveys, payment forms, and more with our 150+ form templates. Trusted by over 5 million websites as the best forms plugin."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:284
+#: app/Utils/RecommendedPlugins.php:292
 msgid "AIOSEO Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:284
+#: app/Utils/RecommendedPlugins.php:292
 msgid "AIOSEO"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:285
+#: app/Utils/RecommendedPlugins.php:293
 msgid "The original WordPress SEO plugin and toolkit that improves your website’s search rankings. Comes with all the SEO features like Local SEO, WooCommerce SEO, sitemaps, SEO optimizer, schema, and more."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:300
+#: app/Utils/RecommendedPlugins.php:308
 msgid "SeedProd Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:300
+#: app/Utils/RecommendedPlugins.php:308
 msgid "SeedProd"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:301
+#: app/Utils/RecommendedPlugins.php:309
 msgid "The fastest drag & drop landing page builder for WordPress. Create custom landing pages without writing code, connect them with your CRM, collect subscribers, and grow your audience. Trusted by 1 million sites."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:316
+#: app/Utils/RecommendedPlugins.php:324
 msgid "WP Mail SMTP Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:316
+#: app/Utils/RecommendedPlugins.php:324
 msgid "WP Mail SMTP"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:317
-msgid "Improve your WordPress email deliverability and make sure that your website emails reach user’s inbox with the #1 SMTP plugin for WordPress. Over 2 million websites use it to fix WordPress email issues."
+#: app/Utils/RecommendedPlugins.php:325
+msgid "Improve your WordPress email deliverability and make sure that your website emails reach users’ inboxes with the #1 SMTP plugin for WordPress. Over 2 million websites use it to fix WordPress email issues."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:332
+#: app/Utils/RecommendedPlugins.php:340
 msgid "RafflePress Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:332
+#: app/Utils/RecommendedPlugins.php:340
 msgid "RafflePress"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:333
+#: app/Utils/RecommendedPlugins.php:341
 msgid "Turn your website visitors into brand ambassadors! Easily grow your email list, website traffic, and social media followers with the most powerful giveaways & contests plugin for WordPress."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:344
+#: app/Utils/RecommendedPlugins.php:352
 msgid "AffiliateWP"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:345
+#: app/Utils/RecommendedPlugins.php:353
 msgid "The #1 affiliate management plugin for WordPress. Easily create an affiliate program for your eCommerce store or membership site within minutes and start growing your sales with the power of referral marketing."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:361
+#: app/Utils/RecommendedPlugins.php:369
 msgid "Easy Digital Downloads Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:361
+#: app/Utils/RecommendedPlugins.php:369
 msgid "Easy Digital Downloads"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:362
+#: app/Utils/RecommendedPlugins.php:370
 msgid "The best WordPress eCommerce plugin for selling digital downloads. Start selling eBooks, software, music, digital art, and more within minutes. Accept payments, manage subscriptions, advanced access control, and more."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:381
+#: app/Utils/RecommendedPlugins.php:389
 msgid "WP Simple Pay Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:381
+#: app/Utils/RecommendedPlugins.php:389
 msgid "WP Simple Pay"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:382
+#: app/Utils/RecommendedPlugins.php:390
 msgid "The #1 Stripe payments plugin for WordPress. Start accepting one-time and recurring payments on your WordPress site without setting up a shopping cart. No code required."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:401
+#: app/Utils/RecommendedPlugins.php:409
 msgid "Smash Balloon Instagram Feeds Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:401
+#: app/Utils/RecommendedPlugins.php:409
 msgid "Smash Balloon Instagram Feeds"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:402
+#: app/Utils/RecommendedPlugins.php:410
 msgid "Easily display Instagram content on your WordPress site without writing any code. Comes with multiple templates, ability to show content from multiple accounts, hashtags, and more. Trusted by 1 million websites."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:421
+#: app/Utils/RecommendedPlugins.php:429
 msgid "Smash Balloon Facebook Feeds Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:421
+#: app/Utils/RecommendedPlugins.php:429
 msgid "Smash Balloon Facebook Feeds"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:422
+#: app/Utils/RecommendedPlugins.php:430
 msgid "Easily display Facebook content on your WordPress site without writing any code. Comes with multiple templates, ability to embed albums, group content, reviews, live videos, comments, and reactions."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:441
+#: app/Utils/RecommendedPlugins.php:449
 msgid "Smash Balloon Twitter Feeds Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:441
+#: app/Utils/RecommendedPlugins.php:449
 msgid "Smash Balloon Twitter Feeds"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:442
+#: app/Utils/RecommendedPlugins.php:450
 msgid "Easily display Twitter content in WordPress without writing any code. Comes with multiple layouts, ability to combine multiple Twitter feeds, Twitter card support, tweet moderation, and more."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:461
+#: app/Utils/RecommendedPlugins.php:469
 msgid "Smash Balloon YouTube Feeds Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:461
+#: app/Utils/RecommendedPlugins.php:469
 msgid "Smash Balloon YouTube Feeds"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:462
+#: app/Utils/RecommendedPlugins.php:470
 msgid "Easily display YouTube videos on your WordPress site without writing any code. Comes with multiple layouts, ability to embed live streams, video filtering, ability to combine multiple channel videos, and more."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:477
+#: app/Utils/RecommendedPlugins.php:485
 msgid "Charitable"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:478
+#: app/Utils/RecommendedPlugins.php:486
 msgid "Charitable is the best WordPress donation plugin for non-profits, charities, and fundraising organizations. Easily accept donations, create fundraising campaigns, and manage donors with the most powerful donation plugin for WordPress."
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:497
+#: app/Utils/RecommendedPlugins.php:505
 msgid "Duplicator Pro"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:497
+#: app/Utils/RecommendedPlugins.php:505
 msgid "Duplicator"
 msgstr ""
 
-#: app/Utils/RecommendedPlugins.php:498
+#: app/Utils/RecommendedPlugins.php:506
 msgid "The most popular WordPress migration plugin for backing up, restoring, and moving your WordPress site to a new host or domain. Trusted by over 1 million websites for easy WordPress backups and migrations."
+msgstr ""
+
+#: app/Utils/RecommendedPlugins.php:521
+msgid "LedgerPort"
+msgstr ""
+
+#: app/Utils/RecommendedPlugins.php:522
+msgid "Sync your WooCommerce orders, customers and products to QuickBooks Online. The free plan covers up to 30 orders a month."
 msgstr ""
 
 #: app/Utils/ToolsStatus.php:213

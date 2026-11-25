@@ -5,6 +5,7 @@ use Pushengage\Utils\Helpers;
 use Pushengage\Utils\NonceChecker;
 use Pushengage\Utils\Options;
 use Pushengage\Utils\ArrayHelper;
+use Pushengage\Includes\LedgerPortPromo;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -204,6 +205,8 @@ class EnqueueAssets {
 		if ( Helpers::is_woocommerce_integrated() ) {
 			$payload['isPEWooCommerceConnected'] = true;
 		}
+
+		$payload['ledgerportPromo'] = LedgerPortPromo::get_payload();
 
 		return $payload;
 	}

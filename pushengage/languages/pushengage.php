@@ -18,10 +18,10 @@ $generated_i18n_strings = array(
 	__( 'Upgrade to %1s Plan', 'pushengage' ),
 
 	// Reference: src/components/FlyoutButton.tsx:126
-	__( 'Setup Chat Widget', 'pushengage' ),
+	__( 'Set Up Chat Widget', 'pushengage' ),
 
 	// Reference: src/components/FlyoutButton.tsx:137
-	__( 'Setup WhatsApp', 'pushengage' ),
+	__( 'Set Up WhatsApp', 'pushengage' ),
 
 	// Reference: src/components/FlyoutButton.tsx:170
 	__( 'Support & Docs', 'pushengage' ),
@@ -64,26 +64,34 @@ $generated_i18n_strings = array(
 	// Reference: src/components/InstantUpgradeModal.tsx:269
 	__( 'Offer will be applied automatically', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:105
-	__( 'Try again', 'pushengage' ),
-
-	// Reference: src/components/ServerErrorModal.tsx:105
-	__( 'Reconnect', 'pushengage' ),
-
-	// Reference: src/components/ServerErrorModal.tsx:73
+	// Reference: src/components/ServerErrorModal.tsx:104
 	__( 'This plugin\'s PushEngage API key isn\'t working (it may have been revoked). Reconnect your account to continue.', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:78
+	// Reference: src/components/ServerErrorModal.tsx:108
+	__( 'PushEngage could not authorize this request. If it keeps happening, reconnect your account.', 'pushengage' ),
+
+	// Reference: src/components/ServerErrorModal.tsx:113
+	__( 'Your API key is working, so the plugin stays connected. Please try again in a few minutes.', 'pushengage' ),
+
+	// Reference: src/components/ServerErrorModal.tsx:119
 	__( 'The plugin could not be disconnected so you can reconnect. Please try again.', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:92
+	// Reference: src/components/ServerErrorModal.tsx:133
 	// Reference: src/components/headers/AlertNotificationDrawer.tsx:200
+	// Reference: src/pages/dashboard/IntegrationNotice.tsx:47
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:192
 	__( 'Dismiss', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:92
+	// Reference: src/components/ServerErrorModal.tsx:133
 	// Reference: src/components/campaign/pushBroadcast/PushTableSorter.tsx:34
-	// Reference: src/pages/settings/siteDetails/index.tsx:186
+	// Reference: src/pages/settings/siteDetails/index.tsx:193
 	__( 'Okay', 'pushengage' ),
+
+	// Reference: src/components/ServerErrorModal.tsx:146
+	__( 'Try again', 'pushengage' ),
+
+	// Reference: src/components/ServerErrorModal.tsx:146
+	__( 'Reconnect', 'pushengage' ),
 
 	// Reference: src/components/ai/AiCreditSummary.tsx:102
 	__( 'AI Credit Usages', 'pushengage' ),
@@ -412,15 +420,15 @@ $generated_i18n_strings = array(
 	__( 'cannot be longer than 255 characters', 'pushengage' ),
 
 	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:588
-	__( 'only alphabets, numbers,(-) and (_) allowed', 'pushengage' ),
+	__( 'Only letters, numbers, hyphens (-) and underscores (_) are allowed.', 'pushengage' ),
 
-	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:592
+	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:595
 	__( 'attribute name', 'pushengage' ),
 
-	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:633
+	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:636
 	__( 'Remove this group rule', 'pushengage' ),
 
-	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:646
+	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:649
 	// Reference: src/components/campaign/drip/CustomSegmentSelection.tsx:150
 	__( 'all', 'pushengage' ),
 
@@ -430,19 +438,19 @@ $generated_i18n_strings = array(
 	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:70
 	__( 'of the following rule', 'pushengage' ),
 
-	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:730
+	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:733
 	__( 'Condition is required', 'pushengage' ),
 
 	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:78
 	__( 'Remove this filter rule', 'pushengage' ),
 
-	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:791
+	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:794
 	__( 'Click here to add a new \'AND\' rule in the current group', 'pushengage' ),
 
-	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:809
+	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:812
 	__( 'Add filter rule', 'pushengage' ),
 
-	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:832
+	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:835
 	__( 'Add group rule', 'pushengage' ),
 
 	// Reference: src/components/audience/AdvancedAudienceTimeElapsed.tsx:57
@@ -870,7 +878,7 @@ $generated_i18n_strings = array(
 	__( 'Gender', 'pushengage' ),
 
 	// Reference: src/components/audience/SubscriberFieldsTable.tsx:34
-	__( 'Date Of birth', 'pushengage' ),
+	__( 'Date of birth', 'pushengage' ),
 
 	// Reference: src/components/audience/SubscriberFieldsTable.tsx:38
 	// Reference: src/pages/whatsapp/WhatsappTemplates.tsx:236
@@ -1133,7 +1141,7 @@ $generated_i18n_strings = array(
 	__( 'No Audience Group Found!', 'pushengage' ),
 
 	// Reference: src/components/campaign/AudienceGroupDropdown.tsx:59
-	__( 'Please use send to custom audience option or create new audience group.', 'pushengage' ),
+	__( 'Use the Send to Custom Audience option, or create a new audience group.', 'pushengage' ),
 
 	// Reference: src/components/campaign/AudienceGroupDropdown.tsx:71
 	// Reference: src/pages/audience/AudienceGroups.tsx:245
@@ -1410,7 +1418,7 @@ $generated_i18n_strings = array(
 	__( 'Send Notifications in Subscribers timezone', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:139
-	__( 'is enabled, multiple scheduled notifications will be created, each in different timezone of subscribers. If scheduled time is elapsed in a timezone, then notifications will be sent immediately to those subscribers.', 'pushengage' ),
+	__( 'is enabled, one scheduled notification is created for each subscriber timezone. If the scheduled time has already passed in a timezone, the notification is sent to those subscribers immediately.', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:145
 	__( 'Your notification will be scheduled in the timezone', 'pushengage' ),
@@ -1975,7 +1983,7 @@ $generated_i18n_strings = array(
 	__( 'Insert Notification Image', 'pushengage' ),
 
 	// Reference: src/components/campaign/notification/Image.tsx:46
-	// Reference: src/pages/settings/siteDetails/index.tsx:451
+	// Reference: src/pages/settings/siteDetails/index.tsx:458
 	__( 'Recommended size: 192px x 192px (JPG, PNG up to 1 MB)', 'pushengage' ),
 
 	// Reference: src/components/campaign/notification/LargeImage.tsx:47
@@ -2058,7 +2066,7 @@ $generated_i18n_strings = array(
 	__( 'API', 'pushengage' ),
 
 	// Reference: src/components/campaign/pushBroadcast/PushAdvancedFilterDropdown.tsx:167
-	// Reference: src/pages/dashboard/Dashboard.tsx:191
+	// Reference: src/pages/dashboard/Dashboard.tsx:192
 	__( 'Dashboard', 'pushengage' ),
 
 	// Reference: src/components/campaign/pushBroadcast/PushAdvancedFilterDropdown.tsx:168
@@ -2461,7 +2469,7 @@ $generated_i18n_strings = array(
 	__( 'Priority Support', 'pushengage' ),
 
 	// Reference: src/components/common/tables/DataTable.tsx:34
-	__( 'No item found', 'pushengage' ),
+	__( 'No items found.', 'pushengage' ),
 
 	// Reference: src/components/dashboardWidget/DashboardWidget.tsx:153
 	__( 'WARNING', 'pushengage' ),
@@ -2632,7 +2640,7 @@ $generated_i18n_strings = array(
 	__( 'Logs', 'pushengage' ),
 
 	// Reference: src/components/headers/PageNavigationHeader.tsx:71
-	// Reference: src/pages/settings/siteDetails/index.tsx:328
+	// Reference: src/pages/settings/siteDetails/index.tsx:335
 	__( 'Site Details', 'pushengage' ),
 
 	// Reference: src/components/headers/PageNavigationHeader.tsx:72
@@ -2762,6 +2770,7 @@ $generated_i18n_strings = array(
 	__( 'Update Location', 'pushengage' ),
 
 	// Reference: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:509
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:131
 	__( 'Learn More', 'pushengage' ),
 
 	// Reference: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:521
@@ -2851,17 +2860,17 @@ $generated_i18n_strings = array(
 	__( 'An error was encountered while connecting your account, please try again.', 'pushengage' ),
 
 	// Reference: src/components/onboarding/Welcome.tsx:320
-	__( 'Welcome to PushEngage Setup Wizard!', 'pushengage' ),
+	__( 'Welcome to the PushEngage Setup Wizard!', 'pushengage' ),
 
 	// Reference: src/components/onboarding/Welcome.tsx:323
 	__( 'Let’s get you set up.', 'pushengage' ),
 
 	// Reference: src/components/onboarding/Welcome.tsx:336
-	// Reference: src/pages/settings/siteDetails/index.tsx:367
+	// Reference: src/pages/settings/siteDetails/index.tsx:374
 	__( 'Claim Your Free Account', 'pushengage' ),
 
 	// Reference: src/components/onboarding/Welcome.tsx:346
-	// Reference: src/pages/settings/siteDetails/index.tsx:378
+	// Reference: src/pages/settings/siteDetails/index.tsx:385
 	__( 'Connect Your Existing Account', 'pushengage' ),
 
 	// Reference: src/components/onboarding/Welcome.tsx:355
@@ -2940,7 +2949,7 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/settings/autoPush/index.tsx:368
 	// Reference: src/pages/settings/defaultSettings/index.tsx:610
 	// Reference: src/pages/settings/misc/index.tsx:396
-	// Reference: src/pages/settings/siteDetails/index.tsx:574
+	// Reference: src/pages/settings/siteDetails/index.tsx:581
 	// Reference: src/pages/whatsapp/WhatsappSettings.tsx:231
 	__( 'Save Changes', 'pushengage' ),
 
@@ -2999,7 +3008,7 @@ $generated_i18n_strings = array(
 	__( ' Mobile', 'pushengage' ),
 
 	// Reference: src/components/onboarding/setup/EditSubscriptionDialog.tsx:121
-	// Reference: src/pages/settings/siteDetails/index.tsx:385
+	// Reference: src/pages/settings/siteDetails/index.tsx:392
 	__( 'Site Name', 'pushengage' ),
 
 	// Reference: src/components/onboarding/setup/EditSubscriptionDialog.tsx:129
@@ -3156,7 +3165,7 @@ $generated_i18n_strings = array(
 	__( 'An error was encountered while saving the retargeting settings, please try again.', 'pushengage' ),
 
 	// Reference: src/components/onboarding/setup/SetupRetargeting.tsx:387
-	__( 'Step %s: Setup Retargeting', 'pushengage' ),
+	__( 'Step %s: Set Up Retargeting', 'pushengage' ),
 
 	// Reference: src/components/onboarding/setup/SetupRetargeting.tsx:392
 	__( 'Audience Segments', 'pushengage' ),
@@ -3989,7 +3998,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/whatsapp/whatsappHelper.ts:61
 	// Reference: src/constants/wooOrderNotificationTags.ts:33
-	// Reference: src/pages/settings/siteDetails/index.tsx:400
+	// Reference: src/pages/settings/siteDetails/index.tsx:407
 	__( 'Site URL', 'pushengage' ),
 
 	// Reference: src/components/whatsapp/whatsappHelper.ts:63
@@ -4109,7 +4118,7 @@ $generated_i18n_strings = array(
 	__( 'The selected trigger is in draft mode. It will not be sent to subscribers.', 'pushengage' ),
 
 	// Reference: src/constants/confirmationModal.ts:11
-	__( 'Are you sure to resend this notification?', 'pushengage' ),
+	__( 'Are you sure you want to resend this notification?', 'pushengage' ),
 
 	// Reference: src/constants/confirmationModal.ts:12
 	__( 'It will send out the same content to the selected audience. Please ensure that you really want them to be targeted with the same content.', 'pushengage' ),
@@ -4454,7 +4463,7 @@ $generated_i18n_strings = array(
 	__( 'Increase average order value with cross-sells and upsells', 'pushengage' ),
 
 	// Reference: src/constants/planFeatures.ts:262
-	__( 'Multiple Notification in Triggered Campaign is a Pro Feature.', 'pushengage' ),
+	__( 'Multiple notifications in triggered campaigns are a Pro feature.', 'pushengage' ),
 
 	// Reference: src/constants/planFeatures.ts:263
 	__( 'Schedule a triggered campaign with multiple notifications to re-engage, Cross-sell, Lead Capture and many more advanced ones based on audience segments, location or device type.', 'pushengage' ),
@@ -4517,13 +4526,13 @@ $generated_i18n_strings = array(
 	__( 'Upgrade to PushEngage Growth and Send Drip Autoresponder Push Notifications', 'pushengage' ),
 
 	// Reference: src/constants/planFeatures.ts:36
-	__( 'Use attributes tags for personalized campaigns', 'pushengage' ),
+	__( 'Use attribute tags for personalized campaigns', 'pushengage' ),
 
 	// Reference: src/constants/planFeatures.ts:361
 	__( '<a>Schedule a drip campaign</a> with multiple notifications for re-engagement, cross-selling, upselling and much more. Personalize your campaigns using Segments, Audience Groups, and Attributes. Upgrade to the Growth plan now and you can also:', 'pushengage' ),
 
 	// Reference: src/constants/planFeatures.ts:369
-	__( 'Multiple Notification in Drip Autoresponders is a Pro Feature.', 'pushengage' ),
+	__( 'Multiple notifications in Drip Autoresponders are a Pro feature.', 'pushengage' ),
 
 	// Reference: src/constants/planFeatures.ts:37
 	__( 'Create a dynamic campaign for cross-sell, up-sell & review', 'pushengage' ),
@@ -4715,7 +4724,7 @@ $generated_i18n_strings = array(
 	__( 'You did not allow push notification permission', 'pushengage' ),
 
 	// Reference: src/helper/displayPushNotification.tsx:161
-	__( 'You need to grant access to send notifications from this website. Please grant Allow access to send notification to your browser.', 'pushengage' ),
+	__( 'Allow notifications for this site in your browser settings, then try again.', 'pushengage' ),
 
 	// Reference: src/helper/displayPushNotification.tsx:176
 	__( 'How to allow a website to send notifications?', 'pushengage' ),
@@ -4926,7 +4935,7 @@ $generated_i18n_strings = array(
 	__( 'Minimum delay must be %1d minutes or above.', 'pushengage' ),
 
 	// Reference: src/helper/validateNotification.ts:448
-	__( 'Maximum delay can be of 7 days.', 'pushengage' ),
+	__( 'The maximum delay is 7 days.', 'pushengage' ),
 
 	// Reference: src/helper/validateNotification.ts:45
 	// Reference: src/pages/settings/validateSettings.ts:23
@@ -5271,7 +5280,7 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/analytics/OptinAnalytics.tsx:181
 	// Reference: src/pages/analytics/Overview.tsx:123
 	// Reference: src/pages/audience/Subscribers.tsx:132
-	// Reference: src/pages/dashboard/Dashboard.tsx:176
+	// Reference: src/pages/dashboard/Dashboard.tsx:177
 	__( 'You can only view analytics of maximum 12 months at a time.', 'pushengage' ),
 
 	// Reference: src/pages/analytics/OptinAnalytics.tsx:192
@@ -5379,8 +5388,7 @@ $generated_i18n_strings = array(
 	__( 'Audience group removed successfully', 'pushengage' ),
 
 	// Reference: src/pages/audience/AudienceGroups.tsx:205
-	// Reference: src/pages/audience/Segments.tsx:289
-	__( 'You don\'t have permission to create/modify segment. Please contact your admin.', 'pushengage' ),
+	__( 'You don\'t have permission to create or modify audience groups. Please contact your admin.', 'pushengage' ),
 
 	// Reference: src/pages/audience/AudienceGroups.tsx:221
 	__( 'Looks like you haven’t created any Audience Groups yet.', 'pushengage' ),
@@ -5437,6 +5445,9 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/audience/Segments.tsx:235
 	__( 'create segments', 'pushengage' ),
 
+	// Reference: src/pages/audience/Segments.tsx:289
+	__( 'You don\'t have permission to create or modify segments. Please contact your admin.', 'pushengage' ),
+
 	// Reference: src/pages/audience/Segments.tsx:316
 	__( 'Edit Segment', 'pushengage' ),
 
@@ -5447,7 +5458,7 @@ $generated_i18n_strings = array(
 	__( 'how to start collecting web push subscribers', 'pushengage' ),
 
 	// Reference: src/pages/audience/Subscribers.tsx:193
-	// Reference: src/pages/dashboard/Dashboard.tsx:222
+	// Reference: src/pages/dashboard/Dashboard.tsx:224
 	__( 'Quick Stats', 'pushengage' ),
 
 	// Reference: src/pages/audience/Subscribers.tsx:196
@@ -6478,22 +6489,22 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/triggeredCampaign/List.tsx:304
 	__( 'Triggered Campaigns', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/Dashboard.tsx:211
+	// Reference: src/pages/dashboard/Dashboard.tsx:213
 	__( 'Add a Chat Widget', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/Dashboard.tsx:225
+	// Reference: src/pages/dashboard/Dashboard.tsx:227
 	__( 'An overview of the analytics to understand your web push subscribers.', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/Dashboard.tsx:289
+	// Reference: src/pages/dashboard/Dashboard.tsx:291
 	__( 'Read PushEngage Guide', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/Dashboard.tsx:302
+	// Reference: src/pages/dashboard/Dashboard.tsx:304
 	__( 'Access our premium support today', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/Dashboard.tsx:311
+	// Reference: src/pages/dashboard/Dashboard.tsx:313
 	__( 'View the changelog', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/Dashboard.tsx:325
+	// Reference: src/pages/dashboard/Dashboard.tsx:327
 	__( 'Getting started? Read the beginner\'s guide', 'pushengage' ),
 
 	// Reference: src/pages/dashboard/RecentNotifications.tsx:100
@@ -6503,7 +6514,7 @@ $generated_i18n_strings = array(
 	__( 'See All Notifications', 'pushengage' ),
 
 	// Reference: src/pages/dashboard/RecentNotifications.tsx:197
-	__( 'You haven‘t created any broadcasts yet.', 'pushengage' ),
+	__( 'You haven’t created any broadcasts yet.', 'pushengage' ),
 
 	// Reference: src/pages/dashboard/RecentNotifications.tsx:200
 	__( 'Don’t miss out on leveraging the power of web push notifications.', 'pushengage' ),
@@ -6587,6 +6598,48 @@ $generated_i18n_strings = array(
 
 	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:95
 	__( 'Explore AI Tools', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:123
+	__( 'Sync WooCommerce to QuickBooks Online with LedgerPort', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:124
+	__( 'Send your WooCommerce orders, customers and products to QuickBooks Online and skip the manual entry. The free LedgerPort plan covers up to 30 orders a month, no credit card required.', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:128
+	__( 'Free plan', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:141
+	__( 'Install LedgerPort', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:150
+	__( 'Activate LedgerPort', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:162
+	__( 'Installing and activating the plugin. This takes a few seconds.', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:169
+	__( 'Installing', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:179
+	__( 'LedgerPort is installed and active', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:182
+	__( 'Next, connect QuickBooks Online so your WooCommerce orders start syncing.', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:189
+	__( 'Connect QuickBooks Online', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:197
+	__( 'We could not install LedgerPort', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:198
+	__( 'The install did not finish. Try again in a minute, or add the plugin yourself from WordPress.org.', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:203
+	__( 'Try Again', 'pushengage' ),
+
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:206
+	__( 'Get It From WordPress.org', 'pushengage' ),
 
 	// Reference: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:100
 	// Reference: src/pages/dashboard/siteNotConnected/WooCommerceDashboard.tsx:110
@@ -7453,13 +7506,13 @@ $generated_i18n_strings = array(
 	__( 'Push Single Step opt-in cannot be enabled because the service worker file is not accessible.', 'pushengage' ),
 
 	// Reference: src/pages/design/PopUpModals.tsx:282
-	__( 'Subscription dialogbox setting updated', 'pushengage' ),
+	__( 'Subscription popup settings updated', 'pushengage' ),
 
 	// Reference: src/pages/design/PopUpModals.tsx:288
-	__( 'Subscription dialogbox setting update failed', 'pushengage' ),
+	__( 'Subscription popup settings update failed', 'pushengage' ),
 
 	// Reference: src/pages/design/PopUpModals.tsx:300
-	__( 'You don\'t have permission to create/modify subscription dialogbox. Please contact your admin.', 'pushengage' ),
+	__( 'You don\'t have permission to create or modify subscription popups. Please contact your admin.', 'pushengage' ),
 
 	// Reference: src/pages/design/PopUpModals.tsx:317
 	__( 'Popup modals will prompt your website visitors to subscribe to your push campaigns. Set up multiple popups to target different audience groups. Select a template to get started or check out our tutorial on', 'pushengage' ),
@@ -7594,7 +7647,7 @@ $generated_i18n_strings = array(
 	__( 'Push Single Step Opt-in', 'pushengage' ),
 
 	// Reference: src/pages/design/constant.ts:49
-	__( 'A single step browser native style for your visitors to opt-in to campaigns.', 'pushengage' ),
+	__( 'A single-step, browser-native prompt that lets visitors opt in to your notifications.', 'pushengage' ),
 
 	// Reference: src/pages/design/constant.ts:56
 	__( 'Large Safari Style Box', 'pushengage' ),
@@ -7708,7 +7761,7 @@ $generated_i18n_strings = array(
 	__( 'Set up Chat Widgets and turn confused web browsing into engaged conversations.', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/channelConfig.ts:125
-	__( 'Setup Widget', 'pushengage' ),
+	__( 'Set Up Widget', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/channelConfig.ts:139
 	__( 'WhatsApp Automation', 'pushengage' ),
@@ -7723,13 +7776,13 @@ $generated_i18n_strings = array(
 	__( 'Connect your WhatsApp Business account to start sending notifications', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/channelConfig.ts:162
-	__( 'Setup Automation', 'pushengage' ),
+	__( 'Set Up Automation', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/channelConfig.ts:163
 	__( 'Create and configure your WhatsApp message templates', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/channelConfig.ts:166
-	__( 'Setup Templates', 'pushengage' ),
+	__( 'Set Up Templates', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/channelConfig.ts:170
 	// Reference: src/pages/onboarding/helpers.ts:52
@@ -7768,7 +7821,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/pages/onboarding/channelConfig.ts:80
 	// Reference: src/pages/onboarding/helpers.ts:36
-	__( 'Setup Retargeting', 'pushengage' ),
+	__( 'Set Up Retargeting', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/channelConfig.ts:86
 	// Reference: src/pages/onboarding/helpers.ts:42
@@ -7779,7 +7832,7 @@ $generated_i18n_strings = array(
 	__( 'Recover Sales', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/helpers.ts:105
-	__( 'Setup Your Site', 'pushengage' ),
+	__( 'Set Up Your Site', 'pushengage' ),
 
 	// Reference: src/pages/onboarding/helpers.ts:107
 	__( 'Your notification system is ready to start reaching customers.', 'pushengage' ),
@@ -8023,7 +8076,7 @@ $generated_i18n_strings = array(
 	__( 'Custom Sub Domain', 'pushengage' ),
 
 	// Reference: src/pages/settings/advancedSettings/index.tsx:338
-	__( 'This should be a HTTPS URL. If you decide to host your own sub-domain with HTTPS version on your website, or want us to collect subscribers for your website through a custom URL, you can mention it here. This will be where your subscription will happen and this will be the visible URL in each push notification.', 'pushengage' ),
+	__( 'This should be an HTTPS URL. If you decide to host your own sub-domain with HTTPS version on your website, or want us to collect subscribers for your website through a custom URL, you can mention it here. This will be where your subscription will happen and this will be the visible URL in each push notification.', 'pushengage' ),
 
 	// Reference: src/pages/settings/advancedSettings/index.tsx:344
 	__( 'This setting is often needed if you have most of your site in HTTP, and a sub-domain in HTTPS for push notifications. When the user clicks on the Accept button in the subscription popup, they are redirected to this URL for push subscription.', 'pushengage' ),
@@ -8312,73 +8365,73 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/settings/misc/index.tsx:73
 	__( 'Failed to update misc settings.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:181
+	// Reference: src/pages/settings/siteDetails/index.tsx:188
 	__( 'Site disconnected', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:182
+	// Reference: src/pages/settings/siteDetails/index.tsx:189
 	__( 'The plugin\'s API key could not be revoked on PushEngage, so it may still be active. Revoke it from the API Keys page in your PushEngage dashboard.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:194
+	// Reference: src/pages/settings/siteDetails/index.tsx:201
 	__( 'Disconnect did not finish. Please try again.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:262
+	// Reference: src/pages/settings/siteDetails/index.tsx:269
 	__( 'Site details updated successfully', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:306
+	// Reference: src/pages/settings/siteDetails/index.tsx:313
 	__( 'You don\'t have permission to create/modify settings. Please contact your admin.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:332
+	// Reference: src/pages/settings/siteDetails/index.tsx:339
 	__( 'We make it effortless for you to implement web push notifications and send push notifications, right inside the WordPress dashboard.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:339
+	// Reference: src/pages/settings/siteDetails/index.tsx:346
 	__( 'License', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:356
+	// Reference: src/pages/settings/siteDetails/index.tsx:363
 	__( 'Disconnect', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:370
+	// Reference: src/pages/settings/siteDetails/index.tsx:377
 	__( 'or', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:413
+	// Reference: src/pages/settings/siteDetails/index.tsx:420
 	__( 'Upload Your Site icon', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:430
+	// Reference: src/pages/settings/siteDetails/index.tsx:437
 	__( 'Change Image', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:445
+	// Reference: src/pages/settings/siteDetails/index.tsx:452
 	__( 'Upload Image', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:456
+	// Reference: src/pages/settings/siteDetails/index.tsx:463
 	__( 'API Key', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:461
+	// Reference: src/pages/settings/siteDetails/index.tsx:468
 	__( 'Not available', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:465
+	// Reference: src/pages/settings/siteDetails/index.tsx:472
 	__( 'This plugin uses this key automatically. PushEngage stores only a fingerprint of it, so it cannot be shown again.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:473
+	// Reference: src/pages/settings/siteDetails/index.tsx:480
 	__( 'Manage API keys', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:479
+	// Reference: src/pages/settings/siteDetails/index.tsx:486
 	__( 'Website Time Zone', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:499
+	// Reference: src/pages/settings/siteDetails/index.tsx:506
 	__( 'Geolocation', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:505
+	// Reference: src/pages/settings/siteDetails/index.tsx:512
 	__( 'This helps you personalize your website notifications based on user’s location & timezones.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:511
+	// Reference: src/pages/settings/siteDetails/index.tsx:518
 	__( 'PushEngage branding', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:525
+	// Reference: src/pages/settings/siteDetails/index.tsx:532
 	__( 'Remove "Powered By PushEngage"', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:531
+	// Reference: src/pages/settings/siteDetails/index.tsx:538
 	__( 'Toggle the switch to enable/disable the "Powered by PushEngage" label. The changes may take up to 2 minutes to reflect on your site.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:557
+	// Reference: src/pages/settings/siteDetails/index.tsx:564
 	__( 'The "Powered by PushEngage" label cannot be removed on the free plan. <a>Upgrade to PushEngage Pro</a> to remove it.', 'pushengage' ),
 
 	// Reference: src/pages/settings/validateSettings.ts:10
@@ -8783,16 +8836,16 @@ $generated_i18n_strings = array(
 	__( 'Send targeted messages to convert visitors who viewed certain pages, such as product pages or feature pages.', 'pushengage' ),
 
 	// Reference: src/pages/triggeredCampaign/Selection.tsx:191
-	__( 'Recover lost sales and quickly boost revenue with automatically triggered abandon cart push notifications.', 'pushengage' ),
+	__( 'Recover lost sales and quickly boost revenue with automatically triggered abandoned cart push notifications.', 'pushengage' ),
 
 	// Reference: src/pages/triggeredCampaign/Selection.tsx:224
-	__( 'Re-engage your customers and increase conversion using Price Drop Alert Campaigns using the web push', 'pushengage' ),
+	__( 'Re-engage customers and increase conversions with price drop alert push notifications.', 'pushengage' ),
 
 	// Reference: src/pages/triggeredCampaign/Selection.tsx:254
 	__( 'Back in Stock Alert', 'pushengage' ),
 
 	// Reference: src/pages/triggeredCampaign/Selection.tsx:257
-	__( 'Re-engage your customers and increase conversion using Inventory Alert Campaigns using the web push', 'pushengage' ),
+	__( 'Re-engage customers and increase conversions with inventory alert push notifications.', 'pushengage' ),
 
 	// Reference: src/pages/triggeredCampaign/Selection.tsx:266
 	__( 'Create New', 'pushengage' ),

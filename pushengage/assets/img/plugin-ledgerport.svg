@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Ledger Ecosystem Outline -->
+  <rect x="18" y="18" width="44" height="44" stroke="#042f1c" stroke-width="10" />
+  
+  <!-- Commerce Ecosystem Outline -->
+  <rect x="38" y="38" width="44" height="44" stroke="#a3e635" stroke-width="10" />
+  
+  <!-- Central Fusion Block -->
+  <rect x="33" y="33" width="34" height="34" fill="#0a7a49" />
+</svg>

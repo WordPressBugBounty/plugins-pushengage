@@ -2,6 +2,11 @@
 
 All notable changes to the PushEngage plugin will be documented in this file.
 
+### 4.3.1
+* Improved: Clearer, more polished wording across the dashboard, onboarding and plan messages.
+* Fix: A temporary sign-in error no longer looks like a revoked API key, and Reconnect keeps a working key connected.
+* New: LedgerPort joins our recommended plugins, to sync WooCommerce orders to QuickBooks Online.
+
 ### 4.3.0
 * NEW: Segments and Audience Groups on the Free plan, within your plan's limit, and you can target them from the composer, post editor and Gutenberg panel.
 * NEW: API Keys page in Settings to view and revoke connected keys, plus an admin notice with one-click Reconnect when your API key stops working.
@@ -56,7 +61,7 @@ All notable changes to the PushEngage plugin will be documented in this file.
 
 ### 4.2.3
 
-* Fix: Optimized the Abilities API integration so AI assistant and MCP responses follows the output schema.
+* Fix: Optimized the Abilities API integration so AI assistant and MCP responses follow the output schema.
 * Fix: Auto-push allowed post types duplicate results in response.
 * Improved: Strengthened overall plugin security and reliability.
 * Tested up to WordPress 7.0.
@@ -191,7 +196,7 @@ All notable changes to the PushEngage plugin will be documented in this file.
 * Added Push Broadcast templates.
 * Added handling for empty UTM parameters on post editor screen.
 * Added checks to prevent double notification sending in the Gutenberg post editor screen.
-* Improved default service worker implementation and flow to to fix the issue.
+* Improved default service worker implementation and flow to fix the issue.
 * Fixed special character encoding issue in the notification title and message on post editor screen.
 * Fixed empty notification message issue on post editor screen.
 

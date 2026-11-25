@@ -4,7 +4,7 @@ Tags: push notifications, web push notifications, woocommerce, cart abandonment,
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.3.0
+Stable tag: 4.3.1
 License: GNU General Public License v2.0 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,7 @@ Unlike email that gets buried in inboxes or social media posts that get lost in 
 
 [youtube https://www.youtube.com/watch?v=zJwh_yeTr14]
 
-PushEngage is one of the most-installed WooCommerce automation plugins on WordPress.org and the **#1 push notification plugin for WooCommerce**. The full WooCommerce automation suite covers every step of the shopper journey — from first product view through cart abandonment recovery to post-purchase order updates. Five WooCommerce push notifications workflows ship pre-built:
+PushEngage is one of the most-installed WooCommerce automation plugins on WordPress.org and the **#1 push notification plugin for WooCommerce**. The full WooCommerce automation suite covers every step of the shopper journey — from first product view through cart abandonment recovery to post-purchase order updates. Five WooCommerce push notification workflows ship pre-built:
 
 * **Cart Abandonment Recovery** — 3-step WooCommerce automation sequence (45 min / 4 hr / 24 hr) that recovers up to 14% of abandoned WooCommerce carts
 * **Browse Abandonment** — WooCommerce automation for visitors who viewed products but didn't add to cart
@@ -405,6 +405,11 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 == Changelog ==
 
 **Most Recent Changes:**
+= 4.3.1 =
+* Improved: Clearer, more polished wording across the dashboard, onboarding and plan messages.
+* Fix: A temporary sign-in error no longer looks like a revoked API key, and Reconnect keeps a working key connected.
+* New: LedgerPort joins our recommended plugins, to sync WooCommerce orders to QuickBooks Online.
+
 = 4.3.0 =
 * NEW: Segments and Audience Groups on the Free plan, within your plan's limit, and you can target them from the composer, post editor and Gutenberg panel.
 * NEW: API Keys page in Settings to view and revoke connected keys, plus an admin notice with one-click Reconnect when your API key stops working.
@@ -451,7 +456,7 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 * Improved: Strengthened overall plugin security and reliability.
 
 = 4.2.3 =
-* Fix: Optimized the Abilities API integration so AI assistant and MCP responses follows the output schema.
+* Fix: Optimized the Abilities API integration so AI assistant and MCP responses follow the output schema.
 * Fix: Auto-push allowed post types duplicate results in response.
 * Improved: Strengthened overall plugin security and reliability.
 * Tested up to WordPress 7.0.
@@ -565,7 +570,7 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 * Added Push Broadcast templates.
 * Added handling for empty UTM parameters on post editor screen.
 * Added checks to prevent double notification sending in the Gutenberg post editor screen.
-* Improved default service worker implementation and flow to to fix the issue.
+* Improved default service worker implementation and flow to fix the issue.
 * Fixed special character encoding issue in the notification title and message on post editor screen.
 * Fixed empty notification message issue on post editor screen.
 
@@ -600,6 +605,9 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 * Please refer to the [PushEngage changelog](https://plugins.svn.wordpress.org/pushengage/trunk/CHANGELOG.md) for the full version history.
 
 == Upgrade Notice ==
+
+= 4.3.1 =
+Clearer wording across the plugin and more accurate API key error messages, so a temporary error never leads you to disconnect a working site.
 
 = 4.3.0 =
 Brings Segments and Audience Groups to the Free plan, adds an API Keys page, and makes connection problems easy to spot and fix with a one-click Reconnect. Your site also no longer disconnects itself on a temporary error.

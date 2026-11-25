@@ -12,6 +12,7 @@ use Pushengage\Utils\PublicPostTypes;
 use Pushengage\Utils\RecommendedPlugins;
 use Pushengage\Utils\ToolsStatus;
 use Pushengage\Includes\Api\HttpAPI;
+use Pushengage\Includes\LedgerPortPromo;
 use Pushengage\Logger;
 use Pushengage\Integrations\WooCommerce\NotificationSettings;
 use Pushengage\Integrations\WooCommerce\NotificationTemplates;
@@ -58,6 +59,8 @@ class Ajax {
 		'get_all_plugins_info',
 		'get_recommended_plugins_info',
 		'install_recommended_plugins',
+		'install_ledgerport',
+		'dismiss_ledgerport_promo',
 
 		'get_auto_push_settings',
 		'update_auto_push_settings',
@@ -270,7 +273,13 @@ class Ajax {
 		NonceChecker::check();
 		$this->check_capability( 'manage_options' );
 
-		$plugins                 = RecommendedPlugins::get_addons();
+		$plugins = RecommendedPlugins::get_addons();
+
+		// WordPress would refuse to activate LedgerPort on this site.
+		if ( ! LedgerPortPromo::is_supported() ) {
+			unset( $plugins['ledgerport'] );
+		}
+
 		$response['all_plugins'] = array_values( $plugins );
 		wp_send_json_success( $response, 200 );
 	}
@@ -317,6 +326,81 @@ class Ajax {
 			}
 		}
 		wp_send_json_success( null, 200 );
+	}
+
+	/**
+	 * Install and activate LedgerPort from the dashboard promo card.
+	 *
+	 * Errors are sent without an HTTP status so the client reads `success`.
+	 *
+	 * @since 4.3.1
+	 *
+	 * @return void
+	 */
+	public function install_ledgerport() {
+		NonceChecker::check();
+		$this->check_capability( 'install_plugins' );
+
+		// Already active (another tab, or a retry after a proxy timeout
+		// while PHP finished): the user got what they asked for.
+		if ( LedgerPortPromo::is_ledgerport_active() ) {
+			$this->send_ledgerport_setup_url();
+		}
+
+		if ( ! LedgerPortPromo::is_eligible() ) {
+			wp_send_json_error( array( 'code' => 'not_eligible' ) );
+		}
+
+		// One install at a time: a second one would wipe the first one's
+		// working files mid-copy.
+		if ( get_transient( LedgerPortPromo::INSTALL_LOCK ) ) {
+			wp_send_json_error( array( 'code' => 'in_progress' ) );
+		}
+
+		set_transient( LedgerPortPromo::INSTALL_LOCK, time(), LedgerPortPromo::INSTALL_LOCK_TTL );
+
+		try {
+			RecommendedPlugins::install( 'ledgerport' );
+		} finally {
+			delete_transient( LedgerPortPromo::INSTALL_LOCK );
+		}
+
+		// Judge by the resulting state, not by install()'s return value.
+		if ( ! LedgerPortPromo::is_ledgerport_active() ) {
+			wp_send_json_error( array( 'code' => 'install_failed' ) );
+		}
+
+		$this->send_ledgerport_setup_url();
+	}
+
+	/**
+	 * Answer the install request with the LedgerPort setup wizard URL.
+	 *
+	 * @since 4.3.1
+	 *
+	 * @return void
+	 */
+	private function send_ledgerport_setup_url() {
+		$addon = RecommendedPlugins::get_addon( 'ledgerport' );
+		wp_send_json_success(
+			array( 'setupUrl' => LedgerPortPromo::get_setup_url( $addon ) )
+		);
+	}
+
+	/**
+	 * Dismiss the LedgerPort promo card.
+	 *
+	 * @since 4.3.1
+	 *
+	 * @return void
+	 */
+	public function dismiss_ledgerport_promo() {
+		NonceChecker::check();
+		$this->check_capability( 'manage_options' );
+
+		update_option( LedgerPortPromo::OPTION_DISMISSED, time(), false );
+
+		wp_send_json_success();
 	}
 
 	/**

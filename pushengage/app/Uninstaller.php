@@ -36,7 +36,8 @@ class Uninstaller {
 				'pushengage_whatsapp_click_to_chat',
 				'pushengage_wa_automation_campaigns',
 				'pushengage_encryption_key',
-				'pe_notifications_row_setting'
+				'pe_notifications_row_setting',
+				'pushengage_ledgerport_promo_dismissed'
 			)
 		"
 		);

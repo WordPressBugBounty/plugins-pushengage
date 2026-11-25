@@ -146,6 +146,13 @@ class RecommendedPlugins {
 	const DUPLICATOR_PRO_URL = 'duplicator-pro/duplicator-pro.php';
 
 	/**
+	 * LedgerPort Plugin Base URL.
+	 *
+	 * @since 4.3.1
+	 */
+	const LEDGERPORT_URL = 'ledgerport/ledgerport.php';
+
+	/**
 	 * An array of links to install the plugins from.
 	 *
 	 * @since 4.0.0
@@ -171,6 +178,7 @@ class RecommendedPlugins {
 		'wp-marketing-automations'      => 'https://downloads.wordpress.org/plugin/wp-marketing-automations.zip',
 		'charitable'                    => 'https://downloads.wordpress.org/plugin/charitable.zip',
 		'duplicator'                    => 'https://downloads.wordpress.org/plugin/duplicator.zip',
+		'ledgerport'                    => 'https://downloads.wordpress.org/plugin/ledgerport.zip',
 	);
 
 	/**
@@ -314,7 +322,7 @@ class RecommendedPlugins {
 			'active'    => $is_wp_mail_smtp_pro_installed ? is_plugin_active( self::WP_MAIL_SMTP_PRO_URL ) : is_plugin_active( self::WP_MAIL_SMTP_URL ),
 			'icon'      => PUSHENGAGE_PLUGIN_URL . '/assets/img/plugin-smtp.png',
 			'title'     => $is_wp_mail_smtp_pro_installed ? __( 'WP Mail SMTP Pro', 'pushengage' ) : __( 'WP Mail SMTP', 'pushengage' ),
-			'excerpt'   => __( 'Improve your WordPress email deliverability and make sure that your website emails reach user’s inbox with the #1 SMTP plugin for WordPress. Over 2 million websites use it to fix WordPress email issues.', 'pushengage' ),
+			'excerpt'   => __( 'Improve your WordPress email deliverability and make sure that your website emails reach users’ inboxes with the #1 SMTP plugin for WordPress. Over 2 million websites use it to fix WordPress email issues.', 'pushengage' ),
 			'installed' => $is_wp_mail_smtp_pro_installed ? true : array_key_exists( self::WP_MAIL_SMTP_URL, $installed_plugins ),
 			'basename'  => $is_wp_mail_smtp_pro_installed ? self::WP_MAIL_SMTP_PRO_URL : self::WP_MAIL_SMTP_URL,
 			'slug'      => 'wp-mail-smtp',
@@ -500,6 +508,22 @@ class RecommendedPlugins {
 			'basename'  => $is_duplicator_pro_installed ? self::DUPLICATOR_PRO_URL : self::DUPLICATOR_URL,
 			'slug'      => 'duplicator',
 			'settings'  => admin_url( 'admin.php?page=duplicator' ),
+		);
+
+		/**
+		 * LedgerPort Plugin
+		 *
+		 * @since 4.3.1
+		 */
+		$parsed_addons['ledgerport'] = array(
+			'active'    => is_plugin_active( self::LEDGERPORT_URL ),
+			'icon'      => PUSHENGAGE_PLUGIN_URL . '/assets/img/plugin-ledgerport.svg',
+			'title'     => __( 'LedgerPort', 'pushengage' ),
+			'excerpt'   => __( 'Sync your WooCommerce orders, customers and products to QuickBooks Online. The free plan covers up to 30 orders a month.', 'pushengage' ),
+			'installed' => array_key_exists( self::LEDGERPORT_URL, $installed_plugins ),
+			'basename'  => self::LEDGERPORT_URL,
+			'slug'      => 'ledgerport',
+			'settings'  => admin_url( 'admin.php?page=ledgerport-setup-wizard' ),
 		);
 
 		return $parsed_addons;
