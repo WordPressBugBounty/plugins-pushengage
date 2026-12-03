@@ -20,6 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SegmentAbilities extends AbstractRegistrar {
 
 	/**
+	 * Segment rule names the API accepts.
+	 *
+	 * @since 4.3.2
+	 */
+	const SEGMENT_RULES = array( 'start', 'exact', 'contains' );
+
+	/**
 	 * Register segment and audience-group abilities.
 	 *
 	 * @since 4.2.2
@@ -159,8 +166,9 @@ class SegmentAbilities extends AbstractRegistrar {
 						),
 						'segment_criteria'         => array(
 							'type'        => 'object',
-							'description' => __( 'Criteria for segment membership with include/exclude rules.', 'pushengage' ),
-							'properties'  => array(
+							'description'          => __( 'Criteria for segment membership with include/exclude rules.', 'pushengage' ),
+							'additionalProperties' => false,
+							'properties'           => array(
 								'include' => array(
 									'type'  => 'array',
 									'items' => self::segment_rule_item_schema(),
@@ -231,19 +239,63 @@ class SegmentAbilities extends AbstractRegistrar {
 	 */
 	private static function segment_rule_item_schema() {
 		return array(
-			'type'       => 'object',
-			'properties' => array(
+			'type'                 => 'object',
+			'additionalProperties' => false,
+			'properties'           => array(
 				'rule'  => array(
 					'type' => 'string',
-					'enum' => array( 'start', 'exact', 'contains' ),
+					'enum' => self::SEGMENT_RULES,
 				),
 				'value' => array(
 					'type'      => 'string',
 					'maxLength' => 2000,
 				),
 			),
-			'required'   => array( 'rule', 'value' ),
+			'required'             => array( 'rule', 'value' ),
 		);
+	}
+
+	/**
+	 * Keep only include/exclude rules with a known rule name and a cleaned
+	 * value, whatever extra keys the input carried.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param mixed $criteria The segment_criteria input.
+	 * @return array
+	 */
+	private static function clean_segment_criteria( $criteria ) {
+		$clean = array();
+		foreach ( array( 'include', 'exclude' ) as $group ) {
+			if ( empty( $criteria[ $group ] ) || ! is_array( $criteria[ $group ] ) ) {
+				continue;
+			}
+			foreach ( $criteria[ $group ] as $item ) {
+				if ( isset( $item['rule'], $item['value'] ) && in_array( $item['rule'], self::SEGMENT_RULES, true ) ) {
+					$clean[ $group ][] = array(
+						'rule'  => $item['rule'],
+						'value' => self::clean_rule_value( $item['value'] ),
+					);
+				}
+			}
+		}
+		return $clean;
+	}
+
+	/**
+	 * Clean a segment rule value. Values are URL patterns, so percent
+	 * encoding (`summer%20sale`) is kept; sanitize_text_field() would strip
+	 * it. Tags, control characters and invalid UTF-8 are removed.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param mixed $value Rule value.
+	 * @return string
+	 */
+	private static function clean_rule_value( $value ) {
+		$value = wp_check_invalid_utf8( (string) $value );
+		$value = wp_strip_all_tags( $value );
+		return trim( preg_replace( '/[\x00-\x1F\x7F]/', '', $value ) );
 	}
 
 	/**
@@ -324,6 +376,10 @@ class SegmentAbilities extends AbstractRegistrar {
 					'segment_criteria'         => 'object',
 				)
 			);
+
+			if ( isset( $clean['segment_criteria'] ) ) {
+				$clean['segment_criteria'] = self::clean_segment_criteria( $clean['segment_criteria'] );
+			}
 
 			$response = pushengage()->create_segment( $clean );
 

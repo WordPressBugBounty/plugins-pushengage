@@ -167,8 +167,9 @@ class NavMenu {
 	public function add_upgrade_to_pro_custom_script() {
 		?>
 		<style type='text/css'>
+			/* #008a20 (core's darker admin green): white on #00a32a is 3.3:1, below WCAG AA. */
 			a.pe-upgrade-to-pro-submenu {
-				background-color: #00a32a !important;
+				background-color: #008a20 !important;
 				color: #fff !important;
 				font-weight: 600 !important;
 			}

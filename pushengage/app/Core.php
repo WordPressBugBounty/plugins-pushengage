@@ -254,7 +254,7 @@ class Core {
 
 		// If app id is present then use the app id to generate the service
 		// worker file else use the subdomain
-		if ( ! empty( $app_id ) && preg_match( '/^[a-zA-Z0-9-_]+$/', $app_id ) ) {
+		if ( ! empty( $app_id ) && preg_match( '/^[A-Za-z0-9_-]+$/D', $app_id ) ) {
 			$pushengage_sw_url = PUSHENGAGE_CLIENT_JS_URL . 'sdks/service-worker.js';
 			echo "var PUSHENGAGE_APP_ID = '" . esc_html( $app_id ) . "';";
 			echo "importScripts('" . esc_url( $pushengage_sw_url ) . "');";
@@ -375,8 +375,9 @@ class Core {
 			return;
 		}
 
-		// Check user permissions
-		if ( ! current_user_can( 'edit_posts', $post_id ) ) {
+		// Check user permissions for this post. `edit_posts` is a primitive
+		// capability and ignores the post id; `edit_post` checks this post.
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 
@@ -501,7 +502,7 @@ class Core {
 		}
 
 		// check if, pushengage send notification check box is checked.
-		$is_instant_send = $this->is_sending_instant_post();
+		$is_instant_send = $this->is_sending_instant_post( $post );
 		$is_scheduled_send = $this->is_sending_scheduled_post( $new_status, $old_status, $post, $push_options );
 
 		if ( ! $is_instant_send && ! $is_scheduled_send ) {
@@ -641,12 +642,14 @@ class Core {
 	 * and current user have capability to publish post.
 	 *
 	 * @since 4.0.0
+	 * @since 4.3.2 Checks `publish_post` for the given post and the metabox
+	 *              role allowlist, not only the primitive `publish_posts`.
 	 *
-	 * @param array $data
+	 * @param \WP_Post|null $post The post being published.
 	 *
 	 * @return boolean
 	 */
-	public function is_sending_instant_post() {
+	public function is_sending_instant_post( $post = null ) {
 		$send_notification = false;
 
 		// 1. Check that when this post was created or updated, the PushEngage meta box in the editor screen was present
@@ -657,7 +660,13 @@ class Core {
 			! empty( $_POST['pe_wp_send_post_checkbox'] )
 			&& isset( $_POST['pushengage_post_editor_nonce'] )
 			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pushengage_post_editor_nonce'] ) ), 'pushengage_post_editor_nonce_action' )
-			&& current_user_can( 'publish_posts' )
+			// WordPress maps publish_post to the primitive publish_posts whoever
+			// the author is, so also require edit_post for this post.
+			&& ( $post instanceof \WP_Post
+				? current_user_can( 'edit_post', $post->ID ) && current_user_can( 'publish_post', $post->ID )
+				: current_user_can( 'publish_posts' ) )
+			// Same rule as the metabox: admins, or roles allowed in Auto Push settings.
+			&& Helpers::user_can_access_post_editor_metabox()
 		) {
 			$send_notification = true;
 		}

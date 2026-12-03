@@ -20,6 +20,7 @@ use Pushengage\Integrations\Abilities\PluginInfoAbilities;
 use Pushengage\Integrations\Abilities\SegmentAbilities;
 use Pushengage\Integrations\Abilities\SettingsAbilities;
 use Pushengage\Integrations\Abilities\WhatsappAbilities;
+use Pushengage\Utils\ToolsStatus;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -50,6 +51,7 @@ class Abilities {
 	public function __construct() {
 		add_action( 'wp_abilities_api_categories_init', array( $this, 'register_category' ) );
 		add_action( 'wp_abilities_api_init', array( $this, 'register_abilities' ) );
+		add_action( 'wp_after_execute_ability', array( ToolsStatus::class, 'record_ability_usage' ) );
 	}
 
 	/**

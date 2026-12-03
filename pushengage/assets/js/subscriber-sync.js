@@ -73,9 +73,14 @@ PushEngageWPPluginApp.SubscriberSync =
         }
         var remove_id = null;
         var add_id = null;
+        // The id may already be saved for this user and for another user too
+        // (saved before subscriptions were detached on login). Claim it once
+        // per user per browser so the server can detach it from the others.
+        var claim = (pushengageSubscriberSync.claim_key || '') + ':' + subscriberId;
+        var claimed = localStorage.getItem('pe_wp_claimed_sid') === claim;
 
         if (subscriberId) {
-          if (!synched_subscriber_ids.includes(subscriberId)) {
+          if (!synched_subscriber_ids.includes(subscriberId) || !claimed) {
             add_id = subscriberId;
           }
 
@@ -130,10 +135,16 @@ PushEngageWPPluginApp.SubscriberSync =
           .then(function (result) {
             if (!result.success) {
               localStorage.removeItem('pe_wp_synched_sid');
+              localStorage.removeItem('pe_wp_claimed_sid');
+            } else if (add_id && !(result.data && result.data.claim_skipped)) {
+              // Over the daily claim limit the server skips the claim. Leave
+              // it unrecorded so a later page view sends it again.
+              localStorage.setItem('pe_wp_claimed_sid', claim);
             }
           })
           .catch(function () {
             localStorage.removeItem('pe_wp_synched_sid');
+            localStorage.removeItem('pe_wp_claimed_sid');
           });
       },
     };

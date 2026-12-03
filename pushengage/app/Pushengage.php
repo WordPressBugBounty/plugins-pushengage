@@ -257,6 +257,9 @@ final class Pushengage {
 			$this->whatsapp_notification = WhatsappNotification::get_instance();
 		}
 
+		// Index subscriber ids saved by earlier versions (runs from cron).
+		SubscriberSync::register_index_backfill();
+
 		// Load the frontend components
 		if ( is_user_logged_in() && Options::has_credentials() ) {
 			new SubscriberSync();

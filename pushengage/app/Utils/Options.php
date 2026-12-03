@@ -76,6 +76,26 @@ class Options {
 	}
 
 	/**
+	 * A non-secret fingerprint of the stored connection (site id and API
+	 * key). The admin app sends it back with Disconnect and Reconnect, so
+	 * WordPress can tell when the page was loaded for a connection another
+	 * admin has since replaced. The API key cannot be recovered from it.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @return string 16 hex characters, or '' when no API key is stored.
+	 */
+	public static function get_connection_id() {
+		$pushengage_settings = self::get_site_settings();
+		if ( empty( $pushengage_settings['api_key'] ) ) {
+			return '';
+		}
+
+		$site_id = isset( $pushengage_settings['site_id'] ) ? (string) $pushengage_settings['site_id'] : '';
+		return substr( wp_hash( 'pushengage_connection|' . $site_id . '|' . $pushengage_settings['api_key'] ), 0, 16 );
+	}
+
+	/**
 	 * Check if site is connected, if so then we have credentials, otherwise false
 	 *
 	 * @since 4.0.5
@@ -198,7 +218,9 @@ class Options {
 	public static function get_allowed_post_types_for_auto_push() {
 		$pushengage_settings = self::get_site_settings();
 		if ( isset( $pushengage_settings['allowed_post_types'] ) ) {
-			$decoded = json_decode( $pushengage_settings['allowed_post_types'], true );
+			// Stored as a JSON string; tolerate an already-decoded array.
+			$stored  = $pushengage_settings['allowed_post_types'];
+			$decoded = is_string( $stored ) ? json_decode( $stored, true ) : $stored;
 
 			// Legacy/staging data may contain a mixed array of strings and
 			// {label, value} objects. Project everything to a flat list of
@@ -219,11 +241,47 @@ class Options {
 			return array_values( array_unique( $slugs ) );
 		}
 
-		$args = array(
-			'public' => true,
-		);
+		// Installs from before 4.3.2 that never saved a list keep the old
+		// "every public post type" behaviour; new installs store
+		// get_default_auto_push_post_types() at activation instead. Uses the
+		// same list the settings screen offers, which leaves out attachments.
+		$slugs = array();
+		foreach ( PublicPostTypes::get_all() as $post_type ) {
+			$slugs[] = $post_type['value'];
+		}
 
-		return array_values( get_post_types( $args ) );
+		return $slugs;
+	}
+
+	/**
+	 * Get the post types auto push is enabled for on a fresh install.
+	 *
+	 * Every public post type used to be the default, which also covered
+	 * builder templates, quizzes, certificates and similar plugin types that
+	 * should never notify subscribers. Default to regular posts, plus
+	 * WooCommerce products when they exist.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @return string[]
+	 */
+	public static function get_default_auto_push_post_types() {
+		$post_types = array( 'post' );
+
+		if ( post_type_exists( 'product' ) ) {
+			$post_types[] = 'product';
+		}
+
+		/**
+		 * Filters the default post types auto push is enabled for.
+		 *
+		 * @since 4.3.2
+		 *
+		 * @param string[] $post_types Post type slugs.
+		 */
+		$post_types = apply_filters( 'pushengage_default_auto_push_post_types', $post_types );
+
+		return array_values( array_unique( array_filter( (array) $post_types, 'is_string' ) ) );
 	}
 
 	/**

@@ -162,16 +162,26 @@ class WhatsappNotification {
 		$success_numbers = array();
 		$error_messages = array();
 		foreach ( $phone_numbers as $phone_number ) {
+			// Billing and shipping phones are typed at checkout, by guests
+			// too, so cap how many order messages one number gets per day.
+			if ( ! WhatsappRateLimiter::reserve( $phone_number, WhatsappRateLimiter::TYPE_ORDER ) ) {
+				$this->logger->debug( 'Skipped customer order notification: daily WhatsApp limit reached for a recipient of order #' . $order->get_id() );
+				$error_messages[] = WhatsappHelper::format_whatsapp_error_message( $phone_number, array( 'error' => array( 'message' => __( 'daily message limit for this number reached', 'pushengage' ) ) ) );
+				continue;
+			}
+
 			try {
 				$result = $this->whatsapp_cloud_api->send_template_message( $phone_number, $campaign['customerConfig']['templateName'], $campaign['customerConfig']['templateLanguage'], $components );
 				if ( $result['success'] ) {
 					$success_numbers[] = $phone_number;
 				} else {
-					$this->logger->error( 'Failed to send customer order notification to ' . $phone_number . ':' . json_encode( $result ) );
+					WhatsappRateLimiter::release( $phone_number, WhatsappRateLimiter::TYPE_ORDER );
+					$this->logger->error( 'Failed to send customer order notification to ' . WhatsappHelper::mask_phone_number( $phone_number ) . ':' . json_encode( $result ) );
 					$error_messages[] = WhatsappHelper::format_whatsapp_error_message( $phone_number, $result );
 				}
 			} catch ( \Exception $e ) {
-				$this->logger->error( 'Error sending customer order notification to ' . $phone_number . ':' . $e->getMessage() );
+				WhatsappRateLimiter::release( $phone_number, WhatsappRateLimiter::TYPE_ORDER );
+				$this->logger->error( 'Error sending customer order notification to ' . WhatsappHelper::mask_phone_number( $phone_number ) . ':' . $e->getMessage() );
 				$error_messages[] = WhatsappHelper::format_whatsapp_error_message( $phone_number, $e );
 			}
 		}
@@ -259,11 +269,11 @@ class WhatsappNotification {
 				if ( $result['success'] ) {
 					$success_numbers[] = $recipient;
 				} else {
-					$this->logger->error( 'Failed to send admin order notification to ' . $recipient, $result );
+					$this->logger->error( 'Failed to send admin order notification to ' . WhatsappHelper::mask_phone_number( $recipient ), $result );
 					$error_messages[] = WhatsappHelper::format_whatsapp_error_message( $recipient, $result );
 				}
 			} catch ( \Exception $e ) {
-				$this->logger->error( 'Error sending admin order notification to ' . $recipient, $e );
+				$this->logger->error( 'Error sending admin order notification to ' . WhatsappHelper::mask_phone_number( $recipient ), $e );
 				$error_messages[] = WhatsappHelper::format_whatsapp_error_message( $recipient, $e );
 			}
 		}
@@ -541,6 +551,13 @@ class WhatsappNotification {
 				return;
 			}
 
+			// Only customers who left the WhatsApp opt-in ticked at checkout
+			// get reminders (see CheckoutOptin).
+			if ( ! $cart->has_whatsapp_optin() ) {
+				$this->logger->debug( 'Skipped abandoned cart notification for cart #' . $cart->get_id() . ': customer did not opt in to WhatsApp reminders' );
+				return;
+			}
+
 			$phone_numbers = $cart->get_phone_numbers( $recipient_type );
 			if ( empty( $phone_numbers ) ) {
 				return;
@@ -552,16 +569,25 @@ class WhatsappNotification {
 			// Send to each recipient
 			$success_numbers = array();
 			foreach ( $phone_numbers as $recipient ) {
+				// A new session is a new cart, so the per-cart reminder limit
+				// alone does not stop many carts pointing at one number.
+				if ( ! WhatsappRateLimiter::reserve( $recipient, WhatsappRateLimiter::TYPE_CART_ABANDONED ) ) {
+					$this->logger->debug( 'Skipped abandoned cart notification for cart #' . $cart->get_id() . ': daily WhatsApp limit reached for the recipient or the store' );
+					continue;
+				}
+
 				try {
 					// Send the message
 					$result = $this->whatsapp_cloud_api->send_template_message( $recipient, $template_name, $template_language, $components );
 					if ( $result['success'] ) {
 						$success_numbers[] = $recipient;
 					} else {
-						$this->logger->error( 'Failed to send abandoned cart notification to ' . $recipient, $result );
+						WhatsappRateLimiter::release( $recipient, WhatsappRateLimiter::TYPE_CART_ABANDONED );
+						$this->logger->error( 'Failed to send abandoned cart notification to ' . WhatsappHelper::mask_phone_number( $recipient ), $result );
 					}
 				} catch ( \Exception $e ) {
-					$this->logger->error( 'Error sending abandoned cart notification to ' . $recipient, $e );
+					WhatsappRateLimiter::release( $recipient, WhatsappRateLimiter::TYPE_CART_ABANDONED );
+					$this->logger->error( 'Error sending abandoned cart notification to ' . WhatsappHelper::mask_phone_number( $recipient ), $e );
 					$error_messages[] = WhatsappHelper::format_whatsapp_error_message( $recipient, $e );
 				}
 			}

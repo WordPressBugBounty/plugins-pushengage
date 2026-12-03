@@ -66,6 +66,17 @@ class Logger {
 	const MAX_BACKUP_FILES = 5;
 
 	/**
+	 * Option holding the random part of the log directory name.
+	 *
+	 * Logs used to live at uploads/pushengage/logs/debug-log.txt, a path
+	 * anyone could guess. The deny-files there do nothing on nginx, so the
+	 * directory name now carries a random key and cannot be guessed.
+	 *
+	 * @since 4.3.2
+	 */
+	const LOG_DIR_KEY_OPTION = 'pushengage_log_dir_key';
+
+	/**
 	 * Plugin name for logging context
 	 *
 	 * @var string
@@ -447,6 +458,8 @@ class Logger {
 	private function initialize_log_directory() {
 		$log_dir = $this->get_log_dir_path();
 
+		$this->migrate_legacy_log_directory( $log_dir );
+
 		// Create log directory if it doesn't exist.
 		if ( ! file_exists( $log_dir ) ) {
 			$created = wp_mkdir_p( $log_dir );
@@ -461,7 +474,9 @@ class Logger {
 		// versions with index.html only get the .htaccess / web.config too.
 		// Fail closed: if the deny-files can't be ensured, don't write logs
 		// into a potentially web-readable directory.
-		if ( ! $this->create_index_html( $log_dir ) ) {
+		// The parent index keeps a directory listing from showing the random
+		// log directory name.
+		if ( ! $this->create_parent_index( $log_dir ) || ! $this->create_index_html( $log_dir ) ) {
 			$this->can_write_custom_log = false;
 			return false;
 		}
@@ -493,8 +508,7 @@ class Logger {
 	public function ajax_initialize_debug_log() {
 		$can_write_custom_log = $this->initialize_log_directory();
 		if ( ! $can_write_custom_log ) {
-			// translators: %s is the log directory path.
-			wp_send_json_error( array( 'message' => sprintf( __( 'Debug log initialization failed. Please check if the log directory is writable. %s', 'pushengage' ), $this->get_log_dir_path() ) ) );
+			wp_send_json_error( array( 'message' => __( 'Debug log initialization failed. Please check if the uploads directory is writable.', 'pushengage' ) ) );
 		}
 		wp_send_json_success( array( 'message' => 'Debug log initialized' ) );
 	}
@@ -563,7 +577,7 @@ class Logger {
 	 */
 	public function delete_all_log_files() {
 		$log_dir   = $this->get_log_dir_path();
-		$log_files = glob( $log_dir . '/*.txt' );
+		$log_files = (array) glob( $log_dir . '/*.txt' );
 
 		$this->is_deleting_log_files = true;
 
@@ -575,6 +589,81 @@ class Logger {
 		$site_settings = Options::get_site_settings();
 		$site_settings['misc']['enableDebugMode'] = false;
 		Options::update_site_settings( $site_settings );
+	}
+
+	/**
+	 * Move logs out of the old, guessable directory. Runs from the plugin
+	 * upgrade routine, so sites with debug mode off (where the log directory
+	 * is never initialized) do not keep old logs readable at the old path.
+	 *
+	 * @since 4.3.2
+	 * @return void
+	 */
+	public function move_legacy_logs() {
+		$this->migrate_legacy_log_directory( $this->get_log_dir_path() );
+	}
+
+	/**
+	 * Move the logs to a directory with a new random name.
+	 *
+	 * Does nothing when no directory key exists yet. The stored key changes
+	 * only once the directory has been renamed, so a failed rename leaves the
+	 * logs where the logger still looks for them.
+	 *
+	 * @since 4.3.2
+	 * @return void
+	 */
+	public function rotate_log_directory() {
+		$old_key = get_option( self::LOG_DIR_KEY_OPTION );
+		if ( ! self::is_log_dir_key( $old_key ) ) {
+			return;
+		}
+
+		$old_dir = $this->get_log_dir_path();
+		$new_key = bin2hex( random_bytes( 12 ) );
+		$new_dir = dirname( $old_dir ) . '/logs-' . $new_key;
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+		if ( is_dir( $old_dir ) && ! @rename( $old_dir, $new_dir ) ) {
+			return;
+		}
+
+		update_option( self::LOG_DIR_KEY_OPTION, $new_key, false );
+	}
+
+	/**
+	 * Remove the log directory and everything the logger created in it.
+	 * Used on uninstall.
+	 *
+	 * @since 4.3.2
+	 * @return void
+	 */
+	public function remove_log_directory() {
+		$this->delete_log_directory( $this->get_log_dir_path() );
+		$this->delete_log_directory( $this->get_legacy_log_dir_path() );
+		// uploads/pushengage/ itself, when only the logger's index is left.
+		$parent_dir = dirname( $this->get_log_dir_path() );
+		@unlink( $parent_dir . '/index.html' );
+		@rmdir( $parent_dir );
+
+		delete_option( self::LOG_DIR_KEY_OPTION );
+	}
+
+	/**
+	 * Delete the log files and deny-files the logger creates in a directory,
+	 * then the directory itself when nothing else is left in it.
+	 *
+	 * @since 4.3.2
+	 * @param string $directory The log directory.
+	 * @return void
+	 */
+	private function delete_log_directory( $directory ) {
+		foreach ( array( '*.txt', 'index.html', '.htaccess', 'web.config' ) as $pattern ) {
+			foreach ( (array) glob( $directory . '/' . $pattern ) as $file ) {
+				@unlink( $file );
+			}
+		}
+		@rmdir( $directory );
 	}
 
 	/**
@@ -635,8 +724,147 @@ class Logger {
 	 */
 	public function get_log_dir_path() {
 		$upload_dir = wp_upload_dir();
-		$log_dir    = $upload_dir['basedir'] . '/pushengage/logs';
+		$log_dir    = $upload_dir['basedir'] . '/pushengage/' . $this->get_log_dir_name();
 		return $log_dir;
+	}
+
+	/**
+	 * Name of the log directory: "logs-" plus a random key created once and
+	 * stored in an option (see LOG_DIR_KEY_OPTION).
+	 *
+	 * @since 4.3.2
+	 * @return string
+	 */
+	private function get_log_dir_name() {
+		$key = get_option( self::LOG_DIR_KEY_OPTION );
+		if ( self::is_log_dir_key( $key ) ) {
+			return 'logs-' . $key;
+		}
+
+		// random_bytes, not wp_generate_password: the logger can run
+		// before pluggable functions load.
+		$new_key = bin2hex( random_bytes( 12 ) );
+		$key     = $this->claim_log_dir_key( $new_key );
+		if ( ! self::is_log_dir_key( $key ) ) {
+			// The option holds something that is not a key: replace it.
+			$key = $new_key;
+			update_option( self::LOG_DIR_KEY_OPTION, $key, false );
+		}
+		return 'logs-' . $key;
+	}
+
+	/**
+	 * Whether a value is a log directory key.
+	 *
+	 * @since 4.3.2
+	 * @param mixed $key Value to check.
+	 * @return bool
+	 */
+	private static function is_log_dir_key( $key ) {
+		return is_string( $key ) && 1 === preg_match( '/^[a-f0-9]{24}$/D', $key );
+	}
+
+	/**
+	 * Store a new log directory key unless one is already stored, and return
+	 * the stored one.
+	 *
+	 * Two requests can both find no key at the same moment (for example the
+	 * first two after an upgrade). If each saved its own, the logs moved into
+	 * the first one's directory would be orphaned when the second overwrote
+	 * the option. add_option() does not prevent that: its query updates an
+	 * existing row. INSERT IGNORE lets only the first request write, and both
+	 * then read the same key back from the database.
+	 *
+	 * @since 4.3.2
+	 * @param string $new_key Key to store when none exists.
+	 * @return string|null The key now stored, or null when it cannot be read.
+	 */
+	private function claim_log_dir_key( $new_key ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query(
+			$wpdb->prepare(
+				"INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')",
+				self::LOG_DIR_KEY_OPTION,
+				$new_key
+			)
+		);
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$stored = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1",
+				self::LOG_DIR_KEY_OPTION
+			)
+		);
+
+		// The row was written behind the options API: drop what it cached,
+		// including the "this option does not exist" entry.
+		wp_cache_delete( self::LOG_DIR_KEY_OPTION, 'options' );
+		$notoptions = wp_cache_get( 'notoptions', 'options' );
+		if ( is_array( $notoptions ) && isset( $notoptions[ self::LOG_DIR_KEY_OPTION ] ) ) {
+			unset( $notoptions[ self::LOG_DIR_KEY_OPTION ] );
+			wp_cache_set( 'notoptions', $notoptions, 'options' );
+		}
+
+		return $stored;
+	}
+
+	/**
+	 * Get the old, guessable log directory path used before 4.3.2.
+	 *
+	 * @since 4.3.2
+	 * @return string
+	 */
+	private function get_legacy_log_dir_path() {
+		$upload_dir = wp_upload_dir();
+		return $upload_dir['basedir'] . '/pushengage/logs';
+	}
+
+	/**
+	 * Move logs from the old, guessable uploads/pushengage/logs directory into
+	 * the current one. If they cannot be moved (or the current directory
+	 * already exists, e.g. after a rollback to an older version recreated the
+	 * old one), delete them so they are not left readable at the old path.
+	 *
+	 * @since 4.3.2
+	 * @param string $log_dir The current log directory.
+	 * @return void
+	 */
+	private function migrate_legacy_log_directory( $log_dir ) {
+		$legacy_dir = $this->get_legacy_log_dir_path();
+
+		if ( ! is_dir( $legacy_dir ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+		if ( ! file_exists( $log_dir ) && @rename( $legacy_dir, $log_dir ) ) {
+			// This can run from the upgrade routine with debug mode off, where
+			// initialize_log_directory() never runs. Protect the moved logs
+			// here too, or delete them when that fails.
+			if ( $this->create_parent_index( $log_dir ) && $this->create_index_html( $log_dir ) ) {
+				return;
+			}
+			$this->delete_log_directory( $log_dir );
+			return;
+		}
+
+		$this->delete_log_directory( $legacy_dir );
+	}
+
+	/**
+	 * Put an empty index in uploads/pushengage/ so a directory listing does
+	 * not show the random log directory name.
+	 *
+	 * @since 4.3.2
+	 * @param string $log_dir The current log directory.
+	 * @return bool True when the index is in place.
+	 */
+	private function create_parent_index( $log_dir ) {
+		$parent_index = dirname( $log_dir ) . '/index.html';
+		return file_exists( $parent_index ) || false !== file_put_contents( $parent_index, '' );
 	}
 
 	/**
@@ -702,7 +930,6 @@ class Logger {
 				'size_human'    => $this->format_file_size( $file_size ),
 				'created'       => $file_time,
 				'created_human' => $this->format_date( $file_time ),
-				'url'           => $this->get_log_file_url( $file_name ),
 			);
 		}
 
@@ -793,20 +1020,7 @@ class Logger {
 			'created'  => $file_time,
 			'created_human' => $this->format_date( $file_time ),
 			'content'  => $content,
-			'url'      => $this->get_log_file_url( $file_name ),
 		);
-	}
-
-	/**
-	 * Get log file URL for viewing in browser
-	 *
-	 * @since 4.1.2
-	 * @param string $file_name The name of the file.
-	 * @return string
-	 */
-	private function get_log_file_url( $file_name ) {
-		$upload_dir = wp_upload_dir();
-		return $upload_dir['baseurl'] . '/pushengage/logs/' . $file_name;
 	}
 
 	/**

@@ -19,7 +19,7 @@ if ( array_key_exists( 'appId', $_GET ) ) {
 }
 
 // Validate that the app_id contains only valid characters
-if ( ! empty( $pushengage_app_id ) && preg_match( '/^[a-zA-Z0-9-_]+$/', $pushengage_app_id ) ) {
+if ( ! empty( $pushengage_app_id ) && preg_match( '/^[A-Za-z0-9_-]+$/D', $pushengage_app_id ) ) {
 	echo "var PUSHENGAGE_APP_ID = '" . htmlspecialchars( $pushengage_app_id, ENT_QUOTES, 'UTF-8' ) . "';";
 	echo "importScripts('https://clientcdn.pushengage.com/sdks/service-worker.js');";
 	exit;

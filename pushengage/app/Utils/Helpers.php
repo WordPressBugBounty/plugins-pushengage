@@ -427,7 +427,7 @@ class Helpers {
 	 *   - have `edit_posts`, AND
 	 *   - have at least one role listed in `auto_push_allowed_roles`.
 	 *
-	 * Send-time enforcement remains `publish_posts` (see Core::is_sending_instant_post).
+	 * Send-time enforcement is `publish_post` for the post plus this check (see Core::is_sending_instant_post).
 	 *
 	 * @since 4.2.5
 	 *

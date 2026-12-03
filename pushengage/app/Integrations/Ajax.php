@@ -84,7 +84,14 @@ class Ajax {
 			wp_send_json_success( $response );
 		}
 
-		$response = Helpers::get_edd_download_details( $_POST['download_id'] );
+		// Public endpoint: only describe published, non-password-protected
+		// downloads, so drafts and private items cannot be enumerated.
+		$download_id = absint( wp_unslash( $_POST['download_id'] ) );
+		if ( ! self::is_public_item( $download_id, 'download' ) ) {
+			wp_send_json_success( $response );
+		}
+
+		$response = Helpers::get_edd_download_details( $download_id );
 
 		wp_send_json_success( $response );
 	}
@@ -146,7 +153,14 @@ class Ajax {
 			wp_send_json_success( $response );
 		}
 
-		$response = Helpers::get_wc_product_details( $_POST['product_id'] );
+		// Public endpoint: only describe published, non-password-protected
+		// products, so drafts and private items cannot be enumerated.
+		$product_id = absint( wp_unslash( $_POST['product_id'] ) );
+		if ( ! self::is_public_item( $product_id, array( 'product', 'product_variation' ) ) ) {
+			wp_send_json_success( $response );
+		}
+
+		$response = Helpers::get_wc_product_details( $product_id );
 
 		wp_send_json_success( $response );
 	}
@@ -194,5 +208,32 @@ class Ajax {
 		}
 
 		wp_send_json_success( $response );
+	}
+
+	/**
+	 * Whether a product or download may be described to any visitor:
+	 * published, not password-protected, and of the expected post type.
+	 * A variation counts as published when its parent product is.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param int          $post_id    The post id.
+	 * @param string|array $post_types Allowed post type(s).
+	 * @return bool
+	 */
+	private static function is_public_item( $post_id, $post_types ) {
+		$post = $post_id ? get_post( $post_id ) : null;
+		if ( ! $post || ! in_array( $post->post_type, (array) $post_types, true ) ) {
+			return false;
+		}
+
+		// A disabled variation is `private` under a published parent.
+		if ( 'product_variation' === $post->post_type && 'publish' !== $post->post_status ) {
+			return false;
+		}
+
+		$check = ( 'product_variation' === $post->post_type && $post->post_parent ) ? get_post( $post->post_parent ) : $post;
+
+		return $check && 'publish' === $check->post_status && ! post_password_required( $check );
 	}
 }

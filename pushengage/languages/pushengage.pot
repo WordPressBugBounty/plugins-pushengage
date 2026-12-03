@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later..
 msgid ""
 msgstr ""
-"Project-Id-Version: PushEngage 4.3.1\n"
+"Project-Id-Version: PushEngage 4.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pushengage-wordpress-plugin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T17:17:14+00:00\n"
+"POT-Creation-Date: 2026-12-02T14:21:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pushengage\n"
@@ -97,40 +97,40 @@ msgstr ""
 msgid "Offer will be applied automatically"
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:104
+#: src/components/ServerErrorModal.tsx:101
 msgid "This plugin's PushEngage API key isn't working (it may have been revoked). Reconnect your account to continue."
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:108
+#: src/components/ServerErrorModal.tsx:105
 msgid "PushEngage could not authorize this request. If it keeps happening, reconnect your account."
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:113
+#: src/components/ServerErrorModal.tsx:110
 msgid "Your API key is working, so the plugin stays connected. Please try again in a few minutes."
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:119
+#: src/components/ServerErrorModal.tsx:116
 msgid "The plugin could not be disconnected so you can reconnect. Please try again."
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:133
-#: src/components/headers/AlertNotificationDrawer.tsx:200
+#: src/components/ServerErrorModal.tsx:130
+#: src/components/headers/AlertNotificationDrawer.tsx:201
 #: src/pages/dashboard/IntegrationNotice.tsx:47
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:192
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:203
 msgid "Dismiss"
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:133
+#: src/components/ServerErrorModal.tsx:130
 #: src/components/campaign/pushBroadcast/PushTableSorter.tsx:34
-#: src/pages/settings/siteDetails/index.tsx:193
+#: src/pages/settings/siteDetails/index.tsx:187
 msgid "Okay"
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:146
+#: src/components/ServerErrorModal.tsx:143
 msgid "Try again"
 msgstr ""
 
-#: src/components/ServerErrorModal.tsx:146
+#: src/components/ServerErrorModal.tsx:143
 msgid "Reconnect"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgid "View by:"
 msgstr ""
 
 #: src/components/ai/AiCreditSummary.tsx:136
-#: src/components/campaign/automation/AutomationDetails.tsx:309
+#: src/components/campaign/automation/AutomationDetails.tsx:310
 #: src/components/campaign/workflow/WorkflowAnalyticsDetails.tsx:95
 msgid "Day"
 msgstr ""
@@ -221,7 +221,7 @@ msgstr ""
 #: src/components/audience/TagCategoryForm.tsx:136
 #: src/components/campaign/workflow/WorkflowTable.tsx:97
 #: src/components/common/DateRangeDropdownButton.tsx:152
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:575
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:594
 #: src/components/woocommerce/WooPushCampaignModal.tsx:430
 #: src/components/woocommerce/WooTriggerSettingsModal.tsx:261
 #: src/pages/audience/AudienceGroups.tsx:139
@@ -315,7 +315,7 @@ msgstr ""
 #: src/components/analytics/AnalyticsReportCard.tsx:93
 #: src/components/analytics/OptinAnalyticsStackedBarGraph.tsx:64
 #: src/components/campaign/CampaignGoalStats.tsx:19
-#: src/components/campaign/details/NotificationDetailSections.tsx:283
+#: src/components/campaign/details/NotificationDetailSections.tsx:296
 #: src/components/campaign/drip/NotificationGenerator.tsx:444
 #: src/components/campaign/workflow/WorkflowNotificationList.tsx:115
 msgid "Count"
@@ -346,7 +346,7 @@ msgstr ""
 #: src/components/analytics/AnalyticsStatsColumn.tsx:23
 #: src/components/campaign/CampaignStats.tsx:11
 #: src/components/campaign/automation/AutomationAnalytics.tsx:29
-#: src/components/campaign/details/NotificationDetailSections.tsx:216
+#: src/components/campaign/details/NotificationDetailSections.tsx:229
 #: src/components/campaign/drip/NotificationGenerator.tsx:401
 #: src/components/campaign/pushBroadcast/PushTable.tsx:562
 #: src/components/campaign/workflow/WorkflowNotificationList.tsx:82
@@ -359,7 +359,7 @@ msgstr ""
 #: src/components/analytics/AnalyticsStatsColumn.tsx:27
 #: src/components/campaign/CampaignStats.tsx:15
 #: src/components/campaign/automation/AutomationAnalytics.tsx:36
-#: src/components/campaign/details/NotificationDetailSections.tsx:220
+#: src/components/campaign/details/NotificationDetailSections.tsx:233
 #: src/components/campaign/drip/NotificationGenerator.tsx:407
 #: src/components/campaign/pushBroadcast/PushTable.tsx:566
 #: src/components/campaign/workflow/WorkflowNotificationList.tsx:86
@@ -370,7 +370,7 @@ msgstr ""
 #: src/components/analytics/AnalyticsStatsColumn.tsx:31
 #: src/components/campaign/CampaignStats.tsx:19
 #: src/components/campaign/automation/AutomationAnalytics.tsx:43
-#: src/components/campaign/details/NotificationDetailSections.tsx:225
+#: src/components/campaign/details/NotificationDetailSections.tsx:238
 #: src/components/campaign/drip/NotificationGenerator.tsx:413
 #: src/components/campaign/pushBroadcast/PushTable.tsx:570
 #: src/components/campaign/workflow/WorkflowNotificationList.tsx:90
@@ -381,7 +381,7 @@ msgstr ""
 #: src/components/analytics/AnalyticsStatsColumn.tsx:37
 #: src/components/campaign/CampaignStats.tsx:25
 #: src/components/campaign/automation/AutomationAnalytics.tsx:50
-#: src/components/campaign/details/NotificationDetailSections.tsx:348
+#: src/components/campaign/details/NotificationDetailSections.tsx:361
 #: src/components/campaign/drip/NotificationGenerator.tsx:419
 #: src/components/campaign/pushBroadcast/PushTable.tsx:574
 #: src/components/campaign/trigger/NotificationGenerator.tsx:404
@@ -469,9 +469,9 @@ msgstr ""
 
 #: src/components/analytics/OptinSettings.tsx:203
 #: src/components/audience/CleanupSubscriberList.tsx:463
-#: src/components/campaign/preview/Windows11Chrome.tsx:88
+#: src/components/campaign/preview/Windows11Chrome.tsx:89
 #: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:519
-#: src/pages/debug/DebugLogs.tsx:260
+#: src/pages/debug/DebugLogs.tsx:295
 #: src/pages/debug/SystemInfo.tsx:312
 #: src/pages/whatsapp/WhatsappTemplates.tsx:435
 msgid "Close"
@@ -516,7 +516,7 @@ msgstr ""
 
 #: src/components/audience/AdvanceAudienceFilterForm.tsx:406
 #: src/components/campaign/CampaignGoalStats.tsx:31
-#: src/components/campaign/details/NotificationDetailSections.tsx:287
+#: src/components/campaign/details/NotificationDetailSections.tsx:300
 #: src/components/campaign/workflow/WorkflowNotificationList.tsx:124
 msgid "Value"
 msgstr ""
@@ -592,7 +592,7 @@ msgid "Hours"
 msgstr ""
 
 #: src/components/audience/AdvancedAudienceTimeElapsed.tsx:59
-#: src/components/campaign/automation/AutomationDetails.tsx:310
+#: src/components/campaign/automation/AutomationDetails.tsx:311
 msgid "Days"
 msgstr ""
 
@@ -627,7 +627,7 @@ msgstr ""
 #: src/pages/audience/AudienceGroups.tsx:137
 #: src/pages/audience/Segments.tsx:157
 #: src/pages/chatWidget/components/WidgetCard.tsx:301
-#: src/pages/debug/DebugLogs.tsx:171
+#: src/pages/debug/DebugLogs.tsx:206
 #: src/pages/drip/List.tsx:220
 #: src/pages/pushBroadcast/List.tsx:255
 msgid "Delete"
@@ -639,7 +639,7 @@ msgstr ""
 
 #: src/components/audience/AttributesTable.tsx:119
 #: src/pages/chatWidget/components/DisplayRules.tsx:129
-#: src/pages/debug/DebugLogs.tsx:199
+#: src/pages/debug/DebugLogs.tsx:234
 #: src/pages/debug/SystemInfo.tsx:51
 #: src/pages/pushBroadcast/List.tsx:341
 msgid "Yes"
@@ -648,7 +648,7 @@ msgstr ""
 #: src/components/audience/AttributesTable.tsx:120
 #: src/constants/confirmationModal.ts:62
 #: src/pages/chatWidget/components/DisplayRules.tsx:130
-#: src/pages/debug/DebugLogs.tsx:200
+#: src/pages/debug/DebugLogs.tsx:235
 #: src/pages/debug/SystemInfo.tsx:53
 #: src/pages/pushBroadcast/List.tsx:342
 msgid "No"
@@ -699,17 +699,17 @@ msgstr ""
 
 #: src/components/audience/AttributesTable.tsx:95
 #: src/components/common/IntegrationCode.tsx:49
-#: src/pages/tools/components/AbilitiesDetail.tsx:127
+#: src/pages/tools/components/AbilitiesDetail.tsx:134
 msgid "Copy"
 msgstr ""
 
 #: src/components/audience/AudienceGroupSubscriberCount.tsx:40
 #: src/components/audience/CleanupSubscriberList.tsx:41
-#: src/components/campaign/details/NotificationDetailSections.tsx:340
-#: src/components/headers/AlertNotificationDrawer.tsx:188
+#: src/components/campaign/details/NotificationDetailSections.tsx:353
+#: src/components/headers/AlertNotificationDrawer.tsx:189
 #: src/components/onboarding/setup/EditWelcomeNotification.tsx:144
 #: src/pages/chatWidget/AppearanceSettings.tsx:63
-#: src/pages/debug/DebugLogs.tsx:143
+#: src/pages/debug/DebugLogs.tsx:178
 msgid "View"
 msgstr ""
 
@@ -805,7 +805,7 @@ msgid "View your inactive subscriber count to see who hasn't engaged with your c
 msgstr ""
 
 #: src/components/audience/CleanupSubscriberList.tsx:40
-#: src/components/campaign/details/NotificationDetailSections.tsx:344
+#: src/components/campaign/details/NotificationDetailSections.tsx:357
 msgid "Click"
 msgstr ""
 
@@ -1058,7 +1058,7 @@ msgid "Category Segment"
 msgstr ""
 
 #: src/components/audience/SubscriberFieldsTable.tsx:103
-#: src/pages/debug/DebugLogs.tsx:138
+#: src/pages/debug/DebugLogs.tsx:173
 #: src/pages/whatsapp/WhatsappTemplates.tsx:260
 msgid "Actions"
 msgstr ""
@@ -1158,7 +1158,7 @@ msgid "Field Name"
 msgstr ""
 
 #: src/components/audience/TagCategoryForm.tsx:126
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:578
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:597
 #: src/components/woocommerce/WooPushCampaignModal.tsx:438
 #: src/components/woocommerce/WooTriggerSettingsModal.tsx:276
 msgid "Save"
@@ -1502,7 +1502,7 @@ msgid "Goal Tracking is not enabled in your account. Please enable goal tracking
 msgstr ""
 
 #: src/components/campaign/AutomationUtmParams.tsx:108
-#: src/components/campaign/details/SentNotificationDetails.tsx:155
+#: src/components/campaign/details/SentNotificationDetails.tsx:160
 #: src/components/campaign/notification/UtmParams.tsx:78
 #: src/components/postEditor/PostEditorUtmParams.tsx:74
 msgid "UTM Content"
@@ -1510,7 +1510,7 @@ msgstr ""
 
 #: src/components/campaign/AutomationUtmParams.tsx:30
 #: src/components/campaign/NotificationContent.tsx:193
-#: src/components/campaign/details/SentNotificationDetails.tsx:136
+#: src/components/campaign/details/SentNotificationDetails.tsx:141
 #: src/components/postEditor/PostEditorMetabox.tsx:1072
 #: src/pages/settings/defaultSettings/index.tsx:270
 msgid "UTM Parameters"
@@ -1523,7 +1523,7 @@ msgid "Improve your analytics with custom link attribution."
 msgstr ""
 
 #: src/components/campaign/AutomationUtmParams.tsx:48
-#: src/components/campaign/details/SentNotificationDetails.tsx:147
+#: src/components/campaign/details/SentNotificationDetails.tsx:152
 #: src/components/campaign/notification/UtmParams.tsx:18
 #: src/components/postEditor/PostEditorUtmParams.tsx:18
 #: src/pages/settings/defaultSettings/index.tsx:285
@@ -1531,7 +1531,7 @@ msgid "UTM Source"
 msgstr ""
 
 #: src/components/campaign/AutomationUtmParams.tsx:63
-#: src/components/campaign/details/SentNotificationDetails.tsx:143
+#: src/components/campaign/details/SentNotificationDetails.tsx:148
 #: src/components/campaign/notification/UtmParams.tsx:33
 #: src/components/postEditor/PostEditorUtmParams.tsx:32
 #: src/pages/settings/defaultSettings/index.tsx:300
@@ -1539,7 +1539,7 @@ msgid "UTM Medium"
 msgstr ""
 
 #: src/components/campaign/AutomationUtmParams.tsx:78
-#: src/components/campaign/details/SentNotificationDetails.tsx:139
+#: src/components/campaign/details/SentNotificationDetails.tsx:144
 #: src/components/campaign/notification/UtmParams.tsx:48
 #: src/components/postEditor/PostEditorUtmParams.tsx:46
 #: src/pages/settings/defaultSettings/index.tsx:315
@@ -1547,7 +1547,7 @@ msgid "UTM Campaign"
 msgstr ""
 
 #: src/components/campaign/AutomationUtmParams.tsx:93
-#: src/components/campaign/details/SentNotificationDetails.tsx:151
+#: src/components/campaign/details/SentNotificationDetails.tsx:156
 #: src/components/campaign/notification/UtmParams.tsx:63
 #: src/components/postEditor/PostEditorUtmParams.tsx:60
 msgid "UTM Term"
@@ -1567,7 +1567,7 @@ msgstr ""
 #: src/components/campaign/BreadcrumbNavbar.tsx:63
 #: src/components/campaign/trigger/TriggeredTypeSettings.tsx:50
 #: src/pages/settings/integrations/woocommerce/EditTrigger.tsx:241
-#: src/pages/triggeredCampaign/CreateOrEdit.tsx:413
+#: src/pages/triggeredCampaign/CreateOrEdit.tsx:421
 msgid "Trigger Settings"
 msgstr ""
 
@@ -1662,7 +1662,7 @@ msgstr ""
 
 #: src/components/campaign/PushAudience.tsx:125
 #: src/components/campaign/details/CustomAudienceDetails.tsx:204
-#: src/components/campaign/details/NotificationDetailSections.tsx:300
+#: src/components/campaign/details/NotificationDetailSections.tsx:313
 #: src/components/campaign/drip/DripAudience.tsx:229
 #: src/components/postEditor/PostEditorMetabox.tsx:972
 msgid "Send to All Subscribers"
@@ -1845,7 +1845,7 @@ msgid "Set up a recurring notification"
 msgstr ""
 
 #: src/components/campaign/PushSend.tsx:353
-#: src/components/campaign/details/NotificationDetailSections.tsx:310
+#: src/components/campaign/details/NotificationDetailSections.tsx:323
 msgid "Schedule between"
 msgstr ""
 
@@ -1854,7 +1854,7 @@ msgid "Send on following days"
 msgstr ""
 
 #: src/components/campaign/PushSend.tsx:452
-#: src/components/campaign/details/NotificationDetailSections.tsx:326
+#: src/components/campaign/details/NotificationDetailSections.tsx:339
 #: src/components/campaign/notification/NotificationScheduleInfo.tsx:112
 msgid "Send each day at"
 msgstr ""
@@ -1864,7 +1864,7 @@ msgid "Add Schedule Time"
 msgstr ""
 
 #: src/components/campaign/PushSend.tsx:526
-#: src/components/campaign/details/SentNotificationDetails.tsx:119
+#: src/components/campaign/details/SentNotificationDetails.tsx:124
 msgid "Intelligent AB Test"
 msgstr ""
 
@@ -1873,7 +1873,7 @@ msgid "Intelligent AB test allows you to test the performance of A and B campaig
 msgstr ""
 
 #: src/components/campaign/PushSend.tsx:553
-#: src/components/campaign/details/NotificationDetailSections.tsx:383
+#: src/components/campaign/details/NotificationDetailSections.tsx:396
 msgid "Sample Size"
 msgstr ""
 
@@ -1899,7 +1899,7 @@ msgid "Revenue"
 msgstr ""
 
 #: src/components/campaign/automation/AutomationAnalytics.tsx:57
-#: src/components/campaign/details/NotificationDetailSections.tsx:241
+#: src/components/campaign/details/NotificationDetailSections.tsx:254
 #: src/helper/index.ts:153
 msgid "Unsubscribed"
 msgstr ""
@@ -1916,164 +1916,164 @@ msgstr ""
 msgid "Conversion"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:123
+#: src/components/campaign/automation/AutomationDetails.tsx:124
 msgid "Created at"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:129
+#: src/components/campaign/automation/AutomationDetails.tsx:130
 msgid "Updated at"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:150
+#: src/components/campaign/automation/AutomationDetails.tsx:151
 #: src/components/campaign/drip/DripTable.tsx:249
 #: src/components/campaign/trigger/TriggerTable.tsx:270
 #: src/constants/workflow.ts:149
 msgid "Start"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:157
+#: src/components/campaign/automation/AutomationDetails.tsx:158
 msgid "this Campaign"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:157
+#: src/components/campaign/automation/AutomationDetails.tsx:158
 msgid "Stop"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:158
+#: src/components/campaign/automation/AutomationDetails.tsx:159
 msgid "If"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:175
+#: src/components/campaign/automation/AutomationDetails.tsx:176
 msgid "No Goal name was set"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:184
-#: src/components/campaign/details/SentNotificationDetails.tsx:102
+#: src/components/campaign/automation/AutomationDetails.tsx:185
+#: src/components/campaign/details/SentNotificationDetails.tsx:107
 #: src/components/campaign/pushBroadcast/PageBreadcrumb.tsx:37
 #: src/components/postEditor/PostEditorMetabox.tsx:957
 #: app/Utils/AdminNavMenuItems.php:71
-#: app/Utils/ToolsStatus.php:211
+#: app/Utils/ToolsStatus.php:287
 msgid "Audience"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:190
+#: src/components/campaign/automation/AutomationDetails.tsx:191
 msgid "Send To All"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:195
+#: src/components/campaign/automation/AutomationDetails.tsx:196
 msgid "Matching all of the following segments"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:202
+#: src/components/campaign/automation/AutomationDetails.tsx:203
 msgid "Matching any of the following segments"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:209
+#: src/components/campaign/automation/AutomationDetails.tsx:210
 msgid "Matching none of the following segments"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:216
+#: src/components/campaign/automation/AutomationDetails.tsx:217
 msgid "Include Countries"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:223
+#: src/components/campaign/automation/AutomationDetails.tsx:224
 msgid "Exclude Countries"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:230
+#: src/components/campaign/automation/AutomationDetails.tsx:231
 msgid "Include States"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:237
+#: src/components/campaign/automation/AutomationDetails.tsx:238
 msgid "Include Cities"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:244
+#: src/components/campaign/automation/AutomationDetails.tsx:245
 msgid "Include Devices"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:251
+#: src/components/campaign/automation/AutomationDetails.tsx:252
 msgid "Include Browsers"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:261
+#: src/components/campaign/automation/AutomationDetails.tsx:262
 #: src/components/headers/PageNavigationHeader.tsx:49
 #: src/pages/analytics/GoalTracking.tsx:179
 msgid "Goal Tracking"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:266
+#: src/components/campaign/automation/AutomationDetails.tsx:267
 msgid "Goal name"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:272
+#: src/components/campaign/automation/AutomationDetails.tsx:273
 msgid "Sending Condition"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:278
+#: src/components/campaign/automation/AutomationDetails.tsx:279
 msgid "Subscription"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:281
+#: src/components/campaign/automation/AutomationDetails.tsx:282
 msgid "After user subscribes or gets added to the segment."
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:297
+#: src/components/campaign/automation/AutomationDetails.tsx:298
 msgid "Price Drop/Inventory Criteria"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:304
+#: src/components/campaign/automation/AutomationDetails.tsx:305
 msgid "Expiry"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:316
+#: src/components/campaign/automation/AutomationDetails.tsx:317
 #: src/components/campaign/trigger/TriggeredTypeSettings.tsx:59
 msgid "Campaign Type"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:320
+#: src/components/campaign/automation/AutomationDetails.tsx:321
 #: src/pages/triggeredCampaign/Selection.tsx:221
 msgid "Price Drop"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:321
+#: src/components/campaign/automation/AutomationDetails.tsx:322
 msgid "Inventory"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:328
+#: src/components/campaign/automation/AutomationDetails.tsx:329
 msgid "Price Drop Threshold"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:334
+#: src/components/campaign/automation/AutomationDetails.tsx:335
 msgid "(absolute)"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:344
+#: src/components/campaign/automation/AutomationDetails.tsx:345
 msgid "Trigger Limits"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:351
+#: src/components/campaign/automation/AutomationDetails.tsx:352
 msgid "Daily Limit"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:359
+#: src/components/campaign/automation/AutomationDetails.tsx:360
 msgid "Weekly Limit"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:363
+#: src/components/campaign/automation/AutomationDetails.tsx:364
 msgid "No Limit Set"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:374
+#: src/components/campaign/automation/AutomationDetails.tsx:375
 #: src/components/campaign/workflow/WorkflowDetailsDrawer.tsx:76
 #: src/pages/dashboard/siteNotConnected/WooCommerceDashboard.tsx:370
 #: src/pages/whatsapp/WhatsappTemplates.tsx:250
 #: app/Utils/AdminNavMenuItems.php:76
-#: app/Utils/ToolsStatus.php:212
+#: app/Utils/ToolsStatus.php:288
 msgid "Analytics"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:384
+#: src/components/campaign/automation/AutomationDetails.tsx:385
 #: src/components/campaign/drip/DripTable.tsx:225
 #: src/components/campaign/drip/DripTableHeader.tsx:45
 #: src/components/campaign/pushBroadcast/PushTable.tsx:257
@@ -2089,43 +2089,43 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:438
+#: src/components/campaign/automation/AutomationDetails.tsx:439
 msgid "Push"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:441
+#: src/components/campaign/automation/AutomationDetails.tsx:442
 msgid " Right"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:460
+#: src/components/campaign/automation/AutomationDetails.tsx:461
 msgid " after user subscribes or is added to the list"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:461
+#: src/components/campaign/automation/AutomationDetails.tsx:462
 msgid " after sending the previous message"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:490
-#: src/components/campaign/details/NotificationDetailSections.tsx:179
+#: src/components/campaign/automation/AutomationDetails.tsx:491
+#: src/components/campaign/details/NotificationDetailSections.tsx:180
 #: src/pages/chatWidget/components/DisplayRules.tsx:205
 #: src/pages/chatWidget/helpers.ts:61
 msgid "URL"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:533
+#: src/components/campaign/automation/AutomationDetails.tsx:534
 msgid "Deleted notifications"
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:544
+#: src/components/campaign/automation/AutomationDetails.tsx:545
 msgid "The following notifications in this campaign have been deleted and are no longer being sent to your subscribers."
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:66
+#: src/components/campaign/automation/AutomationDetails.tsx:67
 #: src/components/campaign/workflow/WorkflowAnalyticsDetails.tsx:76
 msgid "You can only view analytics of maximum 3 months at a time."
 msgstr ""
 
-#: src/components/campaign/automation/AutomationDetails.tsx:89
+#: src/components/campaign/automation/AutomationDetails.tsx:90
 msgid "You can only export analytics of maximum 3 months at a time."
 msgstr ""
 
@@ -2139,7 +2139,7 @@ msgid "OR"
 msgstr ""
 
 #: src/components/campaign/details/CustomAudienceDetails.tsx:59
-#: src/components/campaign/details/NotificationDetailSections.tsx:92
+#: src/components/campaign/details/NotificationDetailSections.tsx:93
 #: src/components/campaign/drip/NotificationGenerator.tsx:302
 #: src/components/campaign/trigger/NotificationGenerator.tsx:281
 #: src/pages/settings/defaultSettings/index.tsx:555
@@ -2147,81 +2147,81 @@ msgid "days"
 msgstr ""
 
 #: src/components/campaign/details/CustomAudienceDetails.tsx:62
-#: src/components/campaign/details/NotificationDetailSections.tsx:95
+#: src/components/campaign/details/NotificationDetailSections.tsx:96
 #: src/pages/settings/defaultSettings/index.tsx:574
 msgid "hours"
 msgstr ""
 
 #: src/components/campaign/details/CustomAudienceDetails.tsx:64
-#: src/components/campaign/details/NotificationDetailSections.tsx:98
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:635
+#: src/components/campaign/details/NotificationDetailSections.tsx:99
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:668
 #: src/pages/settings/defaultSettings/index.tsx:593
 msgid "minutes"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:107
+#: src/components/campaign/details/NotificationDetailSections.tsx:108
 #: src/pages/settings/misc/index.tsx:356
 msgid "Info"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:111
+#: src/components/campaign/details/NotificationDetailSections.tsx:112
 #: src/components/campaign/pushBroadcast/PushNotificationTimestamp.tsx:75
 msgid "Created At"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:120
+#: src/components/campaign/details/NotificationDetailSections.tsx:121
 msgid "Scheduled Between"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:131
+#: src/components/campaign/details/NotificationDetailSections.tsx:132
 msgid "Scheduled on"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:145
+#: src/components/campaign/details/NotificationDetailSections.tsx:146
 msgid "The sending of the timezone notification was initiated at"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:148
+#: src/components/campaign/details/NotificationDetailSections.tsx:149
 msgid "to meet the scheduled delivery time of"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:151
+#: src/components/campaign/details/NotificationDetailSections.tsx:152
 msgid "for all subscribers."
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:158
+#: src/components/campaign/details/NotificationDetailSections.tsx:159
 msgid "Sending initiated At"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:162
+#: src/components/campaign/details/NotificationDetailSections.tsx:163
 #: src/components/campaign/pushBroadcast/PushNotificationTimestamp.tsx:24
 msgid "Sent At"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:173
+#: src/components/campaign/details/NotificationDetailSections.tsx:174
 msgid "Expires In"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:189
+#: src/components/campaign/details/NotificationDetailSections.tsx:194
 msgid "Button 1 URL"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:199
+#: src/components/campaign/details/NotificationDetailSections.tsx:208
 msgid "Button 2 URL"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:312
+#: src/components/campaign/details/NotificationDetailSections.tsx:325
 #: src/components/campaign/drip/CustomSegmentSelection.tsx:187
 #: src/components/campaign/notification/NotificationScheduleInfo.tsx:77
 #: src/components/campaign/pushBroadcast/PushNotificationTimestamp.tsx:61
 msgid "and"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:319
+#: src/components/campaign/details/NotificationDetailSections.tsx:332
 msgid "Send on Every"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:336
+#: src/components/campaign/details/NotificationDetailSections.tsx:349
 #: src/components/campaign/drip/DripTable.tsx:148
 #: src/components/campaign/trigger/TriggerTable.tsx:160
 #: src/components/campaign/workflow/WorkflowNotificationList.tsx:61
@@ -2229,36 +2229,36 @@ msgstr ""
 msgid "Notification"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:369
+#: src/components/campaign/details/NotificationDetailSections.tsx:382
 msgid "Analytics at the time of deciding the winner"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:389
+#: src/components/campaign/details/NotificationDetailSections.tsx:402
 msgid "Delay"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:396
+#: src/components/campaign/details/NotificationDetailSections.tsx:409
 #: src/components/campaign/details/WinnerNotificationDetails.tsx:98
 msgid "Winner"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:399
+#: src/components/campaign/details/NotificationDetailSections.tsx:412
 msgid "Waiting for the winner"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:401
+#: src/components/campaign/details/NotificationDetailSections.tsx:414
 msgid "YES"
 msgstr ""
 
-#: src/components/campaign/details/NotificationDetailSections.tsx:402
+#: src/components/campaign/details/NotificationDetailSections.tsx:415
 msgid "NO"
 msgstr ""
 
-#: src/components/campaign/details/SentNotificationDetails.tsx:112
+#: src/components/campaign/details/SentNotificationDetails.tsx:117
 msgid "Recipient Limit"
 msgstr ""
 
-#: src/components/campaign/details/SentNotificationDetails.tsx:75
+#: src/components/campaign/details/SentNotificationDetails.tsx:80
 #: src/components/campaign/drip/DripTable.tsx:169
 #: src/components/campaign/pushBroadcast/PushTable.tsx:323
 #: src/components/campaign/trigger/TriggerTable.tsx:190
@@ -2268,11 +2268,11 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
-#: src/components/campaign/details/SentNotificationDetails.tsx:84
+#: src/components/campaign/details/SentNotificationDetails.tsx:89
 msgid "Multi Actions"
 msgstr ""
 
-#: src/components/campaign/details/SentNotificationDetails.tsx:94
+#: src/components/campaign/details/SentNotificationDetails.tsx:99
 #: src/components/campaign/drip/DripTable.tsx:184
 #: src/components/campaign/pushBroadcast/PushTable.tsx:332
 #: src/components/campaign/trigger/TriggerTable.tsx:205
@@ -2523,7 +2523,7 @@ msgid "Insert Notification Image"
 msgstr ""
 
 #: src/components/campaign/notification/Image.tsx:46
-#: src/pages/settings/siteDetails/index.tsx:458
+#: src/pages/settings/siteDetails/index.tsx:452
 msgid "Recommended size: 192px x 192px (JPG, PNG up to 1 MB)"
 msgstr ""
 
@@ -2602,7 +2602,7 @@ msgstr ""
 msgid "MacOS - Chrome"
 msgstr ""
 
-#: src/components/campaign/preview/Windows11Chrome.tsx:33
+#: src/components/campaign/preview/Windows11Chrome.tsx:34
 msgid "Google Chrome"
 msgstr ""
 
@@ -2686,8 +2686,8 @@ msgstr ""
 
 #: src/components/campaign/pushBroadcast/PushTable.tsx:304
 #: src/components/campaign/workflow/WorkflowDetailsDrawer.tsx:84
-#: src/components/headers/MainHeader.tsx:164
-#: app/Utils/ToolsStatus.php:210
+#: src/components/headers/MainHeader.tsx:171
+#: app/Utils/ToolsStatus.php:286
 msgid "Notifications"
 msgstr ""
 
@@ -3051,17 +3051,17 @@ msgstr ""
 msgid "Learn more about these features →"
 msgstr ""
 
-#: src/components/common/ReviewAlertCard.tsx:54
+#: src/components/common/ReviewAlertCard.tsx:55
 #: views/review-notice.php:13
 msgid "Ok, you deserve it"
 msgstr ""
 
-#: src/components/common/ReviewAlertCard.tsx:63
+#: src/components/common/ReviewAlertCard.tsx:64
 #: views/review-notice.php:16
 msgid "Nope, maybe later"
 msgstr ""
 
-#: src/components/common/ReviewAlertCard.tsx:73
+#: src/components/common/ReviewAlertCard.tsx:74
 #: views/review-notice.php:19
 msgid "I already did"
 msgstr ""
@@ -3112,7 +3112,7 @@ msgstr ""
 #: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:381
 #: src/pages/dashboard/siteNotConnected/WooCommerceDashboard.tsx:328
 #: app/Utils/AdminNavMenuItems.php:89
-#: app/Utils/ToolsStatus.php:214
+#: app/Utils/ToolsStatus.php:290
 msgid "WhatsApp"
 msgstr ""
 
@@ -3295,7 +3295,7 @@ msgstr ""
 #: main.php
 #: app/AdminBarMenu.php:55
 #: app/DashboardWidget.php:56
-#: app/Integrations/Abilities.php:65
+#: app/Integrations/Abilities.php:67
 #: app/NavMenu.php:81
 #: app/NavMenu.php:88
 msgid "PushEngage"
@@ -3317,20 +3317,24 @@ msgstr ""
 msgid "Edit Popup"
 msgstr ""
 
-#: src/components/headers/AlertNotificationDrawer.tsx:131
+#: src/components/headers/AlertNotificationDrawer.tsx:132
 msgid "All caught up!"
 msgstr ""
 
-#: src/components/headers/AlertNotificationDrawer.tsx:154
+#: src/components/headers/AlertNotificationDrawer.tsx:155
 msgid "Dismiss All"
 msgstr ""
 
-#: src/components/headers/MainHeader.tsx:183
+#: src/components/headers/MainHeader.tsx:186
 msgid "What's New?"
 msgstr ""
 
-#: src/components/headers/MainHeader.tsx:188
+#: src/components/headers/MainHeader.tsx:191
 msgid "What's New"
+msgstr ""
+
+#: src/components/headers/MainHeader.tsx:208
+msgid "Help"
 msgstr ""
 
 #: src/components/headers/PageNavigationHeader.tsx:101
@@ -3396,7 +3400,7 @@ msgid "Logs"
 msgstr ""
 
 #: src/components/headers/PageNavigationHeader.tsx:71
-#: src/pages/settings/siteDetails/index.tsx:335
+#: src/pages/settings/siteDetails/index.tsx:329
 msgid "Site Details"
 msgstr ""
 
@@ -3407,7 +3411,7 @@ msgstr ""
 
 #: src/components/headers/PageNavigationHeader.tsx:73
 #: src/components/onboarding/FinalStep.tsx:229
-#: src/pages/settings/autoPush/index.tsx:216
+#: src/pages/settings/autoPush/index.tsx:226
 msgid "Auto Push Settings"
 msgstr ""
 
@@ -3449,7 +3453,7 @@ msgstr ""
 #: src/pages/analytics/OptinAnalytics.tsx:288
 #: src/pages/chatWidget/ChannelSettingsDrawer.tsx:175
 #: app/Utils/AdminNavMenuItems.php:102
-#: app/Utils/ToolsStatus.php:215
+#: app/Utils/ToolsStatus.php:291
 msgid "Settings"
 msgstr ""
 
@@ -3567,7 +3571,7 @@ msgid "Update Location"
 msgstr ""
 
 #: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:509
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:131
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:142
 msgid "Learn More"
 msgstr ""
 
@@ -3671,37 +3675,37 @@ msgstr ""
 msgid "Close and Exit Wizard without Saving"
 msgstr ""
 
+#: src/components/onboarding/Welcome.tsx:170
+msgid "An error was encountered while connecting your account, please try again."
+msgstr ""
+
 #. 1 - The error code
-#: src/components/onboarding/Welcome.tsx:184
+#: src/components/onboarding/Welcome.tsx:177
 #: src/components/onboarding/setup/AddCampaigns.tsx:110
 #: src/components/onboarding/setup/RecoverSales.tsx:250
 #: src/components/onboarding/setup/SetupRetargeting.tsx:294
 msgid "Error code: %1s"
 msgstr ""
 
-#: src/components/onboarding/Welcome.tsx:290
-msgid "An error was encountered while connecting your account, please try again."
-msgstr ""
-
-#: src/components/onboarding/Welcome.tsx:320
+#: src/components/onboarding/Welcome.tsx:252
 msgid "Welcome to the PushEngage Setup Wizard!"
 msgstr ""
 
-#: src/components/onboarding/Welcome.tsx:323
+#: src/components/onboarding/Welcome.tsx:255
 msgid "Let’s get you set up."
 msgstr ""
 
-#: src/components/onboarding/Welcome.tsx:336
-#: src/pages/settings/siteDetails/index.tsx:374
+#: src/components/onboarding/Welcome.tsx:268
+#: src/pages/settings/siteDetails/index.tsx:368
 msgid "Claim Your Free Account"
 msgstr ""
 
-#: src/components/onboarding/Welcome.tsx:346
-#: src/pages/settings/siteDetails/index.tsx:385
+#: src/components/onboarding/Welcome.tsx:278
+#: src/pages/settings/siteDetails/index.tsx:379
 msgid "Connect Your Existing Account"
 msgstr ""
 
-#: src/components/onboarding/Welcome.tsx:355
+#: src/components/onboarding/Welcome.tsx:287
 msgid "Go back to the dashboard"
 msgstr ""
 
@@ -3810,10 +3814,10 @@ msgstr ""
 #: src/pages/chatWidget/ChannelSettingsDrawer.tsx:512
 #: src/pages/design/TargetingRule.tsx:482
 #: src/pages/settings/advancedSettings/index.tsx:438
-#: src/pages/settings/autoPush/index.tsx:368
+#: src/pages/settings/autoPush/index.tsx:378
 #: src/pages/settings/defaultSettings/index.tsx:610
 #: src/pages/settings/misc/index.tsx:396
-#: src/pages/settings/siteDetails/index.tsx:581
+#: src/pages/settings/siteDetails/index.tsx:575
 #: src/pages/whatsapp/WhatsappSettings.tsx:231
 msgid "Save Changes"
 msgstr ""
@@ -3889,7 +3893,7 @@ msgid " Mobile"
 msgstr ""
 
 #: src/components/onboarding/setup/EditSubscriptionDialog.tsx:121
-#: src/pages/settings/siteDetails/index.tsx:392
+#: src/pages/settings/siteDetails/index.tsx:386
 msgid "Site Name"
 msgstr ""
 
@@ -4398,159 +4402,205 @@ msgstr ""
 msgid "14-day money-back guarantee. No questions asked."
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:157
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:162
 msgid "Cart abandoned cutoff time is required and must be greater than 0."
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:165
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:170
 msgid "Customer phone type is required."
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:174
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:179
 msgid "Customer message template is required."
 msgstr ""
 
 #. %s is a list of variables
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:192
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:197
 msgid "Customer header variables %s are required."
 msgstr ""
 
 #. %s is a variable key
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:204
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:209
 msgid "Customer header variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces."
 msgstr ""
 
 #. %s is a list of variables
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:229
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:234
 msgid "Customer body variables %s are required."
 msgstr ""
 
 #. %s is a variable key
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:239
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:244
 msgid "Customer body variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces."
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:256
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:261
 msgid "Admin phone numbers are required."
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:268
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:273
 msgid "Invalid admin phone number. Numbers must include country code without + sign."
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:278
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:283
 msgid "Admin message template is required."
 msgstr ""
 
 #. %s is a list of variables
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:294
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:299
 msgid "Admin header variables %s are required."
 msgstr ""
 
 #. %s is a variable key
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:304
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:309
 msgid "Admin header variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces."
 msgstr ""
 
 #. %s is a list of variables
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:327
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:332
 msgid "Admin body variables %s are required."
 msgstr ""
 
 #. %s is a variable key
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:338
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:343
 msgid "Admin body variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces."
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:42
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:43
 msgid "(Not Supported)"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:596
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:616
 #: src/components/woocommerce/WooPushCampaignModal.tsx:271
 msgid "Customer Notification"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:602
+#. %d - The number of messages
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:621
+msgid "To prevent abuse, each phone number receives at most %d order messages in 24 hours."
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:635
 msgid "Send notification to customer"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:608
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:641
 msgid "Customer Phone"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:609
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:642
 msgid "Select which customer phone number to use for notifications"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:612
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:645
 msgid "Select phone number type"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:617
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:650
 #: src/components/whatsapp/whatsappHelper.ts:202
 msgid "Billing Phone"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:618
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:651
 #: src/components/whatsapp/whatsappHelper.ts:264
 msgid "Shipping Phone"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:619
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:652
 msgid "Both (Billing and Shipping)"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:626
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:659
 msgid "Cart Abandoned Cutoff Time"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:627
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:660
 msgid "Time in minutes after which a cart is considered abandoned"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:631
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:664
 msgid "Enter cutoff time in minutes"
 msgstr ""
 
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:681
+msgid "Cart reminders are not being sent"
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:682
+msgid "Your checkout page uses the WooCommerce Checkout block, and the opt-in checkbox needs WooCommerce 8.9 or later to appear there. Customers cannot opt in until you update WooCommerce, so no cart reminders are sent."
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:692
+msgid "How cart reminders are sent"
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:696
+msgid "Checkout shows a \"Send me WhatsApp reminders about my cart\" checkbox next to the customer's details."
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:702
+msgid "If the customer leaves it ticked and does not finish the order, they get a reminder after the cutoff time above, up to 3 times, at least 12 hours apart."
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:708
+msgid "Customers who untick it get no reminders. Carts from before this checkbox existed get none either."
+msgstr ""
+
+#. %d - The number of reminders
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:716
+msgid "To prevent abuse, each phone number receives at most %d cart reminders in 24 hours, across all carts."
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:727
+msgid "Checkout Opt-in"
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:728
+msgid "When on, the checkbox starts ticked and customers untick it to opt out. Turn it off if your privacy rules require customers to tick it themselves."
+msgstr ""
+
 #: src/components/whatsapp/WhatsappCampaignModal.tsx:738
+msgid "Tick the WhatsApp opt-in checkbox by default"
+msgstr ""
+
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:843
 msgid "Customer Template Preview"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:754
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:859
 #: src/components/woocommerce/WooPushCampaignModal.tsx:345
 msgid "Admin Notification"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:760
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:865
 msgid "Send notification to admin"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:766
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:871
 msgid "Admin Phone Numbers"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:767
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:872
 msgid "Enter comma-separated phone numbers with country code without + sign e.g. 919876543210,918765432109"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:777
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:882
 msgid "Message Template"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:779
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:884
 msgid "Select Template"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:806
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:911
 msgid "Header Variables"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:838
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:943
 msgid "Body Variables"
 msgstr ""
 
-#: src/components/whatsapp/WhatsappCampaignModal.tsx:870
+#: src/components/whatsapp/WhatsappCampaignModal.tsx:975
 msgid "Admin Template Preview"
 msgstr ""
 
@@ -4670,7 +4720,7 @@ msgid "Configure your WhatsApp Cloud API settings to enable WhatsApp messaging f
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:130
-#: app/Ajax.php:1693
+#: app/Ajax.php:1826
 msgid "WhatsApp Business ID"
 msgstr ""
 
@@ -4679,7 +4729,7 @@ msgid "The unique identifier for your WhatsApp Business account"
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:142
-#: app/Ajax.php:1694
+#: app/Ajax.php:1827
 msgid "Phone Number ID"
 msgstr ""
 
@@ -4688,7 +4738,7 @@ msgid "The ID of the phone number associated with your WhatsApp Business account
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:156
-#: app/Ajax.php:1696
+#: app/Ajax.php:1829
 msgid "WhatsApp Phone Number"
 msgstr ""
 
@@ -4705,7 +4755,7 @@ msgid "The phone number associated with your WhatsApp Business account in intern
 msgstr ""
 
 #: src/components/whatsapp/WhatsappCloudApiForm.tsx:190
-#: app/Ajax.php:1695
+#: app/Ajax.php:1828
 msgid "Access Token"
 msgstr ""
 
@@ -4806,7 +4856,7 @@ msgid "Delivered"
 msgstr ""
 
 #: src/components/whatsapp/WhatsappTemplateAnalytics.tsx:176
-#: src/pages/tools/components/AbilitiesDetail.tsx:243
+#: src/pages/tools/components/AbilitiesDetail.tsx:268
 msgid "Read"
 msgstr ""
 
@@ -5196,7 +5246,7 @@ msgstr ""
 
 #: src/components/whatsapp/whatsappHelper.ts:61
 #: src/constants/wooOrderNotificationTags.ts:33
-#: src/pages/settings/siteDetails/index.tsx:407
+#: src/pages/settings/siteDetails/index.tsx:401
 msgid "Site URL"
 msgstr ""
 
@@ -8496,7 +8546,7 @@ msgid "Drip Automations"
 msgstr ""
 
 #: src/pages/dashboard/CampaignDropdownMenuBtn.tsx:37
-#: src/pages/triggeredCampaign/CreateOrEdit.tsx:306
+#: src/pages/triggeredCampaign/CreateOrEdit.tsx:314
 #: src/pages/triggeredCampaign/List.tsx:304
 msgid "Triggered Campaigns"
 msgstr ""
@@ -8617,91 +8667,91 @@ msgstr ""
 msgid "Read the Getting Started Guide"
 msgstr ""
 
-#: src/pages/dashboard/buildAbilitiesRecommendation.ts:43
+#: src/pages/dashboard/buildAbilitiesRecommendation.ts:47
 msgid "Your Site Is AI-Ready"
 msgstr ""
 
 #. %d: number of registered abilities.
-#: src/pages/dashboard/buildAbilitiesRecommendation.ts:46
+#: src/pages/dashboard/buildAbilitiesRecommendation.ts:50
 msgid "%d PushEngage ability is live for AI agents — send notifications, manage campaigns, and pull analytics. See what agents can do on your site."
 msgid_plural "%d PushEngage abilities are live for AI agents — send notifications, manage campaigns, and pull analytics. See what agents can do on your site."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/pages/dashboard/buildAbilitiesRecommendation.ts:54
+#: src/pages/dashboard/buildAbilitiesRecommendation.ts:58
 msgid "View Usage Details"
 msgstr ""
 
-#: src/pages/dashboard/buildAbilitiesRecommendation.ts:59
+#: src/pages/dashboard/buildAbilitiesRecommendation.ts:63
 msgid "Make Your Site AI-Ready"
 msgstr ""
 
-#: src/pages/dashboard/buildAbilitiesRecommendation.ts:60
+#: src/pages/dashboard/buildAbilitiesRecommendation.ts:64
 msgid "PushEngage now registers native WordPress abilities that AI agents can read and act on — send notifications, manage campaigns, and pull analytics."
 msgstr ""
 
-#: src/pages/dashboard/buildAbilitiesRecommendation.ts:86
-#: src/pages/tools/components/AbilitiesDetail.tsx:174
+#: src/pages/dashboard/buildAbilitiesRecommendation.ts:90
+#: src/pages/tools/components/AbilitiesDetail.tsx:199
 msgid "Activate MCP Adapter"
 msgstr ""
 
-#: src/pages/dashboard/buildAbilitiesRecommendation.ts:95
+#: src/pages/dashboard/buildAbilitiesRecommendation.ts:99
 msgid "Explore AI Tools"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:123
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:134
 msgid "Sync WooCommerce to QuickBooks Online with LedgerPort"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:124
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:135
 msgid "Send your WooCommerce orders, customers and products to QuickBooks Online and skip the manual entry. The free LedgerPort plan covers up to 30 orders a month, no credit card required."
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:128
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:139
 msgid "Free plan"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:141
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:152
 msgid "Install LedgerPort"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:150
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:161
 msgid "Activate LedgerPort"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:162
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:173
 msgid "Installing and activating the plugin. This takes a few seconds."
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:169
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:180
 msgid "Installing"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:179
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:190
 msgid "LedgerPort is installed and active"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:182
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:193
 msgid "Next, connect QuickBooks Online so your WooCommerce orders start syncing."
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:189
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:200
 msgid "Connect QuickBooks Online"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:197
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:208
 msgid "We could not install LedgerPort"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:198
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:209
 msgid "The install did not finish. Try again in a minute, or add the plugin yourself from WordPress.org."
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:203
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:214
 msgid "Try Again"
 msgstr ""
 
-#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:206
+#: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:217
 msgid "Get It From WordPress.org"
 msgstr ""
 
@@ -9695,73 +9745,77 @@ msgstr ""
 msgid "If you activate WooCommerce, you can automate:"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:116
+#: src/pages/debug/DebugLogs.tsx:112
+msgid "Your browser blocked the new tab. Allow pop-ups for this site and try again."
+msgstr ""
+
+#: src/pages/debug/DebugLogs.tsx:140
+msgid "Failed to load log file content"
+msgstr ""
+
+#: src/pages/debug/DebugLogs.tsx:151
 msgid "File Name"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:126
+#: src/pages/debug/DebugLogs.tsx:161
 msgid "Size"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:166
+#: src/pages/debug/DebugLogs.tsx:201
 msgid "Are you sure you want to delete this log file?"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:194
+#: src/pages/debug/DebugLogs.tsx:229
 msgid "Debug Logs"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:197
+#: src/pages/debug/DebugLogs.tsx:232
 msgid "Are you sure you want to delete all log files?"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:210
+#: src/pages/debug/DebugLogs.tsx:245
 msgid "Delete All Logs"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:219
+#: src/pages/debug/DebugLogs.tsx:254
 msgid "Refresh"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:237
+#: src/pages/debug/DebugLogs.tsx:272
 msgid "Showing"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:237
+#: src/pages/debug/DebugLogs.tsx:272
 msgid "of"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:240
+#: src/pages/debug/DebugLogs.tsx:275
 msgid "files"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:243
+#: src/pages/debug/DebugLogs.tsx:278
 msgid "No log files found"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:253
+#: src/pages/debug/DebugLogs.tsx:288
 msgid "View Log File"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:268
+#: src/pages/debug/DebugLogs.tsx:303
 msgid "Open in New Tab"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:276
+#: src/pages/debug/DebugLogs.tsx:311
 msgid "File Size"
 msgstr ""
 
-#: src/pages/debug/DebugLogs.tsx:277
+#: src/pages/debug/DebugLogs.tsx:312
 #: src/pages/settings/apiKeys/index.tsx:164
 msgid "Created"
 msgstr ""
 
 #: src/pages/debug/DebugLogs.tsx:47
 msgid "Failed to fetch debug log files"
-msgstr ""
-
-#: src/pages/debug/DebugLogs.tsx:64
-msgid "Failed to load log file content"
 msgstr ""
 
 #: src/pages/debug/DebugLogs.tsx:76
@@ -10705,80 +10759,84 @@ msgstr ""
 msgid "Could not load API keys. Please try again."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:163
+#: src/pages/settings/autoPush/index.tsx:127
+msgid "Failed to load auto push settings. Please reload the page."
+msgstr ""
+
+#: src/pages/settings/autoPush/index.tsx:173
 msgid "Auto push settings updated successfully"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:169
+#: src/pages/settings/autoPush/index.tsx:179
 msgid "Failed to update auto push settings."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:195
+#: src/pages/settings/autoPush/index.tsx:205
 msgid "You don't have permission to create/modify auto push settings. Please contact your admin."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:221
+#: src/pages/settings/autoPush/index.tsx:231
 msgid "Auto Push is a convenient feature designed to streamline your workflow by automatically sending push notifications whenever you publish or edit a post. With Auto Push, you can ensure that your audience is promptly notified of any updates or new content you create."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:233
+#: src/pages/settings/autoPush/index.tsx:243
 #: src/pages/settings/integrations/components/IntegrationModal.tsx:50
 msgid "Watch How to Get Started"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:240
+#: src/pages/settings/autoPush/index.tsx:250
 msgid "You have an active RSS auto push campaign for this site. Please ensure that you really want to send your posts in Push Notification."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:250
+#: src/pages/settings/autoPush/index.tsx:260
 msgid "Auto Push"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:255
+#: src/pages/settings/autoPush/index.tsx:265
 msgid "Automatically send a push notification to your subscribers every time you publish a new post."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:274
+#: src/pages/settings/autoPush/index.tsx:284
 msgid "Use featured image from post as notification large image"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:291
+#: src/pages/settings/autoPush/index.tsx:301
 msgid "Enable Multi-action buttons"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:296
+#: src/pages/settings/autoPush/index.tsx:306
 msgid "Post Types"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:303
+#: src/pages/settings/autoPush/index.tsx:313
 msgid "Select Post Types"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:310
+#: src/pages/settings/autoPush/index.tsx:320
 msgid "Choose post types for automatic push notifications. Whenever a post is published with one of the selected post types, a push notification will be sent to the specified users."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:319
+#: src/pages/settings/autoPush/index.tsx:329
 msgid "Roles allowed"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:329
+#: src/pages/settings/autoPush/index.tsx:339
 msgid "Select roles…"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:336
+#: src/pages/settings/autoPush/index.tsx:346
 msgid "Users with these roles can see PushEngage settings in the post editor (e.g. the auto-push checkbox and pre-publish checklist). Administrators always have access."
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:345
+#: src/pages/settings/autoPush/index.tsx:355
 msgid "Notification Icon Image "
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:349
+#: src/pages/settings/autoPush/index.tsx:359
 msgid "Use featured image from post"
 msgstr ""
 
-#: src/pages/settings/autoPush/index.tsx:353
+#: src/pages/settings/autoPush/index.tsx:363
 msgid "Use site icon"
 msgstr ""
 
@@ -10962,7 +11020,7 @@ msgstr ""
 
 #: src/pages/settings/misc/index.tsx:355
 #: app/Utils/AdminNavMenuItems.php:122
-#: app/Utils/ToolsStatus.php:217
+#: app/Utils/ToolsStatus.php:293
 msgid "Debug"
 msgstr ""
 
@@ -10994,95 +11052,95 @@ msgstr ""
 msgid "Failed to update misc settings."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:188
+#: src/pages/settings/siteDetails/index.tsx:182
 msgid "Site disconnected"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:189
+#: src/pages/settings/siteDetails/index.tsx:183
 msgid "The plugin's API key could not be revoked on PushEngage, so it may still be active. Revoke it from the API Keys page in your PushEngage dashboard."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:201
+#: src/pages/settings/siteDetails/index.tsx:195
 msgid "Disconnect did not finish. Please try again."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:269
+#: src/pages/settings/siteDetails/index.tsx:263
 msgid "Site details updated successfully"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:313
+#: src/pages/settings/siteDetails/index.tsx:307
 msgid "You don't have permission to create/modify settings. Please contact your admin."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:339
+#: src/pages/settings/siteDetails/index.tsx:333
 msgid "We make it effortless for you to implement web push notifications and send push notifications, right inside the WordPress dashboard."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:346
+#: src/pages/settings/siteDetails/index.tsx:340
 msgid "License"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:363
+#: src/pages/settings/siteDetails/index.tsx:357
 msgid "Disconnect"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:377
+#: src/pages/settings/siteDetails/index.tsx:371
 msgid "or"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:420
+#: src/pages/settings/siteDetails/index.tsx:414
 msgid "Upload Your Site icon"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:437
+#: src/pages/settings/siteDetails/index.tsx:431
 msgid "Change Image"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:452
+#: src/pages/settings/siteDetails/index.tsx:446
 msgid "Upload Image"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:463
+#: src/pages/settings/siteDetails/index.tsx:457
 msgid "API Key"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:468
+#: src/pages/settings/siteDetails/index.tsx:462
 msgid "Not available"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:472
+#: src/pages/settings/siteDetails/index.tsx:466
 msgid "This plugin uses this key automatically. PushEngage stores only a fingerprint of it, so it cannot be shown again."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:480
+#: src/pages/settings/siteDetails/index.tsx:474
 msgid "Manage API keys"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:486
+#: src/pages/settings/siteDetails/index.tsx:480
 msgid "Website Time Zone"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:506
+#: src/pages/settings/siteDetails/index.tsx:500
 msgid "Geolocation"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:512
+#: src/pages/settings/siteDetails/index.tsx:506
 msgid "This helps you personalize your website notifications based on user’s location & timezones."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:518
+#: src/pages/settings/siteDetails/index.tsx:512
 msgid "PushEngage branding"
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:532
+#: src/pages/settings/siteDetails/index.tsx:526
 msgid "Remove \"Powered By PushEngage\""
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:538
+#: src/pages/settings/siteDetails/index.tsx:532
 msgid "Toggle the switch to enable/disable the \"Powered by PushEngage\" label. The changes may take up to 2 minutes to reflect on your site."
 msgstr ""
 
-#: src/pages/settings/siteDetails/index.tsx:564
+#: src/pages/settings/siteDetails/index.tsx:558
 msgid "The \"Powered by PushEngage\" label cannot be removed on the free plan. <a>Upgrade to PushEngage Pro</a> to remove it."
 msgstr ""
 
@@ -11207,101 +11265,115 @@ msgstr ""
 msgid "Connect PushEngage to the AI assistants and browser tools you already use."
 msgstr ""
 
-#: src/pages/tools/components/AbilitiesDetail.tsx:109
-msgid "Reachable over MCP"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:113
-msgid "The MCP Adapter plugin is active, so agents working on this site can run these abilities at:"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:124
-msgid "Endpoint copied to clipboard"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:145
-msgid "The MCP Adapter plugin is active, but this site exposes no MCP server — its default server has been disabled, usually by the mcp_adapter_create_default_server filter in code or another plugin. Agents cannot reach these abilities until that server is re-enabled."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:157
-msgid "Registered, but not reachable by agents yet"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:161
-msgid "These abilities need a bridge before an AI agent can run them. The MCP Adapter, a free plugin from the WordPress AI team, exposes them automatically once activated — no configuration needed."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:180
-msgid "The MCP Adapter is installed, but only a network administrator can activate it on this site."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:188
-msgid "It is not on the WordPress plugin directory yet, so download the latest release and upload it under Plugins → Add New → Upload Plugin."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:198
-msgid "Get MCP Adapter"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:209
-msgid "Available abilities"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:214
-msgid "Agent JSON copied to clipboard"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:217
-msgid "Copy JSON for agents"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:222
-msgid "No abilities registered."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:245
-msgid "Write"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:260
-msgid "Abilities marked \"Write\" can change your account — sending notifications, creating segments or updating settings. Everything runs as the logged-in WordPress administrator."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:267
-msgid "These abilities cover this WordPress site. To manage your whole PushEngage account from Claude Desktop or Cursor instead, use the PushEngage MCP Server."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:41
-msgid "Status check failed"
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:42
-msgid "We could not check the Abilities API and MCP Adapter status on this site. Reload the page to try again."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:55
-msgid "The WordPress Abilities API lets plugins publish their features as structured, machine-readable capabilities that AI agents can discover and run."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:63
-msgid "Not available on this site"
-msgstr ""
-
-#. 1: required WP version, 2: current WP version.
-#: src/pages/tools/components/AbilitiesDetail.tsx:66
-msgid "The Abilities API requires WordPress %1$s or later. This site is running WordPress %2$s."
-msgstr ""
-
-#: src/pages/tools/components/AbilitiesDetail.tsx:81
-msgid "Update WordPress"
-msgstr ""
-
 #. %d: number of registered abilities.
-#: src/pages/tools/components/AbilitiesDetail.tsx:94
+#: src/pages/tools/components/AbilitiesDetail.tsx:101
 msgid "PushEngage publishes %d ability to the WordPress Abilities API. Any AI agent connected to this site can discover and run it — no custom integration code required."
 msgid_plural "PushEngage publishes %d abilities to the WordPress Abilities API. Any AI agent connected to this site can discover and run them — no custom integration code required."
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:116
+msgid "Reachable over MCP"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:120
+msgid "The MCP Adapter plugin is active, so agents working on this site can run these abilities at:"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:131
+msgid "Endpoint copied to clipboard"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:147
+#: src/pages/tools/toolsCatalog.tsx:102
+msgid "Abilities in use"
+msgstr ""
+
+#. 1: ability name, 2: date it last ran.
+#: src/pages/tools/components/AbilitiesDetail.tsx:150
+msgid "%1$s ran on %2$s while the MCP Adapter was not serving these abilities, so an AI agent or another client already reaches them a different way. There is nothing more to set up."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:154
+msgid "A PushEngage ability"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:170
+msgid "The MCP Adapter plugin is active, but this site exposes no MCP server — its default server has been disabled, usually by the mcp_adapter_create_default_server filter in code or another plugin. Agents cannot reach these abilities until that server is re-enabled."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:182
+msgid "Registered, but not reachable by agents yet"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:186
+msgid "These abilities need a bridge before an AI agent can run them. The MCP Adapter, a free plugin from the WordPress AI team, exposes them automatically once activated — no configuration needed."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:205
+msgid "The MCP Adapter is installed, but only a network administrator can activate it on this site."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:213
+msgid "It is not on the WordPress plugin directory yet, so download the latest release and upload it under Plugins → Add New → Upload Plugin."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:223
+msgid "Get MCP Adapter"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:234
+msgid "Available abilities"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:239
+msgid "Agent JSON copied to clipboard"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:242
+msgid "Copy JSON for agents"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:247
+msgid "No abilities registered."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:270
+msgid "Write"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:285
+msgid "Abilities marked \"Write\" can change your account — sending notifications, creating segments or updating settings. Everything runs as the logged-in WordPress administrator."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:292
+msgid "These abilities cover this WordPress site. To manage your whole PushEngage account from Claude Desktop or Cursor instead, use the PushEngage MCP Server."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:43
+msgid "Status check failed"
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:44
+msgid "We could not check the Abilities API and MCP Adapter status on this site. Reload the page to try again."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:57
+msgid "The WordPress Abilities API lets plugins publish their features as structured, machine-readable capabilities that AI agents can discover and run."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:65
+msgid "Not available on this site"
+msgstr ""
+
+#. 1: required WP version, 2: current WP version.
+#: src/pages/tools/components/AbilitiesDetail.tsx:68
+msgid "The Abilities API requires WordPress %1$s or later. This site is running WordPress %2$s."
+msgstr ""
+
+#: src/pages/tools/components/AbilitiesDetail.tsx:83
+msgid "Update WordPress"
+msgstr ""
 
 #: src/pages/tools/components/McpDetail.tsx:100
 msgid "This runs on your own machine and works against your whole PushEngage account — separate from the Abilities API on this card list, which exposes only this WordPress site to agents already working on it."
@@ -11443,97 +11515,102 @@ msgstr ""
 msgid "Install in Claude Code"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:100
+#: src/pages/tools/toolsCatalog.tsx:108
 msgid "MCP Adapter active"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:102
+#: src/pages/tools/toolsCatalog.tsx:110
 msgid "MCP Adapter inactive"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:104
+#: src/pages/tools/toolsCatalog.tsx:112
 msgid "MCP Adapter not installed"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:118
+#. %s: date a PushEngage ability last ran.
+#: src/pages/tools/toolsCatalog.tsx:127
+msgid "A PushEngage ability last ran on %s, without the MCP Adapter."
+msgstr ""
+
+#: src/pages/tools/toolsCatalog.tsx:135
 msgid "Abilities are registered but no agent can reach them yet — the MCP Adapter is active, but its MCP server is disabled."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:124
+#: src/pages/tools/toolsCatalog.tsx:141
 msgid "Abilities are registered but no agent can reach them yet — activate the MCP Adapter plugin."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:128
+#: src/pages/tools/toolsCatalog.tsx:145
 msgid "Abilities are registered but no agent can reach them yet — add the free MCP Adapter plugin."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:140
+#: src/pages/tools/toolsCatalog.tsx:157
 msgid "PushEngage MCP Server"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:141
+#: src/pages/tools/toolsCatalog.tsx:158
 msgid "Connect Claude Desktop, Claude Code or Cursor to your PushEngage account and manage campaigns in plain language."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:152
+#: src/pages/tools/toolsCatalog.tsx:169
 msgid "Skills"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:153
+#: src/pages/tools/toolsCatalog.tsx:170
 msgid "Teach your AI agents PushEngage workflows like mobile SDK installation, troubleshooting and campaign setup."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:159
+#: src/pages/tools/toolsCatalog.tsx:176
 msgid "Available"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:164
+#: src/pages/tools/toolsCatalog.tsx:181
 msgid "Chrome Extension"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:165
+#: src/pages/tools/toolsCatalog.tsx:182
 msgid "Send and manage your push campaigns right from your browser with the PushEngage Chrome extension."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:170
+#: src/pages/tools/toolsCatalog.tsx:187
 msgid "Coming soon"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:39
+#: src/pages/tools/toolsCatalog.tsx:41
 msgid "Connect AI agents"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:40
+#: src/pages/tools/toolsCatalog.tsx:42
 msgid "Let Claude, Cursor and ChatGPT run your push campaigns from inside WordPress."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:47
+#: src/pages/tools/toolsCatalog.tsx:49
 msgid "Browser tools"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:48
+#: src/pages/tools/toolsCatalog.tsx:50
 msgid "Send and manage campaigns without opening wp-admin."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:61
+#: src/pages/tools/toolsCatalog.tsx:63
 msgid "Abilities API"
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:62
+#: src/pages/tools/toolsCatalog.tsx:64
 msgid "Your PushEngage account, exposed to WordPress as native abilities that AI agents can read and act on."
 msgstr ""
 
-#: src/pages/tools/toolsCatalog.tsx:73
+#: src/pages/tools/toolsCatalog.tsx:75
 msgid "Status unavailable"
 msgstr ""
 
 #. %s: required WordPress version.
-#: src/pages/tools/toolsCatalog.tsx:80
+#: src/pages/tools/toolsCatalog.tsx:82
 msgid "Needs WordPress %s+"
 msgstr ""
 
 #. %d: number of registered abilities.
-#: src/pages/tools/toolsCatalog.tsx:91
+#: src/pages/tools/toolsCatalog.tsx:93
 msgid "Active · %d ability"
 msgid_plural "Active · %d abilities"
 msgstr[0] ""
@@ -11564,7 +11641,7 @@ msgstr ""
 msgid "New triggered campaign created."
 msgstr ""
 
-#: src/pages/triggeredCampaign/CreateOrEdit.tsx:296
+#: src/pages/triggeredCampaign/CreateOrEdit.tsx:304
 msgid "Campaign name already exists in your campaign list."
 msgstr ""
 
@@ -11890,7 +11967,7 @@ msgstr ""
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: app/Ajax.php:151
+#: app/Ajax.php:165
 #: app/Integrations/WooCommerce/NotificationActions.php:191
 #: app/Integrations/WooCommerce/NotificationActions.php:256
 #: app/Integrations/WooCommerce/Woo.php:548
@@ -11901,119 +11978,140 @@ msgstr ""
 msgid "Permission denied. Please make sure you have required permission to perform this action."
 msgstr ""
 
-#: app/Ajax.php:210
+#: app/Ajax.php:185
+#: app/Ajax.php:295
 msgid "An error was encountered while connecting your account, please try again"
 msgstr ""
 
-#: app/Ajax.php:233
+#: app/Ajax.php:199
+msgid "This connection request has expired or was already used. Please connect your account again."
+msgstr ""
+
+#: app/Ajax.php:200
+msgid "This site has reached its limit of PushEngage API keys. Revoke a key you no longer use under Settings > API Keys in your PushEngage dashboard, then connect again."
+msgstr ""
+
+#: app/Ajax.php:201
+msgid "Too many connection attempts. Please wait a minute and connect again."
+msgstr ""
+
+#: app/Ajax.php:208
+msgid "Your site could not reach PushEngage to finish connecting. The request from your server was blocked or timed out. Please try again, and contact support if the problem persists."
+msgstr ""
+
+#: app/Ajax.php:320
 msgid "We could not verify your account with PushEngage. Please try again, and contact support if the problem persists."
 msgstr ""
 
-#: app/Ajax.php:734
+#: app/Ajax.php:827
 msgid "Invalid attribute key."
 msgstr ""
 
-#: app/Ajax.php:1192
+#: app/Ajax.php:842
+msgid "This user meta key holds private or security data and cannot be synced."
+msgstr ""
+
+#: app/Ajax.php:1323
 msgid "Invalid request. Campaign Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1301
-#: app/Ajax.php:1307
+#: app/Ajax.php:1434
+#: app/Ajax.php:1440
 msgid "Invalid request. Retargeting Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1523
+#: app/Ajax.php:1656
 msgid "Could not check whether a segment with this name already exists. Please try again."
 msgstr ""
 
-#: app/Ajax.php:1579
+#: app/Ajax.php:1712
 msgid "Invalid request. Recover Sales Settings data missing."
 msgstr ""
 
-#: app/Ajax.php:1671
-#: app/Ajax.php:2213
+#: app/Ajax.php:1804
+#: app/Ajax.php:2352
 msgid "Please enter the WhatsApp phone number in international format with country code without + sign (e.g. 919876543210)"
 msgstr ""
 
-#: app/Ajax.php:1683
-#: app/Ajax.php:2225
+#: app/Ajax.php:1816
+#: app/Ajax.php:2364
 msgid "WhatsApp phone number should be between 10 and 15 digits including country code."
 msgstr ""
 
 #. translators: %s: field label
-#: app/Ajax.php:1705
+#: app/Ajax.php:1838
 #, php-format
 msgid "%s is required."
 msgstr ""
 
-#: app/Ajax.php:1846
-#: app/Ajax.php:2016
+#: app/Ajax.php:1979
+#: app/Ajax.php:2149
 msgid "Campaign data is required."
 msgstr ""
 
-#: app/Ajax.php:1853
+#: app/Ajax.php:1986
 msgid "Invalid campaign id."
 msgstr ""
 
-#: app/Ajax.php:1859
+#: app/Ajax.php:1992
 msgid "Unknown campaign id."
 msgstr ""
 
-#: app/Ajax.php:2030
+#: app/Ajax.php:2163
 msgid "Campaign ID is required."
 msgstr ""
 
-#: app/Ajax.php:2243
+#: app/Ajax.php:2382
 msgid "Horizontal offset must be between 0 and 200 pixels."
 msgstr ""
 
-#: app/Ajax.php:2253
+#: app/Ajax.php:2392
 msgid "Vertical offset must be between 0 and 200 pixels."
 msgstr ""
 
-#: app/Ajax.php:2264
+#: app/Ajax.php:2403
 msgid "Z-Index must be between 1 and 999999."
 msgstr ""
 
-#: app/Ajax.php:2275
+#: app/Ajax.php:2414
 msgid "WhatsApp phone number is required when the feature is enabled."
 msgstr ""
 
 #. Translators: 1 - Post Type. - 2 - Post Title
-#: app/Core.php:491
+#: app/Core.php:492
 #, php-format
 msgid "A notification was already sent within the last 5 minutes for the %1$s %2$s."
 msgstr ""
 
 #. Translators: 1 - Post Type. - 2 - Post Title
-#: app/Core.php:519
+#: app/Core.php:520
 #, php-format
 msgid "There was a problem sending your notification for %1$s %2$s"
 msgstr ""
 
 #. Translators: 1 - Post Type. - 2 - Post Title.
-#: app/Core.php:555
+#: app/Core.php:556
 #, php-format
 msgid "There was an error sending your notification for %1$s %2$s"
 msgstr ""
 
-#: app/Core.php:684
-#: app/Core.php:718
+#: app/Core.php:693
+#: app/Core.php:727
 msgid "PushEngage Push Notification Settings"
 msgstr ""
 
-#: app/EnqueueAssets.php:289
+#: app/EnqueueAssets.php:309
 msgid "Give us a 5-star rating!"
 msgstr ""
 
 #. Translators: 1 - The plugin name ("PushEngage"), - 2 - This placeholder will be replaced with star icons, - 3 - "WordPress.org" - 4 - The plugin name ("PushEngage").
-#: app/EnqueueAssets.php:304
+#: app/EnqueueAssets.php:324
 #, php-format
 msgid "Please rate %1$s %2$s on %3$s to help us spread the word. Thank you from the PushEngage team!"
 msgstr ""
 
 #. Translators: 1 - WordPress Version, - 2 - The plugin version
-#: app/EnqueueAssets.php:319
+#: app/EnqueueAssets.php:339
 #, php-format
 msgid "WordPress %1$s | PushEngage %2$s"
 msgstr ""
@@ -12030,11 +12128,15 @@ msgstr ""
 msgid "Invalid response from server"
 msgstr ""
 
-#: app/Includes/Api/ProxyController.php:91
+#: app/Includes/Api/ProxyController.php:318
 msgid "You don't have permission to access this PushEngage resource."
 msgstr ""
 
-#: app/Includes/Api/ProxyController.php:201
+#: app/Includes/Api/ProxyController.php:490
+msgid "Upstream returned a redirect."
+msgstr ""
+
+#: app/Includes/Api/ProxyController.php:521
 msgid "Upstream returned a non-JSON response."
 msgstr ""
 
@@ -12054,19 +12156,19 @@ msgstr ""
 msgid "Notification URL is required."
 msgstr ""
 
-#: app/Includes/Api/PushengageAPI.php:219
+#: app/Includes/Api/PushengageAPI.php:221
 msgid "Notification ID is missing."
 msgstr ""
 
-#: app/Includes/Api/PushengageAPI.php:395
+#: app/Includes/Api/PushengageAPI.php:397
 msgid "Segment name is required."
 msgstr ""
 
-#: app/Includes/Api/PushengageAPI.php:430
+#: app/Includes/Api/PushengageAPI.php:432
 msgid "Subscribers ID is required and must be a non-empty array."
 msgstr ""
 
-#: app/Includes/Api/PushengageAPI.php:434
+#: app/Includes/Api/PushengageAPI.php:436
 msgid "Segment ID is required."
 msgstr ""
 
@@ -12114,11 +12216,11 @@ msgstr ""
 msgid "Skip & Deactivate"
 msgstr ""
 
-#: app/Includes/SubscriberSync.php:84
+#: app/Includes/SubscriberSync.php:330
 msgid "Nonce verification failed."
 msgstr ""
 
-#: app/Includes/SubscriberSync.php:90
+#: app/Includes/SubscriberSync.php:336
 msgid "User not logged in."
 msgstr ""
 
@@ -12126,7 +12228,7 @@ msgstr ""
 msgid "Weekly"
 msgstr ""
 
-#: app/Integrations/Abilities.php:66
+#: app/Integrations/Abilities.php:68
 msgid "Send and manage push notifications, segments, and WooCommerce / WhatsApp automations."
 msgstr ""
 
@@ -12238,7 +12340,7 @@ msgstr ""
 msgid "Specific log file name to read. If omitted, lists all available log files."
 msgstr ""
 
-#: app/Integrations/Abilities/DebugAbilities.php:99
+#: app/Integrations/Abilities/DebugAbilities.php:98
 msgid "Log file not found or not readable."
 msgstr ""
 
@@ -12348,88 +12450,88 @@ msgstr ""
 msgid "Returns WordPress, PHP, and server details for diagnostics."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:32
+#: app/Integrations/Abilities/SegmentAbilities.php:39
 msgid "List Segments"
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:33
+#: app/Integrations/Abilities/SegmentAbilities.php:40
 msgid "List subscriber segments."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:46
+#: app/Integrations/Abilities/SegmentAbilities.php:53
 msgid "Number of segments to return (1-100)."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:51
-#: app/Integrations/Abilities/SegmentAbilities.php:108
+#: app/Integrations/Abilities/SegmentAbilities.php:58
+#: app/Integrations/Abilities/SegmentAbilities.php:115
 msgid "Page number for pagination."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:55
+#: app/Integrations/Abilities/SegmentAbilities.php:62
 msgid "Search segments by name."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:60
+#: app/Integrations/Abilities/SegmentAbilities.php:67
 msgid "Expand additional data."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:89
+#: app/Integrations/Abilities/SegmentAbilities.php:96
 msgid "List Audience Groups"
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:90
+#: app/Integrations/Abilities/SegmentAbilities.php:97
 msgid "Lists audience groups available for targeting."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:103
+#: app/Integrations/Abilities/SegmentAbilities.php:110
 msgid "Number of groups to return (1-100)."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:112
+#: app/Integrations/Abilities/SegmentAbilities.php:119
 msgid "Search groups by name."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:140
+#: app/Integrations/Abilities/SegmentAbilities.php:147
 msgid "Create Segment"
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:141
+#: app/Integrations/Abilities/SegmentAbilities.php:148
 msgid "Create a new subscriber segment."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:153
+#: app/Integrations/Abilities/SegmentAbilities.php:160
 msgid "Name of the new segment (max 150 characters)."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:158
+#: app/Integrations/Abilities/SegmentAbilities.php:165
 msgid "Whether to add segment on page load (0 or 1, default 0)."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:162
+#: app/Integrations/Abilities/SegmentAbilities.php:169
 msgid "Criteria for segment membership with include/exclude rules."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:193
+#: app/Integrations/Abilities/SegmentAbilities.php:201
 msgid "Add Subscribers to Segment"
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:194
+#: app/Integrations/Abilities/SegmentAbilities.php:202
 msgid "Add subscribers to an existing segment."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:206
+#: app/Integrations/Abilities/SegmentAbilities.php:214
 msgid "Array of subscriber IDs to add."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:211
+#: app/Integrations/Abilities/SegmentAbilities.php:219
 msgid "Target segment ID."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:358
+#: app/Integrations/Abilities/SegmentAbilities.php:414
 msgid "A valid segment_id is required."
 msgstr ""
 
-#: app/Integrations/Abilities/SegmentAbilities.php:362
+#: app/Integrations/Abilities/SegmentAbilities.php:418
 msgid "A non-empty subscribers_id array is required."
 msgstr ""
 
@@ -12895,12 +12997,20 @@ msgstr ""
 msgid "Order (#{{order_id}}) placed on {{order_date}} couldn’t be processed. We’re trying to recover your order. If the campaign is enabled, an automatic retry request will be sent to the customer."
 msgstr ""
 
-#: app/Integrations/WooCommerce/Whatsapp/CartAbandonment/Tracker.php:601
+#: app/Integrations/WooCommerce/Whatsapp/CartAbandonment/CheckoutOptin.php:150
+msgid "Send me WhatsApp reminders about my cart"
+msgstr ""
+
+#: app/Integrations/WooCommerce/Whatsapp/CartAbandonment/Tracker.php:608
 msgid "Every 10 Minutes"
 msgstr ""
 
 #: app/Integrations/WooCommerce/Whatsapp/WhatsappCloudApi.php:79
 msgid "WhatsApp credentials are missing or invalid"
+msgstr ""
+
+#: app/Integrations/WooCommerce/Whatsapp/WhatsappNotification.php:169
+msgid "daily message limit for this number reached"
 msgstr ""
 
 #: app/Integrations/WooCommerce/Woo.php:52
@@ -12913,10 +13023,8 @@ msgstr ""
 msgid "Send Push Notification on %s"
 msgstr ""
 
-#. translators: %s is the log directory path.
-#: app/Logger.php:497
-#, php-format
-msgid "Debug log initialization failed. Please check if the log directory is writable. %s"
+#: app/Logger.php:511
+msgid "Debug log initialization failed. Please check if the uploads directory is writable."
 msgstr ""
 
 #: app/ReviewNotice.php:201
@@ -13152,15 +13260,15 @@ msgstr ""
 msgid "Sync your WooCommerce orders, customers and products to QuickBooks Online. The free plan covers up to 30 orders a month."
 msgstr ""
 
-#: app/Utils/ToolsStatus.php:213
+#: app/Utils/ToolsStatus.php:289
 msgid "Automations"
 msgstr ""
 
-#: app/Utils/ToolsStatus.php:216
+#: app/Utils/ToolsStatus.php:292
 msgid "Plugin info"
 msgstr ""
 
-#: app/Utils/ToolsStatus.php:218
+#: app/Utils/ToolsStatus.php:294
 msgid "Other"
 msgstr ""
 

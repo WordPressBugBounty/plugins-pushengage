@@ -33,6 +33,32 @@ class WhatsappHelper {
 	const MAX_PHONE_LENGTH = 20;
 
 	/**
+	 * Longest customer-supplied value (billing/shipping fields) put into a
+	 * WhatsApp template parameter. Full addresses get more room.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @var int
+	 */
+	const MAX_CUSTOMER_VALUE_LENGTH = 100;
+
+	/**
+	 * @since 4.3.2
+	 *
+	 * @var int
+	 */
+	const MAX_CUSTOMER_ADDRESS_LENGTH = 250;
+
+	/**
+	 * Private-use characters that stand in for `[` and `]` in replacement
+	 * values while do_shortcode() runs, so a value can never form a shortcode.
+	 *
+	 * @since 4.3.2
+	 */
+	const SHORTCODE_OPEN_PLACEHOLDER  = "\u{E000}";
+	const SHORTCODE_CLOSE_PLACEHOLDER = "\u{E001}";
+
+	/**
 	 * Prevent instantiation of the class.
 	 *
 	 * @since 4.1.2
@@ -371,19 +397,28 @@ class WhatsappHelper {
 
 				// Check if the placeholder exists in replacements
 				if ( isset( $replacements[ $placeholder ] ) ) {
-					// Replacement values may come from customer-controlled
-					// sources (billing/shipping fields, cart contents).
-					// `do_shortcode()` runs on the substituted template
-					// below to expand admin-supplied shortcodes such as
-					// `[woo_order_number]`; if customer-supplied data is
-					// passed through, an unauthenticated checkout visitor
-					// can inject arbitrary shortcodes by putting them in
-					// e.g. their billing first name. Strip shortcode
-					// brackets out of the replacement *before* substitution
-					// so customer-injected shortcodes never reach
-					// `do_shortcode()`, while admin-authored shortcodes in
-					// the surrounding template still work.
-					return strip_shortcodes( (string) $replacements[ $placeholder ] );
+					$replacement = (string) $replacements[ $placeholder ];
+
+					// Billing and shipping values are typed by the customer,
+					// including guests at checkout.
+					if ( preg_match( '/^(billing|shipping)_/', $placeholder ) ) {
+						$replacement = self::sanitize_customer_value( $placeholder, $replacement );
+					}
+
+					// `do_shortcode()` runs on the substituted template below
+					// to expand admin-supplied shortcodes such as
+					// `[woo_order_number]`. Swap the value's brackets for
+					// placeholders so no value can form a shortcode there
+					// (strip_shortcodes() is not enough: it turns `[[tag]]`
+					// into a live `[tag]`). They are restored afterwards, so
+					// the customer's text keeps its brackets.
+					return strtr(
+						$replacement,
+						array(
+							'[' => self::SHORTCODE_OPEN_PLACEHOLDER,
+							']' => self::SHORTCODE_CLOSE_PLACEHOLDER,
+						)
+					);
 				}
 
 				// Return a single space if no replacement found
@@ -406,9 +441,9 @@ class WhatsappHelper {
 		}
 
 		// Expand admin-authored shortcodes (e.g. `[woo_order_number]`) in
-		// the template. Customer-controlled replacement values were
-		// stripped of shortcode brackets above, so anything `do_shortcode`
-		// processes here originated in the admin's template.
+		// the template. Replacement values carry placeholders instead of
+		// brackets, so anything `do_shortcode` processes here originated in
+		// the admin's template.
 		$shortcode_regex = get_shortcode_regex();
 		if ( preg_match( '/' . $shortcode_regex . '/s', $value ) ) {
 			$value = do_shortcode( $value );
@@ -417,7 +452,75 @@ class WhatsappHelper {
 			$value = sanitize_text_field( $value );
 		}
 
-		return $value;
+		return strtr(
+			$value,
+			array(
+				self::SHORTCODE_OPEN_PLACEHOLDER  => '[',
+				self::SHORTCODE_CLOSE_PLACEHOLDER => ']',
+			)
+		);
+	}
+
+	/**
+	 * Mask a customer phone number for logs, keeping the last 4 digits
+	 * (e.g. "********0100"). Debug logs can be read by anyone with server
+	 * access and are kept for days, so they should not hold full numbers.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param string $phone Phone number.
+	 * @return string
+	 */
+	public static function mask_phone_number( $phone ) {
+		$digits = preg_replace( '/\D/', '', (string) $phone );
+		if ( strlen( $digits ) <= 4 ) {
+			return str_repeat( '*', strlen( $digits ) );
+		}
+		return str_repeat( '*', strlen( $digits ) - 4 ) . substr( $digits, -4 );
+	}
+
+	/**
+	 * Limit a customer-supplied value before it goes into a WhatsApp message:
+	 * remove links and cap its length, so checkout fields cannot carry a
+	 * phishing link or a long message through the merchant's sender.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param string $placeholder Placeholder name, e.g. `billing_first_name`.
+	 * @param string $value       The customer-supplied value.
+	 * @return string
+	 */
+	public static function sanitize_customer_value( $placeholder, $value ) {
+		$value = wp_strip_all_tags( (string) $value );
+		$value = preg_replace( '#(?:[a-z][a-z0-9+.-]*://|www\.)\S*#i', '', $value );
+
+		// A real email address stays as typed. Everything else also loses
+		// links written without a scheme, which WhatsApp still makes tappable.
+		if ( ! ( preg_match( '/_email$/', $placeholder ) && is_email( $value ) ) ) {
+			// `evil-pay.com/x`: a domain with a path is never part of a name
+			// or address, so it is removed.
+			$without_paths = preg_replace( '#(?:[\p{L}\p{N}-]+\.)+\p{L}{2,}/\S*#u', '', $value );
+			// `evil-pay.com`: a bare domain looks the same as `St.Louis` or
+			// `Dr.Smith`, so instead of removing text, a space after the dot
+			// stops it being a link ("evil-pay. com", "St. Louis").
+			$defanged = null === $without_paths
+				? null
+				: preg_replace( '/(?<=[\p{L}\p{N}])\.(?=\p{L}{2,})/u', '. ', $without_paths );
+			// preg_replace() returns null on invalid UTF-8. Dropping the value
+			// is safer than sending it unchecked.
+			$value = null === $defanged ? '' : $defanged;
+		}
+
+		$value = trim( preg_replace( '/\s+/u', ' ', $value ) );
+
+		$max_length = preg_match( '/_address$/', $placeholder )
+			? self::MAX_CUSTOMER_ADDRESS_LENGTH
+			: self::MAX_CUSTOMER_VALUE_LENGTH;
+
+		if ( function_exists( 'mb_substr' ) ) {
+			return mb_substr( $value, 0, $max_length );
+		}
+		return substr( $value, 0, $max_length );
 	}
 
 	/**

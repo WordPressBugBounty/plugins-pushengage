@@ -3,7 +3,7 @@
         'name' => 'awesomemotive/pushengage',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '9b343d402f03c56a23834f4cf17a19c957cbbcf3',
+        'reference' => '602de3b1397b8024d72da81d25f5e51b0eeb53f5',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'awesomemotive/pushengage' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '9b343d402f03c56a23834f4cf17a19c957cbbcf3',
+            'reference' => '602de3b1397b8024d72da81d25f5e51b0eeb53f5',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

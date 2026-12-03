@@ -104,6 +104,9 @@ class WhatsappCloudApi {
 		$args = array(
 			'method'  => 'POST',
 			'timeout' => 10,
+			// Never follow redirects: the request carries a credential, and a
+			// redirect would re-send it to whatever host the Location names.
+			'redirection' => 0,
 			'headers' => array(
 				'Authorization' => 'Bearer ' . $this->credentials['accessToken'],
 				'Content-Type'  => 'application/json',

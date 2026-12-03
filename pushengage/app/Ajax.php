@@ -12,6 +12,7 @@ use Pushengage\Utils\PublicPostTypes;
 use Pushengage\Utils\RecommendedPlugins;
 use Pushengage\Utils\ToolsStatus;
 use Pushengage\Includes\Api\HttpAPI;
+use Pushengage\Includes\AttributesMetaSync;
 use Pushengage\Includes\LedgerPortPromo;
 use Pushengage\Logger;
 use Pushengage\Integrations\WooCommerce\NotificationSettings;
@@ -49,7 +50,7 @@ class Ajax {
 	 * @var array
 	 */
 	private $actions = array(
-		'update_onboarding_data',
+		'connect_with_auth_code',
 		'delete_onboarding_data',
 
 		'update_onboarding_campaign_settings',
@@ -87,6 +88,7 @@ class Ajax {
 
 		'update_api_key_status',
 		'dismiss_api_key_invalid_notice',
+		'refresh_nonce',
 
 		'get_woo_integration_settings',
 		'update_woo_integration_settings',
@@ -148,29 +150,113 @@ class Ajax {
 	 */
 	private function check_capability( $capability ) {
 		if ( empty( $capability ) || ! current_user_can( $capability ) ) {
-			wp_send_json_error( __( 'Permission denied. Please make sure you have required permission to perform this action.', 'pushengage' ), 403 );
+			$this->deny();
 		}
 	}
 
 	/**
-	 * Validate & update onboarding data into local database
+	 * Answer with the permission-denied error and stop.
 	 *
-	 * @since 4.0.0
+	 * @since 4.3.2
 	 *
 	 * @return void
 	 */
-	public function update_onboarding_data() {
+	private function deny() {
+		wp_send_json_error( __( 'Permission denied. Please make sure you have required permission to perform this action.', 'pushengage' ), 403 );
+	}
+
+	/**
+	 * Connect the site with an auth code from the PushEngage dashboard
+	 * redirect. The code is exchanged on the server so the API key it returns
+	 * is stored without ever being sent to the browser.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @return void
+	 */
+	public function connect_with_auth_code() {
 		NonceChecker::check();
 		$this->check_capability( 'manage_options' );
 
-		$payloads                   = array();
-		$payloads['site_id']        = isset( $_POST['siteId'] ) ? filter_var( $_POST['siteId'], FILTER_SANITIZE_NUMBER_INT ) : null;
-		$payloads['owner_id']       = isset( $_POST['ownerId'] ) ? filter_var( $_POST['ownerId'], FILTER_SANITIZE_NUMBER_INT ) : null;
-		$payloads['api_key']        = isset( $_POST['apiKey'] ) ? sanitize_text_field( $_POST['apiKey'] ) : null;
-		$payloads['site_key']       = isset( $_POST['siteKey'] ) ? sanitize_text_field( $_POST['siteKey'] ) : null;
-		$payloads['site_subdomain'] = isset( $_POST['siteSubdomain'] ) ? sanitize_text_field( $_POST['siteSubdomain'] ) : null;
+		$auth_code = isset( $_POST['authCode'] ) ? sanitize_text_field( wp_unslash( $_POST['authCode'] ) ) : '';
+		if ( '' === $auth_code || strlen( $auth_code ) > 4096 ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'An error was encountered while connecting your account, please try again', 'pushengage' ),
+					'code'    => 'invalid_auth_code',
+				),
+				400
+			);
+		}
 
-		// validating onboarding data
+		$connection = HttpClient::verify_wp_auth_code( $auth_code );
+
+		// Say why the exchange failed. Without this the empty result fell
+		// through to validation and every failure read as `invalid_keys`.
+		if ( is_wp_error( $connection ) ) {
+			$code    = $connection->get_error_code();
+			$reasons = array(
+				'auth_code_rejected'      => array( 400, __( 'This connection request has expired or was already used. Please connect your account again.', 'pushengage' ) ),
+				'api_key_limit_reached'   => array( 400, __( 'This site has reached its limit of PushEngage API keys. Revoke a key you no longer use under Settings > API Keys in your PushEngage dashboard, then connect again.', 'pushengage' ) ),
+				'pushengage_rate_limited' => array( 429, __( 'Too many connection attempts. Please wait a minute and connect again.', 'pushengage' ) ),
+			);
+			if ( ! isset( $reasons[ $code ] ) ) {
+				$code = 'pushengage_unreachable';
+				// 503, not 502 or 504: Cloudflare replaces the body of those
+				// two with its own error page, and the message is lost.
+				$reasons = array(
+					$code => array( 503, __( 'Your site could not reach PushEngage to finish connecting. The request from your server was blocked or timed out. Please try again, and contact support if the problem persists.', 'pushengage' ) ),
+				);
+			}
+			wp_send_json_error(
+				array(
+					'message' => $reasons[ $code ][1],
+					'code'    => $code,
+				),
+				$reasons[ $code ][0]
+			);
+		}
+
+		$payloads                   = array();
+		$payloads['site_id']        = isset( $connection['siteId'] ) ? intval( $connection['siteId'] ) : null;
+		$payloads['owner_id']       = isset( $connection['ownerId'] ) ? intval( $connection['ownerId'] ) : null;
+		$payloads['api_key']        = isset( $connection['apiKey'] ) ? sanitize_text_field( $connection['apiKey'] ) : null;
+		$payloads['site_key']       = isset( $connection['siteKey'] ) ? sanitize_text_field( $connection['siteKey'] ) : null;
+		$payloads['site_subdomain'] = isset( $connection['siteSubdomain'] ) ? sanitize_text_field( $connection['siteSubdomain'] ) : null;
+
+		// The exchange minted this key; revoke it if the connection is refused
+		// so it is not left active upstream.
+		$this->save_connection( $payloads );
+
+		// Everything except the API key, which stays on the server.
+		wp_send_json_success(
+			array(
+				'siteId'        => $payloads['site_id'],
+				'ownerId'       => $payloads['owner_id'],
+				'siteKey'       => $payloads['site_key'],
+				'siteSubdomain' => $payloads['site_subdomain'],
+				// The page was loaded before this connection existed, so it
+				// needs the new fingerprint for a later Disconnect.
+				'connectionId'  => Options::get_connection_id(),
+			),
+			200
+		);
+	}
+
+	/**
+	 * Validate connection details against PushEngage and store them.
+	 * Sends a JSON error and exits when validation fails.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param array $payloads site_id, owner_id, api_key, site_key and
+	 *                        site_subdomain. The key must be one minted for
+	 *                        this request: it is revoked when validation
+	 *                        fails, as no one else holds it.
+	 *
+	 * @return void
+	 */
+	private function save_connection( $payloads ) {
 		$this->validate_onboarding_data( $payloads );
 
 		$pushengage_settings             = Options::get_site_settings();
@@ -193,8 +279,6 @@ class Ajax {
 
 		Options::update_site_settings( $pushengage_settings );
 		Options::clear_api_key_invalid();
-
-		wp_send_json_success( null, 200 );
 	}
 
 	/**
@@ -202,7 +286,8 @@ class Ajax {
 	 *
 	 * @since 4.0.0
 	 *
-	 * @param array $data
+	 * @param array $data Connection details. Since 4.3.2 $data['api_key'] is
+	 *                    revoked before an error is sent.
 	 *
 	 * @return void
 	 */
@@ -218,6 +303,7 @@ class Ajax {
 				! $data['site_key'] ||
 				! $data['site_subdomain']
 			) {
+			HttpClient::revoke_current_api_key( $data['api_key'], $data['site_id'] );
 			$error['message'] = $err_msg;
 			$error['code']    = 'invalid_keys';
 			wp_send_json_error( $error, 400 );
@@ -230,12 +316,14 @@ class Ajax {
 		// rather than telling the user their keys don't match. HttpClient logs
 		// the underlying response.
 		if ( empty( $site_info ) ) {
+			HttpClient::revoke_current_api_key( $data['api_key'], $data['site_id'] );
 			$error['message'] = __(
 				'We could not verify your account with PushEngage. Please try again, and contact support if the problem persists.',
 				'pushengage'
 			);
 			$error['code']    = 'site_info_unavailable';
-			wp_send_json_error( $error, 502 );
+			// 503 for the same reason as `pushengage_unreachable` above.
+			wp_send_json_error( $error, 503 );
 		}
 
 		$mismatch = array();
@@ -256,6 +344,7 @@ class Ajax {
 			// redacted above: the log file is not protected.
 			Logger::get_instance()->error( 'Onboarding keys_mismatch', array( 'mismatch' => $mismatch ) );
 
+			HttpClient::revoke_current_api_key( $data['api_key'], $data['site_id'] );
 			$error['message'] = $err_msg;
 			$error['code']    = 'keys_mismatch';
 			wp_send_json_error( $error, 400 );
@@ -540,16 +629,8 @@ class Ajax {
 		$public_post_types = PublicPostTypes::get_all();
 		$pushengage_settings = Options::get_site_settings();
 		$auto_push = ArrayHelper::only( $pushengage_settings, array( 'auto_push', 'featured_large_image', 'multi_action_button', 'notification_icon_type', 'allowed_post_types' ) );
-		if ( isset( $auto_push['allowed_post_types'] ) ) {
-			$auto_push['allowed_post_types'] = json_decode( $auto_push['allowed_post_types'] );
-		} else {
-			$auto_push['allowed_post_types'] = array_map(
-				function ( $item ) {
-					return $item['value'];
-				},
-				$public_post_types
-			);
-		}
+		// Same list the publish hook enforces: saved slugs, or the default.
+		$auto_push['allowed_post_types'] = Options::get_allowed_post_types_for_auto_push();
 
 		$auto_push['allowed_roles'] = Options::get_auto_push_allowed_roles();
 
@@ -605,18 +686,30 @@ class Ajax {
 		NonceChecker::check();
 		$this->check_capability( 'manage_options' );
 
-		// A tab still holding a replaced key must not clear the connection
-		// another admin saved since. Callers without a key (proxy pages)
-		// aren't checked.
-		$api_key  = isset( $_POST['apiKey'] ) ? sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) : '';
-		$settings = Options::get_site_settings();
-		if ( $api_key && ( empty( $settings['api_key'] ) || ! hash_equals( (string) $settings['api_key'], $api_key ) ) ) {
+		// A tab opened for a connection that another admin has since replaced
+		// (or removed) must not clear or revoke the current one. The tab
+		// sends the fingerprint it was loaded with; it reloads on `stale`.
+		// Callers that send none are not checked.
+		$connection_id = isset( $_POST['connectionId'] ) ? sanitize_text_field( wp_unslash( $_POST['connectionId'] ) ) : '';
+		if ( '' !== $connection_id && ! hash_equals( Options::get_connection_id(), $connection_id ) ) {
 			wp_send_json_success( array( 'stale' => true ) );
 		}
 
+		$settings    = Options::get_site_settings();
+		$old_api_key = isset( $settings['api_key'] ) ? $settings['api_key'] : null;
+		$old_site_id = isset( $settings['site_id'] ) ? $settings['site_id'] : null;
+
 		self::clear_site_connection();
 
-		wp_send_json_success();
+		if ( empty( $_POST['revokeKey'] ) ) {
+			wp_send_json_success();
+		}
+
+		// Revoke after the local cleanup, so a failed cleanup never leaves
+		// WordPress holding a key that no longer works.
+		wp_send_json_success(
+			array( 'keyRevoked' => HttpClient::revoke_current_api_key( $old_api_key, $old_site_id ) )
+		);
 	}
 
 	/**
@@ -706,7 +799,7 @@ class Ajax {
 		if ( is_array( $results ) ) {
 			foreach ( $results as $key ) {
 				$key = sanitize_text_field( $key );
-				if ( '' !== $key ) {
+				if ( AttributesMetaSync::is_syncable_meta_key( $key ) ) {
 					$keys[] = $key;
 				}
 			}
@@ -745,6 +838,9 @@ class Ajax {
 				unset( $mapping[ $attribute_key ] );
 			}
 		} else {
+			if ( ! AttributesMetaSync::is_syncable_meta_key( $user_meta_key ) ) {
+				wp_send_json_error( __( 'This user meta key holds private or security data and cannot be synced.', 'pushengage' ), 400 );
+			}
 			$mapping[ $attribute_key ] = $user_meta_key;
 		}
 
@@ -805,6 +901,16 @@ class Ajax {
 			if ( true === $changed ) {
 				$settings['attribute_user_meta_mapping'] = $mapping;
 				Options::update_site_settings( $settings );
+			}
+		}
+
+		// Mappings saved before 4.3.2 may name a key that is no longer
+		// synced. They stay stored (a site can allow a key again with the
+		// `pushengage_syncable_user_meta_key` filter) but are not listed, so
+		// the screen never shows a mapping that does nothing.
+		foreach ( $mapping as $attr_key => $meta_key ) {
+			if ( ! AttributesMetaSync::is_syncable_meta_key( trim( sanitize_text_field( (string) $meta_key ) ) ) ) {
+				unset( $mapping[ $attr_key ] );
 			}
 		}
 
@@ -970,6 +1076,12 @@ class Ajax {
 			wp_send_json_success( $data );
 		}
 
+		// edit_posts only says the user can edit some posts; check this one,
+		// so authors cannot read push settings of other users' drafts.
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			$this->deny();
+		}
+
 		$push_options = Helpers::get_push_options_post_meta( $post_id );
 
 		if ( ! empty( $push_options ) ) {
@@ -1124,17 +1236,38 @@ class Ajax {
 	}
 
 	/**
+	 * Hand out a fresh admin-ajax nonce.
+	 *
+	 * The nonce is printed when the page loads and stops working after
+	 * 12-24 hours, or as soon as the user logs in again elsewhere. A tab left
+	 * open asks for a new one here and retries the request that failed.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @return void
+	 */
+	public function refresh_nonce() {
+		// No nonce check: the caller's nonce is the one that expired. As with
+		// core's `rest-nonce` action, a cross-site request cannot read the
+		// reply, and the nonce is tied to the logged-in user's session.
+		if ( ! Helpers::user_can_access_post_editor_metabox() ) {
+			$this->deny();
+		}
+
+		nocache_headers();
+		wp_send_json_success( array( 'nonce' => NonceChecker::create_nonce() ) );
+	}
+
+	/**
 	 * Re-check the stored API key when the dashboard saw PushEngage reject it,
 	 * or accept a key PHP had flagged.
 	 *
-	 * The dashboard calls the PushEngage API from the browser, so PHP never
-	 * sees those responses. The browser's report is only a hint: the flag is
-	 * set or cleared by one server-side `auth` request, so a stale tab can't
-	 * flip it either way. The key is compared with the stored one, so a tab
-	 * still holding an old key triggers nothing.
-	 *
-	 * TODO: drop with the browser's report once every dashboard call goes
-	 * through the REST proxy (#598), which records status itself.
+	 * Dashboard calls go through the REST proxy, which records each response
+	 * itself. This check only settles whether the stored key works now, for
+	 * example after another admin reconnected the site. The browser never
+	 * holds the key and its request is only a prompt: the flag is set or
+	 * cleared by one server-side `auth` request, so a stale tab can't flip it
+	 * either way.
 	 *
 	 * @since 4.3.0
 	 *
@@ -1144,12 +1277,10 @@ class Ajax {
 		NonceChecker::check();
 		$this->check_capability( 'manage_options' );
 
-		$api_key  = isset( $_POST['apiKey'] ) ? sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) : '';
-		$settings = Options::get_site_settings();
-		$invalid  = null;
-		if ( $api_key && ! empty( $settings['api_key'] ) && hash_equals( (string) $settings['api_key'], $api_key ) ) {
-			$invalid = HttpClient::verify_stored_api_key();
-		}
+		// The browser never holds the key, so this checks whichever key is
+		// stored now: a tab opened before another admin reconnected learns
+		// that the new key works.
+		$invalid = HttpClient::verify_stored_api_key();
 
 		// null tells the browser nothing is known: a failed check must not
 		// read as a working key.
@@ -1195,11 +1326,12 @@ class Ajax {
 		$campaign_settings = json_decode( stripslashes_deep( $_POST['campaign_settings'] ), true );
 		$site_settings = Options::get_site_settings();
 
-		$auto_push_post_types = ArrayHelper::get( $site_settings, 'allowed_post_types', PublicPostTypes::get_all() );
-
-		if ( ! is_array( $auto_push_post_types ) ) {
-			$auto_push_post_types = json_decode( $auto_push_post_types, true );
-		}
+		// A site that never saved a list falls back to every public post type
+		// at publish time. Saving that fallback here would lock in pages and
+		// plugin post types, so start from the default list instead.
+		$auto_push_post_types = isset( $site_settings['allowed_post_types'] )
+			? Options::get_allowed_post_types_for_auto_push()
+			: Options::get_default_auto_push_post_types();
 
 		$order_updates_settings = get_option( 'pe_notifications_row_setting', array() );
 
@@ -1207,7 +1339,8 @@ class Ajax {
 		foreach ( $campaign_settings as $key => $setting ) {
 			switch ( $setting['id'] ) {
 				case 'welcome_drip':
-					$drip_id = ! empty( $setting['dripId'] ) ? $setting['dripId'] : false;
+					// The id goes into the API path, so accept only a plain id.
+					$drip_id = ! empty( $setting['dripId'] ) && preg_match( '/^[A-Za-z0-9_-]+$/D', (string) $setting['dripId'] ) ? (string) $setting['dripId'] : false;
 					$status  = $setting['enabled'] ? 'active' : 'cancelled';
 
 					if ( $drip_id ) {
@@ -1272,7 +1405,7 @@ class Ajax {
 			}
 			update_option( 'pe_notifications_row_setting', $order_updates_settings );
 
-			$auto_push_post_types = array_unique( $auto_push_post_types );
+			$auto_push_post_types = array_values( array_unique( $auto_push_post_types ) );
 			$site_settings['allowed_post_types'] = wp_json_encode( $auto_push_post_types );
 
 			// Add default settings for auto push - enable autopush, featured image, multi action button.
@@ -1463,7 +1596,7 @@ class Ajax {
 		if ( is_wp_error( $existing ) && $this->is_existing_segment_error( $segment ) ) {
 			// Duplicate name but the lookup failed, so it is unknown whether the
 			// name is reserved. Report the lookup failure, not a reserved name.
-			return new WP_Error( 'segment-lookup-failed', $existing->get_error_message(), $segment->get_error_data() );
+			return new \WP_Error( 'segment-lookup-failed', $existing->get_error_message(), $segment->get_error_data() );
 		}
 
 		return $segment;
@@ -1518,7 +1651,7 @@ class Ajax {
 
 		// Every page was full and none carried the name, so whether it exists is unknown.
 		// Report that rather than a reserved name the caller would tell the user about.
-		return new WP_Error(
+		return new \WP_Error(
 			'segment-lookup-incomplete',
 			__( 'Could not check whether a segment with this name already exists. Please try again.', 'pushengage' )
 		);
@@ -1588,8 +1721,8 @@ class Ajax {
 				case 'cart_abandonment':
 					if ( $setting['enabled'] ) {
 						$site_settings['woo_integration']['cart_abandonment']['enable'] = true;
-						$site_settings['woo_integration']['cart_abandonment']['name'] = $setting['triggerName'];
-						$site_settings['woo_integration']['cart_abandonment']['id'] = $setting['triggerId'];
+						$site_settings['woo_integration']['cart_abandonment']['name'] = isset( $setting['triggerName'] ) ? sanitize_text_field( $setting['triggerName'] ) : '';
+						$site_settings['woo_integration']['cart_abandonment']['id'] = isset( $setting['triggerId'] ) ? absint( $setting['triggerId'] ) : 0;
 					} else {
 						$site_settings['woo_integration']['cart_abandonment']['enable'] = false;
 					}
@@ -1597,8 +1730,8 @@ class Ajax {
 				case 'browse_abandonment':
 					if ( $setting['enabled'] ) {
 						$site_settings['woo_integration']['browse_abandonment']['enable'] = true;
-						$site_settings['woo_integration']['browse_abandonment']['name'] = $setting['triggerName'];
-						$site_settings['woo_integration']['browse_abandonment']['id'] = $setting['triggerId'];
+						$site_settings['woo_integration']['browse_abandonment']['name'] = isset( $setting['triggerName'] ) ? sanitize_text_field( $setting['triggerName'] ) : '';
+						$site_settings['woo_integration']['browse_abandonment']['id'] = isset( $setting['triggerId'] ) ? absint( $setting['triggerId'] ) : 0;
 					} else {
 						$site_settings['woo_integration']['browse_abandonment']['enable'] = false;
 					}
@@ -2106,6 +2239,12 @@ class Ajax {
 			// Add cartAbandonedCutoffTime if this is a cart_abandoned campaign
 			if ( 'cart_abandoned' === $sanitized_campaign['id'] ) {
 				$sanitized_campaign['customerConfig']['cartAbandonedCutoffTime'] = isset( $campaign_data['customerConfig']['cartAbandonedCutoffTime'] ) ? absint( $campaign_data['customerConfig']['cartAbandonedCutoffTime'] ) : 15;
+
+				// Whether the checkout WhatsApp opt-in checkbox starts ticked
+				// (see CheckoutOptin). Defaults to ticked when not sent.
+				$sanitized_campaign['customerConfig']['optinCheckedByDefault'] = isset( $campaign_data['customerConfig']['optinCheckedByDefault'] )
+					? rest_sanitize_boolean( $campaign_data['customerConfig']['optinCheckedByDefault'] )
+					: true;
 			}
 
 			// Process header and body variables for customer config
@@ -2349,6 +2488,10 @@ class Ajax {
 		// Check for saved transient for system info.
 		$system_info = get_transient( 'pushengage_debug_system_info' );
 		if ( $system_info ) {
+			// A copy cached before 4.3.2 still holds the log directory path.
+			if ( isset( $system_info['pushengage'] ) && is_array( $system_info['pushengage'] ) ) {
+				unset( $system_info['pushengage']['log_directory'], $system_info['pushengage']['log_file'] );
+			}
 			wp_send_json_success( $system_info );
 		}
 
@@ -2402,8 +2545,9 @@ class Ajax {
 			),
 			'pushengage' => array(
 				'plugin_version'    => PUSHENGAGE_VERSION,
-				'log_directory'     => $logger->get_log_dir_path(),
-				'log_file'          => $logger->get_log_file_path(),
+				// No log path here: the random directory name is what keeps
+				// the logs private, and this report gets pasted into support
+				// tickets.
 				'log_file_size'     => $logger->get_log_file_size(),
 				'log_file_writable' => $logger->is_log_file_writable(),
 			),

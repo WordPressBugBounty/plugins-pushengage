@@ -71,7 +71,6 @@ class DebugAbilities extends AbstractRegistrar {
 								'created'       => array( 'type' => 'integer' ),
 								'created_human' => array( 'type' => 'string' ),
 								'content'       => array( 'type' => 'string' ),
-								'url'           => array( 'type' => 'string' ),
 							),
 						),
 					),

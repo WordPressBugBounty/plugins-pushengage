@@ -140,6 +140,10 @@ class Tracker {
 	public function save_cart_abandonment_data() {
 		check_ajax_referer( 'pushengage_save_cart_abandonment_data', 'nonce' );
 		try {
+			// The script sends the WhatsApp opt-in checkbox state with the
+			// checkout fields. Store it before the cart is saved so the cart
+			// row records the customer's latest choice.
+			CheckoutOptin::save_choice_from_request( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
 			$this->track_cart_update();
 			wp_send_json_success();
 		} catch ( \Exception $e ) {
@@ -228,9 +232,12 @@ class Tracker {
 		}
 
 		return array(
-			'items'    => $cart_items,
-			'total'    => $this->wc->cart->total,
-			'customer' => $customer_data,
+			'items'                   => $cart_items,
+			'total'                   => $this->wc->cart->total,
+			'customer'                => $customer_data,
+			// Customer's WhatsApp opt-in: true or false once the checkbox
+			// state was received, null if it never was (no reminder is sent).
+			CheckoutOptin::CART_KEY   => CheckoutOptin::get_session_choice(),
 		);
 	}
 

@@ -449,6 +449,19 @@ class AbandonedCart {
 	}
 
 	/**
+	 * Whether the customer left the WhatsApp opt-in checkbox ticked at checkout.
+	 *
+	 * Carts saved without a choice (before 4.3.2, or when the checkout script
+	 * did not run) count as not opted in, so they get no reminder.
+	 *
+	 * @since 4.3.2
+	 * @return bool
+	 */
+	public function has_whatsapp_optin() {
+		return isset( $this->cart_contents[ CheckoutOptin::CART_KEY ] ) && true === $this->cart_contents[ CheckoutOptin::CART_KEY ];
+	}
+
+	/**
 	 * Check if either billing or shipping phone number is valid.
 	 *
 	 * @since 4.1.2

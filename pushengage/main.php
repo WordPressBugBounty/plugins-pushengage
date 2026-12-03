@@ -6,7 +6,7 @@
  * Author: PushEngage
  * Author URI: https://www.pushengage.com/?utm_source=WordPress&utm_campaign=Plugin&utm_medium=pluginHeader&utm_content=author-uri-link
  *
- * Version: 4.3.1
+ * Version: 4.3.2
  * Requires at least: 5.8
  * Requires PHP: 7.4
  *
@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'PUSHENGAGE_VERSION' ) ) {
-	define( 'PUSHENGAGE_VERSION', '4.3.1' );
+	define( 'PUSHENGAGE_VERSION', '4.3.2' );
 }
 
 if ( ! defined( 'PUSHENGAGE_FILE' ) ) {

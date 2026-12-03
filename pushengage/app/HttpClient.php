@@ -29,11 +29,19 @@ class HttpClient {
 	 *
 	 * @since 4.0.0
 	 *
+	 * @param array  $data         Request details (api_key, action, method, body).
+	 * @param string $content_type Content type, JSON by default.
+	 * @param int    $status       Set to the HTTP status code, 0 when there is no response.
+	 *
 	 * @return array
 	 */
-	private static function remote_request( $data, $content_type = '' ) {
-		$request_url                    = PUSHENGAGE_API_URL . $data['action'];
-		$headers['x-pe-api-key']        = $data['api_key'];
+	private static function remote_request( $data, $content_type = '', &$status = 0 ) {
+		$status      = 0;
+		$request_url = PUSHENGAGE_API_URL . $data['action'];
+		$headers     = array();
+		if ( ! empty( $data['api_key'] ) ) {
+			$headers['x-pe-api-key'] = $data['api_key'];
+		}
 		$headers['x-pe-client']         = 'WordPress';
 		$headers['x-pe-client-version'] = get_bloginfo( 'version' );
 		$headers['x-pe-sdk-version']    = PUSHENGAGE_VERSION;
@@ -47,6 +55,9 @@ class HttpClient {
 		$request_args = array(
 			'method'     => $data['method'],
 			'timeout'    => 10,
+			// Never follow redirects: the request carries a credential, and a
+			// redirect would re-send it to whatever host the Location names.
+			'redirection' => 0,
 			'headers'    => $headers,
 			'user-agent' => 'WordPress/' . get_bloginfo( 'version' ) . '; ' . 'Plugin/' . PUSHENGAGE_VERSION . '; ' . get_bloginfo( 'url' ),
 		);
@@ -56,19 +67,20 @@ class HttpClient {
 				$request_args['body'] = wp_json_encode( $data['body'], JSON_UNESCAPED_UNICODE );
 			}
 
-			$res = wp_remote_request( esc_url_raw( $request_url ), $request_args );
+			$res    = wp_remote_request( esc_url_raw( $request_url ), $request_args );
+			$status = (int) wp_remote_retrieve_response_code( $res );
 			if ( is_wp_error( $res ) ) {
 				Logger::get_instance()->error( 'Request to ' . $request_url . ' failed', $res );
-			} elseif ( wp_remote_retrieve_response_code( $res ) >= 400 ) {
+			} elseif ( $status >= 400 ) {
 				Logger::get_instance()->error(
-					'Request to ' . $request_url . ' returned HTTP ' . wp_remote_retrieve_response_code( $res ),
+					'Request to ' . $request_url . ' returned HTTP ' . $status,
 					array( 'body' => substr( wp_remote_retrieve_body( $res ), 0, 1000 ) )
 				);
 			}
 			$body    = wp_remote_retrieve_body( $res );
 			$decoded = Helpers::json_decode( $body );
-			if ( ! is_wp_error( $res ) ) {
-				self::record_api_key_status( $data['api_key'], wp_remote_retrieve_response_code( $res ), $decoded );
+			if ( ! is_wp_error( $res ) && ! empty( $data['api_key'] ) ) {
+				self::record_api_key_status( $data['api_key'], $status, $decoded );
 			}
 			return $decoded;
 		} catch ( \Exception $e ) {
@@ -109,8 +121,7 @@ class HttpClient {
 				$verdict = false;
 			}
 		} else {
-			$error_name = is_array( $body ) && isset( $body['error']['name'] ) ? $body['error']['name'] : '';
-			if ( 401 === $status && 'InvalidApiKey' === $error_name ) {
+			if ( self::is_invalid_api_key_response( $status, $body ) ) {
 				Options::set_api_key_invalid( $api_key );
 				$verdict = true;
 			}
@@ -118,6 +129,23 @@ class HttpClient {
 
 		self::$last_api_key_verdict = $verdict;
 		return $verdict;
+	}
+
+	/**
+	 * Whether a response says the API key itself was rejected. Other 401s can
+	 * come from an endpoint-specific auth rule and say nothing about the key.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param int   $status HTTP status code.
+	 * @param mixed $body   Decoded response body.
+	 * @return bool
+	 */
+	private static function is_invalid_api_key_response( $status, $body ) {
+		return 401 === (int) $status
+			&& is_array( $body )
+			&& isset( $body['error']['name'] )
+			&& 'InvalidApiKey' === $body['error']['name'];
 	}
 
 	/**
@@ -373,5 +401,130 @@ class HttpClient {
 
 		$res = self::request( $request_data );
 		return isset( $res['data'] ) ? $res['data'] : array();
+	}
+
+	/**
+	 * Exchange a WordPress connect auth code for the site's connection
+	 * details. Runs server-side so the API key it returns never reaches the
+	 * browser.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param string $auth_code Auth code from the PushEngage dashboard redirect.
+	 *
+	 * @return array|\WP_Error Connection details (siteId, ownerId, siteKey,
+	 *                         siteSubdomain, apiKey). On failure a WP_Error:
+	 *                         `auth_code_rejected` when PushEngage refused
+	 *                         the code, `api_key_limit_reached` when the site
+	 *                         has no room for another API key,
+	 *                         `pushengage_rate_limited` on a 429,
+	 *                         `pushengage_unreachable` when no usable
+	 *                         answer came back (network error, firewall or
+	 *                         CDN block page, server error).
+	 */
+	public static function verify_wp_auth_code( $auth_code ) {
+		if ( empty( $auth_code ) ) {
+			return new \WP_Error( 'auth_code_rejected' );
+		}
+
+		$request_data = array(
+			'api_key' => null,
+			'action'  => 'auth/wp/verify-auth-code',
+			'method'  => 'POST',
+			'body'    => array( 'auth_code' => $auth_code ),
+		);
+
+		$status = 0;
+		$res    = self::remote_request( $request_data, '', $status );
+		if ( $status >= 200 && $status < 300 && ! empty( $res['data'] ) && is_array( $res['data'] ) ) {
+			return $res['data'];
+		}
+
+		// A 4xx with PushEngage's own JSON error is an answer from PushEngage.
+		// A block page (HTML, so not decoded) or anything else is not.
+		if ( $status >= 400 && $status < 500 && is_array( $res ) && ! empty( $res['error'] ) ) {
+			// Not every refusal is about the code: the reason is in the
+			// `type` of the error details.
+			$details = isset( $res['error']['details'] ) && is_array( $res['error']['details'] ) ? $res['error']['details'] : array();
+			foreach ( $details as $detail ) {
+				if ( is_array( $detail ) && isset( $detail['type'] ) && 'api_key_limit_reached' === $detail['type'] ) {
+					return new \WP_Error( 'api_key_limit_reached' );
+				}
+			}
+			if ( 429 === $status ) {
+				return new \WP_Error( 'pushengage_rate_limited' );
+			}
+			return new \WP_Error( 'auth_code_rejected' );
+		}
+
+		return new \WP_Error( 'pushengage_unreachable', '', array( 'status' => $status ) );
+	}
+
+	/**
+	 * Revoke the API key this site is connected with. Best effort: finds the
+	 * key PushEngage marks as current for the caller and deletes it. A key that
+	 * is already gone counts as revoked: an InvalidApiKey 401 means it no
+	 * longer authenticates, a 404 on delete means the row no longer exists.
+	 * Any other 401 leaves the key's state unknown, so it does not count.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param string $api_key The key to revoke (also used to authenticate).
+	 * @param int    $site_id The connected site id.
+	 *
+	 * @return bool True when the key is revoked or already gone.
+	 */
+	public static function revoke_current_api_key( $api_key, $site_id ) {
+		if ( empty( $api_key ) || empty( $site_id ) ) {
+			return false;
+		}
+
+		$status = 0;
+		$list   = self::remote_request(
+			array(
+				'api_key' => $api_key,
+				'action'  => self::SITES_ACTION_PREFIX . intval( $site_id ) . '/api-keys',
+				'method'  => 'GET',
+			),
+			'',
+			$status
+		);
+
+		if ( self::is_invalid_api_key_response( $status, $list ) ) {
+			return true;
+		}
+
+		$rows = isset( $list['data'] ) && is_array( $list['data'] ) ? $list['data'] : array();
+		$row_id = 0;
+		foreach ( $rows as $row ) {
+			if ( is_array( $row ) && isset( $row['is_current'] ) && true === $row['is_current'] && ! empty( $row['row_id'] ) ) {
+				$row_id = intval( $row['row_id'] );
+				break;
+			}
+		}
+
+		if ( ! $row_id ) {
+			return false;
+		}
+
+		$res = self::remote_request(
+			array(
+				'api_key' => $api_key,
+				'action'  => self::SITES_ACTION_PREFIX . intval( $site_id ) . '/api-keys/' . $row_id,
+				'method'  => 'DELETE',
+				'body'    => array(),
+			),
+			'',
+			$status
+		);
+
+		if ( 404 === $status || self::is_invalid_api_key_response( $status, $res ) ) {
+			return true;
+		}
+
+		// Any other status (a 5xx, or no response at all) means the key may
+		// still be active, even when the body has no `error` member. A 2xx
+		// counts even with an empty body (204).
+		return $status >= 200 && $status < 300 && ! ( is_array( $res ) && isset( $res['error'] ) );
 	}
 }

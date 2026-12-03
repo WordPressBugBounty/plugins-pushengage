@@ -2,6 +2,13 @@
 
 All notable changes to the PushEngage plugin will be documented in this file.
 
+### 4.3.2
+* NEW: WhatsApp cart reminders are now opt-in — shoppers choose at checkout (classic checkout, and block checkout on WooCommerce 8.9 or later), and you decide whether the box starts ticked. Daily per-number limits protect your WhatsApp sender from abuse.
+* Improved: Security hardening across the plugin — your PushEngage API key now stays on the server, previews and links are sanitized, and post permissions are checked before a push is saved or sent. We recommend updating.
+* Improved: Disconnecting the plugin revokes its API key from WordPress itself, so the key is not left active on PushEngage.
+* Improved: Debug logs are kept in a private folder, phone numbers in them are masked, and they are removed when the plugin is uninstalled.
+* Fix: Dashboard requests keep working on sites using plain permalinks and in tabs left open overnight.
+
 ### 4.3.1
 * Improved: Clearer, more polished wording across the dashboard, onboarding and plan messages.
 * Fix: A temporary sign-in error no longer looks like a revoked API key, and Reconnect keeps a working key connected.

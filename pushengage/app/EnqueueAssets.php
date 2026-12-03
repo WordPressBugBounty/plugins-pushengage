@@ -5,6 +5,8 @@ use Pushengage\Utils\Helpers;
 use Pushengage\Utils\NonceChecker;
 use Pushengage\Utils\Options;
 use Pushengage\Utils\ArrayHelper;
+use Pushengage\Integrations\WooCommerce\Whatsapp\CartAbandonment\CheckoutOptin;
+use Pushengage\Integrations\WooCommerce\Whatsapp\WhatsappRateLimiter;
 use Pushengage\Includes\LedgerPortPromo;
 
 // Exit if accessed directly.
@@ -158,6 +160,7 @@ class EnqueueAssets {
 	 * Build the payload fields shared by localize_script() and
 	 * localize_script_for_post_editor(). Excludes credentials, the `settings`
 	 * blob, and any context-specific keys — those are layered on by the caller.
+	 * `isConnected` says whether a key is stored without exposing it.
 	 *
 	 * @since 4.2.5
 	 *
@@ -179,6 +182,7 @@ class EnqueueAssets {
 			'wpTimeFormat'       => get_option( 'time_format' ),
 			'siteId'             => isset( $pushengage_settings['site_id'] ) ? $pushengage_settings['site_id'] : null,
 			'ownerId'            => isset( $pushengage_settings['owner_id'] ) ? $pushengage_settings['owner_id'] : null,
+			'isConnected'        => ! empty( $pushengage_settings['api_key'] ) && ! empty( $pushengage_settings['site_id'] ),
 			'authUser'           => array(
 				'first_name' => $current_user->user_firstname,
 				'last_name'  => $current_user->user_lastname,
@@ -201,6 +205,17 @@ class EnqueueAssets {
 		if ( $is_woo_active ) {
 			$payload['wooCommerceActive']   = $is_woo_active;
 			$payload['wooCommerceCurrency'] = get_woocommerce_currency();
+			// Block checkout on WooCommerce older than 8.9 cannot show the
+			// WhatsApp opt-in checkbox; the campaign settings warn about it.
+			if ( CheckoutOptin::is_missing_on_block_checkout() ) {
+				$payload['whatsappOptinMissingOnBlockCheckout'] = true;
+			}
+			// The campaign settings quote these limits; a site can change
+			// them with the pushengage_whatsapp_daily_limit_per_phone filter.
+			$payload['whatsappDailyLimits'] = array(
+				'order'         => WhatsappRateLimiter::get_limit( WhatsappRateLimiter::TYPE_ORDER ),
+				'cartAbandoned' => WhatsappRateLimiter::get_limit( WhatsappRateLimiter::TYPE_CART_ABANDONED ),
+			);
 		}
 		if ( Helpers::is_woocommerce_integrated() ) {
 			$payload['isPEWooCommerceConnected'] = true;
@@ -212,7 +227,11 @@ class EnqueueAssets {
 	}
 
 	/**
-	 * Localize the pushengage variable for the dashboard (credentialed context).
+	 * Localize the pushengage variable for the PushEngage admin app (the
+	 * plugin dashboard, the wp-admin Dashboard widget and plugins.php).
+	 *
+	 * The API key is never localized: every PushEngage API call goes through
+	 * the WP REST proxy, which attaches the key server-side.
 	 *
 	 * @since 4.0.0
 	 *
@@ -222,9 +241,13 @@ class EnqueueAssets {
 		$pushengage_settings = Options::get_site_settings();
 		$pushengage          = self::build_base_payload();
 
-		$pushengage['apiKey']   = isset( $pushengage_settings['api_key'] ) ? $pushengage_settings['api_key'] : null;
-		$pushengage['siteKey']  = isset( $pushengage_settings['site_key'] ) ? $pushengage_settings['site_key'] : null;
-		$pushengage['settings'] = $pushengage_settings;
+		$pushengage['siteKey']      = isset( $pushengage_settings['site_key'] ) ? $pushengage_settings['site_key'] : null;
+		$pushengage['settings']     = Options::get_safe_site_settings();
+		$pushengage['restNonce']    = wp_create_nonce( 'wp_rest' );
+		$pushengage['proxyBaseUrl'] = esc_url_raw( rest_url( 'pushengage/v1/proxy/' ) );
+		// Sent back with Disconnect so a tab left open across a reconnect by
+		// another admin cannot clear the new connection.
+		$pushengage['connectionId'] = Options::get_connection_id();
 
 		wp_localize_script( 'pushengage-main', 'pushengage', $pushengage );
 
@@ -240,11 +263,9 @@ class EnqueueAssets {
 	/**
 	 * Localize the pushengage variable for post-editor screens.
 	 *
-	 * Differs from localize_script() in three ways:
-	 *   - apiKey and siteKey are NOT included.
-	 *   - settings is a sanitized copy (no credential-bearing keys).
-	 *   - proxyBaseUrl and restNonce are added so axios can route through the
-	 *     WP REST proxy when apiKey is absent.
+	 * Differs from localize_script() in that siteKey is not included and the
+	 * post id and editor flags are added. Like the admin app, it routes API
+	 * calls through the WP REST proxy (proxyBaseUrl + restNonce).
 	 *
 	 * @since 4.2.5
 	 *
@@ -254,7 +275,6 @@ class EnqueueAssets {
 	public static function localize_script_for_post_editor( $post_id ) {
 		$pushengage = self::build_base_payload();
 
-		// apiKey intentionally omitted — proxy injects it server-side.
 		// siteKey intentionally omitted — only needed for SDK init on dashboard.
 		$pushengage['restNonce']            = wp_create_nonce( 'wp_rest' );
 		$pushengage['proxyBaseUrl']         = esc_url_raw( rest_url( 'pushengage/v1/proxy/' ) );

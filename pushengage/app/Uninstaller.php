@@ -37,7 +37,10 @@ class Uninstaller {
 				'pushengage_wa_automation_campaigns',
 				'pushengage_encryption_key',
 				'pe_notifications_row_setting',
-				'pushengage_ledgerport_promo_dismissed'
+				'pushengage_abilities_last_used',
+				'pushengage_ledgerport_promo_dismissed',
+				'pushengage_sid_index_ready',
+				'pushengage_sid_index_cursor'
 			)
 		"
 		);
@@ -63,8 +66,32 @@ class Uninstaller {
 		 */
 		$wpdb->query(
 			"DELETE FROM {$wpdb->usermeta} WHERE meta_key IN (
-				'pushengage_review_notice'
+				'pushengage_review_notice',
+				'pushengage_subscriber_ids'
 			)"
+		);
+
+		/**
+		 * Delete the per-id subscriber index rows and stop their backfill.
+		 *
+		 * @since 4.3.2
+		 */
+		$wpdb->query(
+			"DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE 'pushengage\\_sid\\_%'"
+		);
+		wp_clear_scheduled_hook( 'pushengage_backfill_subscriber_index' );
+
+		/**
+		 * Delete debug logs (they can hold customer phone numbers and API
+		 * error details), the cached system info, WhatsApp rate-limit
+		 * counters and subscriber claim counters.
+		 *
+		 * @since 4.3.2
+		 */
+		Logger::get_instance()->remove_log_directory();
+		delete_transient( 'pushengage_debug_system_info' );
+		$wpdb->query(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_pushengage\\_wa\\_rl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_pushengage\\_wa\\_rl\\_%' OR option_name LIKE '\\_transient\\_pushengage\\_sid\\_claims\\_%' OR option_name LIKE '\\_transient\\_timeout\\_pushengage\\_sid\\_claims\\_%'"
 		);
 
 		/**

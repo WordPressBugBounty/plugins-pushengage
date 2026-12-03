@@ -37,6 +37,9 @@ class CartAbandonmentTracker {
 		$this->installer = Installer::get_instance();
 		$this->tracker   = Tracker::get_instance();
 
+		// Checkout checkbox that decides whether a customer gets reminders.
+		CheckoutOptin::get_instance();
+
 		add_action( 'init', array( $this, 'init' ) );
 	}
 

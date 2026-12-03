@@ -217,32 +217,8 @@ class SettingsAbilities extends AbstractRegistrar {
 		$settings          = Options::get_site_settings();
 		$public_post_types = PublicPostTypes::get_all();
 
-		$allowed_post_types = array();
-		if ( isset( $settings['allowed_post_types'] ) ) {
-			$decoded = json_decode( $settings['allowed_post_types'], true );
-
-			// Legacy/staging data may contain a mixed array of strings and
-			// {label, value} objects. The output schema declares `array<string>`,
-			// so coerce every entry to a slug and drop anything we can't.
-			if ( is_array( $decoded ) ) {
-				foreach ( $decoded as $item ) {
-					if ( is_string( $item ) ) {
-						$allowed_post_types[] = $item;
-					} elseif ( is_array( $item ) && isset( $item['value'] ) && is_string( $item['value'] ) ) {
-						$allowed_post_types[] = $item['value'];
-					}
-				}
-			}
-		}
-
-		if ( empty( $allowed_post_types ) ) {
-			$allowed_post_types = array_map(
-				function ( $item ) {
-					return $item['value'];
-				},
-				$public_post_types
-			);
-		}
+		// Same list the publish hook enforces: saved slugs, or the default.
+		$allowed_post_types = Options::get_allowed_post_types_for_auto_push();
 
 		return array(
 			'auto_push'              => ! empty( $settings['auto_push'] ),

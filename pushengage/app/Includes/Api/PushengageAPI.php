@@ -215,6 +215,8 @@ class PushengageAPI {
 	 * ]
 	 */
 	public function get_notification( $id ) {
+		// The id goes into the API path; accept only a positive integer.
+		$id = absint( $id );
 		if ( ! $id ) {
 			return new WP_Error( 'empty-notification-id', __( 'Notification ID is missing.', 'pushengage' ) );
 		}

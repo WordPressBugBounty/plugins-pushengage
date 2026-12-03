@@ -21,8 +21,13 @@ class Installer {
 	public static function plugin_install() {
 		$pushengage_settings = Options::get_site_settings();
 
-		if ( empty( $pushengage_settings ) ) {
-			$pushengage_settings = array(
+		// get_site_settings() always stores the `misc` defaults before
+		// returning, so a fresh install never reads as empty here. Treat
+		// "nothing but misc" as fresh, or these defaults are never saved.
+		$is_fresh_install = empty( array_diff( array_keys( $pushengage_settings ), array( 'misc' ) ) );
+
+		if ( $is_fresh_install ) {
+			$defaults = array(
 				'api_key'                => '',
 				'site_key'               => '',
 				'site_id'                => '',
@@ -33,9 +38,11 @@ class Installer {
 				'featured_large_image'   => false,
 				'multi_action_button'    => false,
 				'category_segmentation'  => '',
+				'allowed_post_types'     => wp_json_encode( Options::get_default_auto_push_post_types() ),
 			);
 
-			add_option( 'pushengage_settings', $pushengage_settings );
+			// Through update_site_settings() so its cached copy is cleared.
+			Options::update_site_settings( array_merge( $defaults, $pushengage_settings ) );
 		}
 
 		Upgrade::plugin_upgrade();

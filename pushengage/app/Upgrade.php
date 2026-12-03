@@ -19,6 +19,16 @@ class Upgrade {
 	 */
 	public static function plugin_upgrade() {
 		$pushengage_settings = Options::get_site_settings();
+
+		// Installs made on 4.0.5 - 4.3.1 never had `version` saved, so the
+		// check below skipped them on every update. Any settings beyond the
+		// `misc` defaults mean the site was set up on 4.x: give it a 4.x
+		// version so the steps below run and the version is stored from now
+		// on. '4.0.0' keeps the 3.x key migration from running again.
+		if ( empty( $pushengage_settings['version'] ) && array_diff( array_keys( $pushengage_settings ), array( 'misc' ) ) ) {
+			$pushengage_settings['version'] = '4.0.0';
+		}
+
 		if ( ! empty( $pushengage_settings['version'] ) && PUSHENGAGE_VERSION !== $pushengage_settings['version'] ) {
 			self::plugin_update( $pushengage_settings );
 		}
@@ -79,6 +89,25 @@ class Upgrade {
 			$pushengage_settings['owner_id'] = $owner_id;
 
 		}
+
+		/**
+		 * Move debug logs from the guessable uploads/pushengage/logs
+		 * directory to the random-named one. Only acts when the old
+		 * directory exists, so it is safe on every version change.
+		 *
+		 * @since 4.3.2
+		 */
+		Logger::get_instance()->move_legacy_logs();
+
+		/**
+		 * Give the log directory a new random name. On servers that ignore
+		 * .htaccess the name is all that keeps the logs private, so a path
+		 * that got out (an old support ticket, a server access log) stops
+		 * working with the next update.
+		 *
+		 * @since 4.3.2
+		 */
+		Logger::get_instance()->rotate_log_directory();
 
 		$pushengage_settings['version'] = PUSHENGAGE_VERSION;
 		// Reset the 'dismissed_whats_new_notice' key to false

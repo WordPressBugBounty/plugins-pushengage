@@ -1,4 +1,5 @@
 <?php
+defined( 'ABSPATH' ) || exit;
 /* THIS IS A GENERATED FILE. DO NOT EDIT DIRECTLY. */
 $generated_i18n_strings = array(
 	// Reference: src/components/ErrorBoundary.tsx:58
@@ -64,33 +65,33 @@ $generated_i18n_strings = array(
 	// Reference: src/components/InstantUpgradeModal.tsx:269
 	__( 'Offer will be applied automatically', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:104
+	// Reference: src/components/ServerErrorModal.tsx:101
 	__( 'This plugin\'s PushEngage API key isn\'t working (it may have been revoked). Reconnect your account to continue.', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:108
+	// Reference: src/components/ServerErrorModal.tsx:105
 	__( 'PushEngage could not authorize this request. If it keeps happening, reconnect your account.', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:113
+	// Reference: src/components/ServerErrorModal.tsx:110
 	__( 'Your API key is working, so the plugin stays connected. Please try again in a few minutes.', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:119
+	// Reference: src/components/ServerErrorModal.tsx:116
 	__( 'The plugin could not be disconnected so you can reconnect. Please try again.', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:133
-	// Reference: src/components/headers/AlertNotificationDrawer.tsx:200
+	// Reference: src/components/ServerErrorModal.tsx:130
+	// Reference: src/components/headers/AlertNotificationDrawer.tsx:201
 	// Reference: src/pages/dashboard/IntegrationNotice.tsx:47
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:192
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:203
 	__( 'Dismiss', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:133
+	// Reference: src/components/ServerErrorModal.tsx:130
 	// Reference: src/components/campaign/pushBroadcast/PushTableSorter.tsx:34
-	// Reference: src/pages/settings/siteDetails/index.tsx:193
+	// Reference: src/pages/settings/siteDetails/index.tsx:187
 	__( 'Okay', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:146
+	// Reference: src/components/ServerErrorModal.tsx:143
 	__( 'Try again', 'pushengage' ),
 
-	// Reference: src/components/ServerErrorModal.tsx:146
+	// Reference: src/components/ServerErrorModal.tsx:143
 	__( 'Reconnect', 'pushengage' ),
 
 	// Reference: src/components/ai/AiCreditSummary.tsx:102
@@ -103,7 +104,7 @@ $generated_i18n_strings = array(
 	__( 'View by:', 'pushengage' ),
 
 	// Reference: src/components/ai/AiCreditSummary.tsx:136
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:309
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:310
 	// Reference: src/components/campaign/workflow/WorkflowAnalyticsDetails.tsx:95
 	__( 'Day', 'pushengage' ),
 
@@ -161,7 +162,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/audience/TagCategoryForm.tsx:136
 	// Reference: src/components/campaign/workflow/WorkflowTable.tsx:97
 	// Reference: src/components/common/DateRangeDropdownButton.tsx:152
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:575
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:594
 	// Reference: src/components/woocommerce/WooPushCampaignModal.tsx:430
 	// Reference: src/components/woocommerce/WooTriggerSettingsModal.tsx:261
 	// Reference: src/pages/audience/AudienceGroups.tsx:139
@@ -236,7 +237,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/analytics/AnalyticsReportCard.tsx:93
 	// Reference: src/components/analytics/OptinAnalyticsStackedBarGraph.tsx:64
 	// Reference: src/components/campaign/CampaignGoalStats.tsx:19
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:283
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:296
 	// Reference: src/components/campaign/drip/NotificationGenerator.tsx:444
 	// Reference: src/components/campaign/workflow/WorkflowNotificationList.tsx:115
 	__( 'Count', 'pushengage' ),
@@ -262,7 +263,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/analytics/AnalyticsStatsColumn.tsx:23
 	// Reference: src/components/campaign/CampaignStats.tsx:11
 	// Reference: src/components/campaign/automation/AutomationAnalytics.tsx:29
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:216
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:229
 	// Reference: src/components/campaign/drip/NotificationGenerator.tsx:401
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:562
 	// Reference: src/components/campaign/workflow/WorkflowNotificationList.tsx:82
@@ -274,7 +275,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/analytics/AnalyticsStatsColumn.tsx:27
 	// Reference: src/components/campaign/CampaignStats.tsx:15
 	// Reference: src/components/campaign/automation/AutomationAnalytics.tsx:36
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:220
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:233
 	// Reference: src/components/campaign/drip/NotificationGenerator.tsx:407
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:566
 	// Reference: src/components/campaign/workflow/WorkflowNotificationList.tsx:86
@@ -284,7 +285,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/analytics/AnalyticsStatsColumn.tsx:31
 	// Reference: src/components/campaign/CampaignStats.tsx:19
 	// Reference: src/components/campaign/automation/AutomationAnalytics.tsx:43
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:225
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:238
 	// Reference: src/components/campaign/drip/NotificationGenerator.tsx:413
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:570
 	// Reference: src/components/campaign/workflow/WorkflowNotificationList.tsx:90
@@ -294,7 +295,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/analytics/AnalyticsStatsColumn.tsx:37
 	// Reference: src/components/campaign/CampaignStats.tsx:25
 	// Reference: src/components/campaign/automation/AutomationAnalytics.tsx:50
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:348
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:361
 	// Reference: src/components/campaign/drip/NotificationGenerator.tsx:419
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:574
 	// Reference: src/components/campaign/trigger/NotificationGenerator.tsx:404
@@ -365,9 +366,9 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/analytics/OptinSettings.tsx:203
 	// Reference: src/components/audience/CleanupSubscriberList.tsx:463
-	// Reference: src/components/campaign/preview/Windows11Chrome.tsx:88
+	// Reference: src/components/campaign/preview/Windows11Chrome.tsx:89
 	// Reference: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:519
-	// Reference: src/pages/debug/DebugLogs.tsx:260
+	// Reference: src/pages/debug/DebugLogs.tsx:295
 	// Reference: src/pages/debug/SystemInfo.tsx:312
 	// Reference: src/pages/whatsapp/WhatsappTemplates.tsx:435
 	__( 'Close', 'pushengage' ),
@@ -402,7 +403,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/audience/AdvanceAudienceFilterForm.tsx:406
 	// Reference: src/components/campaign/CampaignGoalStats.tsx:31
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:287
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:300
 	// Reference: src/components/campaign/workflow/WorkflowNotificationList.tsx:124
 	__( 'Value', 'pushengage' ),
 
@@ -460,7 +461,7 @@ $generated_i18n_strings = array(
 	__( 'Hours', 'pushengage' ),
 
 	// Reference: src/components/audience/AdvancedAudienceTimeElapsed.tsx:59
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:310
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:311
 	__( 'Days', 'pushengage' ),
 
 	// Reference: src/components/audience/AttributesTable.tsx:102
@@ -492,7 +493,7 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/audience/AudienceGroups.tsx:137
 	// Reference: src/pages/audience/Segments.tsx:157
 	// Reference: src/pages/chatWidget/components/WidgetCard.tsx:301
-	// Reference: src/pages/debug/DebugLogs.tsx:171
+	// Reference: src/pages/debug/DebugLogs.tsx:206
 	// Reference: src/pages/drip/List.tsx:220
 	// Reference: src/pages/pushBroadcast/List.tsx:255
 	__( 'Delete', 'pushengage' ),
@@ -502,7 +503,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/audience/AttributesTable.tsx:119
 	// Reference: src/pages/chatWidget/components/DisplayRules.tsx:129
-	// Reference: src/pages/debug/DebugLogs.tsx:199
+	// Reference: src/pages/debug/DebugLogs.tsx:234
 	// Reference: src/pages/debug/SystemInfo.tsx:51
 	// Reference: src/pages/pushBroadcast/List.tsx:341
 	__( 'Yes', 'pushengage' ),
@@ -510,7 +511,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/audience/AttributesTable.tsx:120
 	// Reference: src/constants/confirmationModal.ts:62
 	// Reference: src/pages/chatWidget/components/DisplayRules.tsx:130
-	// Reference: src/pages/debug/DebugLogs.tsx:200
+	// Reference: src/pages/debug/DebugLogs.tsx:235
 	// Reference: src/pages/debug/SystemInfo.tsx:53
 	// Reference: src/pages/pushBroadcast/List.tsx:342
 	__( 'No', 'pushengage' ),
@@ -552,16 +553,16 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/audience/AttributesTable.tsx:95
 	// Reference: src/components/common/IntegrationCode.tsx:49
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:127
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:134
 	__( 'Copy', 'pushengage' ),
 
 	// Reference: src/components/audience/AudienceGroupSubscriberCount.tsx:40
 	// Reference: src/components/audience/CleanupSubscriberList.tsx:41
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:340
-	// Reference: src/components/headers/AlertNotificationDrawer.tsx:188
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:353
+	// Reference: src/components/headers/AlertNotificationDrawer.tsx:189
 	// Reference: src/components/onboarding/setup/EditWelcomeNotification.tsx:144
 	// Reference: src/pages/chatWidget/AppearanceSettings.tsx:63
-	// Reference: src/pages/debug/DebugLogs.tsx:143
+	// Reference: src/pages/debug/DebugLogs.tsx:178
 	__( 'View', 'pushengage' ),
 
 	// Reference: src/components/audience/AudienceGroupTable.tsx:104
@@ -635,7 +636,7 @@ $generated_i18n_strings = array(
 	__( 'View your inactive subscriber count to see who hasn\'t engaged with your campaigns. Our expert-recommended timeframe is reflected here, but feel free to experiment with other options and perform cleanup as needed.', 'pushengage' ),
 
 	// Reference: src/components/audience/CleanupSubscriberList.tsx:40
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:344
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:357
 	__( 'Click', 'pushengage' ),
 
 	// Reference: src/components/audience/CleanupSubscriberList.tsx:415
@@ -829,7 +830,7 @@ $generated_i18n_strings = array(
 	__( 'Category Segment', 'pushengage' ),
 
 	// Reference: src/components/audience/SubscriberFieldsTable.tsx:103
-	// Reference: src/pages/debug/DebugLogs.tsx:138
+	// Reference: src/pages/debug/DebugLogs.tsx:173
 	// Reference: src/pages/whatsapp/WhatsappTemplates.tsx:260
 	__( 'Actions', 'pushengage' ),
 
@@ -907,7 +908,7 @@ $generated_i18n_strings = array(
 	__( 'Field Name', 'pushengage' ),
 
 	// Reference: src/components/audience/TagCategoryForm.tsx:126
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:578
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:597
 	// Reference: src/components/woocommerce/WooPushCampaignModal.tsx:438
 	// Reference: src/components/woocommerce/WooTriggerSettingsModal.tsx:276
 	__( 'Save', 'pushengage' ),
@@ -1170,14 +1171,14 @@ $generated_i18n_strings = array(
 	__( 'Goal Tracking is not enabled in your account. Please enable goal tracking from', 'pushengage' ),
 
 	// Reference: src/components/campaign/AutomationUtmParams.tsx:108
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:155
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:160
 	// Reference: src/components/campaign/notification/UtmParams.tsx:78
 	// Reference: src/components/postEditor/PostEditorUtmParams.tsx:74
 	__( 'UTM Content', 'pushengage' ),
 
 	// Reference: src/components/campaign/AutomationUtmParams.tsx:30
 	// Reference: src/components/campaign/NotificationContent.tsx:193
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:136
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:141
 	// Reference: src/components/postEditor/PostEditorMetabox.tsx:1072
 	// Reference: src/pages/settings/defaultSettings/index.tsx:270
 	__( 'UTM Parameters', 'pushengage' ),
@@ -1188,28 +1189,28 @@ $generated_i18n_strings = array(
 	__( 'Improve your analytics with custom link attribution.', 'pushengage' ),
 
 	// Reference: src/components/campaign/AutomationUtmParams.tsx:48
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:147
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:152
 	// Reference: src/components/campaign/notification/UtmParams.tsx:18
 	// Reference: src/components/postEditor/PostEditorUtmParams.tsx:18
 	// Reference: src/pages/settings/defaultSettings/index.tsx:285
 	__( 'UTM Source', 'pushengage' ),
 
 	// Reference: src/components/campaign/AutomationUtmParams.tsx:63
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:143
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:148
 	// Reference: src/components/campaign/notification/UtmParams.tsx:33
 	// Reference: src/components/postEditor/PostEditorUtmParams.tsx:32
 	// Reference: src/pages/settings/defaultSettings/index.tsx:300
 	__( 'UTM Medium', 'pushengage' ),
 
 	// Reference: src/components/campaign/AutomationUtmParams.tsx:78
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:139
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:144
 	// Reference: src/components/campaign/notification/UtmParams.tsx:48
 	// Reference: src/components/postEditor/PostEditorUtmParams.tsx:46
 	// Reference: src/pages/settings/defaultSettings/index.tsx:315
 	__( 'UTM Campaign', 'pushengage' ),
 
 	// Reference: src/components/campaign/AutomationUtmParams.tsx:93
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:151
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:156
 	// Reference: src/components/campaign/notification/UtmParams.tsx:63
 	// Reference: src/components/postEditor/PostEditorUtmParams.tsx:60
 	__( 'UTM Term', 'pushengage' ),
@@ -1226,7 +1227,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/campaign/BreadcrumbNavbar.tsx:63
 	// Reference: src/components/campaign/trigger/TriggeredTypeSettings.tsx:50
 	// Reference: src/pages/settings/integrations/woocommerce/EditTrigger.tsx:241
-	// Reference: src/pages/triggeredCampaign/CreateOrEdit.tsx:413
+	// Reference: src/pages/triggeredCampaign/CreateOrEdit.tsx:421
 	__( 'Trigger Settings', 'pushengage' ),
 
 	// Reference: src/components/campaign/DeviceSelectionWidget.tsx:31
@@ -1301,7 +1302,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/campaign/PushAudience.tsx:125
 	// Reference: src/components/campaign/details/CustomAudienceDetails.tsx:204
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:300
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:313
 	// Reference: src/components/campaign/drip/DripAudience.tsx:229
 	// Reference: src/components/postEditor/PostEditorMetabox.tsx:972
 	__( 'Send to All Subscribers', 'pushengage' ),
@@ -1445,14 +1446,14 @@ $generated_i18n_strings = array(
 	__( 'Set up a recurring notification', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:353
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:310
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:323
 	__( 'Schedule between', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:417
 	__( 'Send on following days', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:452
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:326
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:339
 	// Reference: src/components/campaign/notification/NotificationScheduleInfo.tsx:112
 	__( 'Send each day at', 'pushengage' ),
 
@@ -1460,14 +1461,14 @@ $generated_i18n_strings = array(
 	__( 'Add Schedule Time', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:526
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:119
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:124
 	__( 'Intelligent AB Test', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:542
 	__( 'Intelligent AB test allows you to test the performance of A and B campaigns for a sample size of subscribers for the specified duration. Please define the sample size and test duration. The notification which performs better (CTR) will be sent to remaining subscribers.', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:553
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:383
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:396
 	__( 'Sample Size', 'pushengage' ),
 
 	// Reference: src/components/campaign/PushSend.tsx:557
@@ -1487,7 +1488,7 @@ $generated_i18n_strings = array(
 	__( 'Revenue', 'pushengage' ),
 
 	// Reference: src/components/campaign/automation/AutomationAnalytics.tsx:57
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:241
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:254
 	// Reference: src/helper/index.ts:153
 	__( 'Unsubscribed', 'pushengage' ),
 
@@ -1500,125 +1501,125 @@ $generated_i18n_strings = array(
 	// Reference: src/components/campaign/automation/AutomationAnalytics.tsx:94
 	__( 'Conversion', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:123
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:124
 	__( 'Created at', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:129
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:130
 	__( 'Updated at', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:150
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:151
 	// Reference: src/components/campaign/drip/DripTable.tsx:249
 	// Reference: src/components/campaign/trigger/TriggerTable.tsx:270
 	// Reference: src/constants/workflow.ts:149
 	__( 'Start', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:157
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:158
 	__( 'this Campaign', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:157
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:158
 	__( 'Stop', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:158
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:159
 	__( 'If', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:175
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:176
 	__( 'No Goal name was set', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:184
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:102
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:185
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:107
 	// Reference: src/components/campaign/pushBroadcast/PageBreadcrumb.tsx:37
 	// Reference: src/components/postEditor/PostEditorMetabox.tsx:957
 	__( 'Audience', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:190
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:191
 	__( 'Send To All', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:195
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:196
 	__( 'Matching all of the following segments', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:202
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:203
 	__( 'Matching any of the following segments', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:209
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:210
 	__( 'Matching none of the following segments', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:216
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:217
 	__( 'Include Countries', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:223
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:224
 	__( 'Exclude Countries', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:230
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:231
 	__( 'Include States', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:237
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:238
 	__( 'Include Cities', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:244
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:245
 	__( 'Include Devices', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:251
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:252
 	__( 'Include Browsers', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:261
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:262
 	// Reference: src/components/headers/PageNavigationHeader.tsx:49
 	// Reference: src/pages/analytics/GoalTracking.tsx:179
 	__( 'Goal Tracking', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:266
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:267
 	__( 'Goal name', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:272
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:273
 	__( 'Sending Condition', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:278
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:279
 	__( 'Subscription', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:281
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:282
 	__( 'After user subscribes or gets added to the segment.', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:297
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:298
 	__( 'Price Drop/Inventory Criteria', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:304
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:305
 	__( 'Expiry', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:316
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:317
 	// Reference: src/components/campaign/trigger/TriggeredTypeSettings.tsx:59
 	__( 'Campaign Type', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:320
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:321
 	// Reference: src/pages/triggeredCampaign/Selection.tsx:221
 	__( 'Price Drop', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:321
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:322
 	__( 'Inventory', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:328
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:329
 	__( 'Price Drop Threshold', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:334
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:335
 	__( '(absolute)', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:344
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:345
 	__( 'Trigger Limits', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:351
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:352
 	__( 'Daily Limit', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:359
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:360
 	__( 'Weekly Limit', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:363
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:364
 	__( 'No Limit Set', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:374
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:375
 	// Reference: src/components/campaign/workflow/WorkflowDetailsDrawer.tsx:76
 	// Reference: src/pages/dashboard/siteNotConnected/WooCommerceDashboard.tsx:370
 	// Reference: src/pages/whatsapp/WhatsappTemplates.tsx:250
 	__( 'Analytics', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:384
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:385
 	// Reference: src/components/campaign/drip/DripTable.tsx:225
 	// Reference: src/components/campaign/drip/DripTableHeader.tsx:45
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:257
@@ -1633,35 +1634,35 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/chatWidget/components/AnalyticsHeader.tsx:55
 	__( 'Export', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:438
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:439
 	__( 'Push', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:441
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:442
 	__( ' Right', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:460
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:461
 	__( ' after user subscribes or is added to the list', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:461
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:462
 	__( ' after sending the previous message', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:490
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:179
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:491
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:180
 	// Reference: src/pages/chatWidget/components/DisplayRules.tsx:205
 	// Reference: src/pages/chatWidget/helpers.ts:61
 	__( 'URL', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:533
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:534
 	__( 'Deleted notifications', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:544
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:545
 	__( 'The following notifications in this campaign have been deleted and are no longer being sent to your subscribers.', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:66
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:67
 	// Reference: src/components/campaign/workflow/WorkflowAnalyticsDetails.tsx:76
 	__( 'You can only view analytics of maximum 3 months at a time.', 'pushengage' ),
 
-	// Reference: src/components/campaign/automation/AutomationDetails.tsx:89
+	// Reference: src/components/campaign/automation/AutomationDetails.tsx:90
 	__( 'You can only export analytics of maximum 3 months at a time.', 'pushengage' ),
 
 	// Reference: src/components/campaign/details/CustomAudienceDetails.tsx:136
@@ -1672,101 +1673,101 @@ $generated_i18n_strings = array(
 	__( 'OR', 'pushengage' ),
 
 	// Reference: src/components/campaign/details/CustomAudienceDetails.tsx:59
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:92
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:93
 	// Reference: src/components/campaign/drip/NotificationGenerator.tsx:302
 	// Reference: src/components/campaign/trigger/NotificationGenerator.tsx:281
 	// Reference: src/pages/settings/defaultSettings/index.tsx:555
 	__( 'days', 'pushengage' ),
 
 	// Reference: src/components/campaign/details/CustomAudienceDetails.tsx:62
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:95
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:96
 	// Reference: src/pages/settings/defaultSettings/index.tsx:574
 	__( 'hours', 'pushengage' ),
 
 	// Reference: src/components/campaign/details/CustomAudienceDetails.tsx:64
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:98
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:635
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:99
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:668
 	// Reference: src/pages/settings/defaultSettings/index.tsx:593
 	__( 'minutes', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:107
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:108
 	// Reference: src/pages/settings/misc/index.tsx:356
 	__( 'Info', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:111
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:112
 	// Reference: src/components/campaign/pushBroadcast/PushNotificationTimestamp.tsx:75
 	__( 'Created At', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:120
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:121
 	__( 'Scheduled Between', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:131
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:132
 	__( 'Scheduled on', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:145
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:146
 	__( 'The sending of the timezone notification was initiated at', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:148
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:149
 	__( 'to meet the scheduled delivery time of', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:151
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:152
 	__( 'for all subscribers.', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:158
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:159
 	__( 'Sending initiated At', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:162
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:163
 	// Reference: src/components/campaign/pushBroadcast/PushNotificationTimestamp.tsx:24
 	__( 'Sent At', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:173
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:174
 	__( 'Expires In', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:189
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:194
 	__( 'Button 1 URL', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:199
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:208
 	__( 'Button 2 URL', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:312
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:325
 	// Reference: src/components/campaign/drip/CustomSegmentSelection.tsx:187
 	// Reference: src/components/campaign/notification/NotificationScheduleInfo.tsx:77
 	// Reference: src/components/campaign/pushBroadcast/PushNotificationTimestamp.tsx:61
 	__( 'and', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:319
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:332
 	__( 'Send on Every', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:336
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:349
 	// Reference: src/components/campaign/drip/DripTable.tsx:148
 	// Reference: src/components/campaign/trigger/TriggerTable.tsx:160
 	// Reference: src/components/campaign/workflow/WorkflowNotificationList.tsx:61
 	// Reference: src/pages/pushBroadcast/CreateOrEdit.tsx:1015
 	__( 'Notification', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:369
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:382
 	__( 'Analytics at the time of deciding the winner', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:389
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:402
 	__( 'Delay', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:396
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:409
 	// Reference: src/components/campaign/details/WinnerNotificationDetails.tsx:98
 	__( 'Winner', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:399
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:412
 	__( 'Waiting for the winner', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:401
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:414
 	__( 'YES', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:402
+	// Reference: src/components/campaign/details/NotificationDetailSections.tsx:415
 	__( 'NO', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:112
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:117
 	__( 'Recipient Limit', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:75
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:80
 	// Reference: src/components/campaign/drip/DripTable.tsx:169
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:323
 	// Reference: src/components/campaign/trigger/TriggerTable.tsx:190
@@ -1775,10 +1776,10 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/analytics/Overview.tsx:163
 	__( 'Stats', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:84
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:89
 	__( 'Multi Actions', 'pushengage' ),
 
-	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:94
+	// Reference: src/components/campaign/details/SentNotificationDetails.tsx:99
 	// Reference: src/components/campaign/drip/DripTable.tsx:184
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:332
 	// Reference: src/components/campaign/trigger/TriggerTable.tsx:205
@@ -1983,7 +1984,7 @@ $generated_i18n_strings = array(
 	__( 'Insert Notification Image', 'pushengage' ),
 
 	// Reference: src/components/campaign/notification/Image.tsx:46
-	// Reference: src/pages/settings/siteDetails/index.tsx:458
+	// Reference: src/pages/settings/siteDetails/index.tsx:452
 	__( 'Recommended size: 192px x 192px (JPG, PNG up to 1 MB)', 'pushengage' ),
 
 	// Reference: src/components/campaign/notification/LargeImage.tsx:47
@@ -2045,7 +2046,7 @@ $generated_i18n_strings = array(
 	// Reference: src/components/campaign/preview/NotificationPreviewSelector.tsx:29
 	__( 'MacOS - Chrome', 'pushengage' ),
 
-	// Reference: src/components/campaign/preview/Windows11Chrome.tsx:33
+	// Reference: src/components/campaign/preview/Windows11Chrome.tsx:34
 	__( 'Google Chrome', 'pushengage' ),
 
 	// Reference: src/components/campaign/pushBroadcast/PageBreadcrumb.tsx:38
@@ -2109,7 +2110,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:304
 	// Reference: src/components/campaign/workflow/WorkflowDetailsDrawer.tsx:84
-	// Reference: src/components/headers/MainHeader.tsx:164
+	// Reference: src/components/headers/MainHeader.tsx:171
 	__( 'Notifications', 'pushengage' ),
 
 	// Reference: src/components/campaign/pushBroadcast/PushTable.tsx:341
@@ -2388,13 +2389,13 @@ $generated_i18n_strings = array(
 	// Reference: src/components/common/ProModal.tsx:126
 	__( 'Learn more about these features →', 'pushengage' ),
 
-	// Reference: src/components/common/ReviewAlertCard.tsx:54
+	// Reference: src/components/common/ReviewAlertCard.tsx:55
 	__( 'Ok, you deserve it', 'pushengage' ),
 
-	// Reference: src/components/common/ReviewAlertCard.tsx:63
+	// Reference: src/components/common/ReviewAlertCard.tsx:64
 	__( 'Nope, maybe later', 'pushengage' ),
 
-	// Reference: src/components/common/ReviewAlertCard.tsx:73
+	// Reference: src/components/common/ReviewAlertCard.tsx:74
 	__( 'I already did', 'pushengage' ),
 
 	// Reference: src/components/common/SiteConnectAlertCard.tsx:61
@@ -2581,17 +2582,20 @@ $generated_i18n_strings = array(
 	// Reference: src/components/design/PopUpModalCard.tsx:87
 	__( 'Edit Popup', 'pushengage' ),
 
-	// Reference: src/components/headers/AlertNotificationDrawer.tsx:131
+	// Reference: src/components/headers/AlertNotificationDrawer.tsx:132
 	__( 'All caught up!', 'pushengage' ),
 
-	// Reference: src/components/headers/AlertNotificationDrawer.tsx:154
+	// Reference: src/components/headers/AlertNotificationDrawer.tsx:155
 	__( 'Dismiss All', 'pushengage' ),
 
-	// Reference: src/components/headers/MainHeader.tsx:183
+	// Reference: src/components/headers/MainHeader.tsx:186
 	__( 'What\'s New?', 'pushengage' ),
 
-	// Reference: src/components/headers/MainHeader.tsx:188
+	// Reference: src/components/headers/MainHeader.tsx:191
 	__( 'What\'s New', 'pushengage' ),
+
+	// Reference: src/components/headers/MainHeader.tsx:208
+	__( 'Help', 'pushengage' ),
 
 	// Reference: src/components/headers/PageNavigationHeader.tsx:101
 	// Reference: src/pages/dashboard/siteNotConnected/components/WhyPushEngage.tsx:48
@@ -2640,7 +2644,7 @@ $generated_i18n_strings = array(
 	__( 'Logs', 'pushengage' ),
 
 	// Reference: src/components/headers/PageNavigationHeader.tsx:71
-	// Reference: src/pages/settings/siteDetails/index.tsx:335
+	// Reference: src/pages/settings/siteDetails/index.tsx:329
 	__( 'Site Details', 'pushengage' ),
 
 	// Reference: src/components/headers/PageNavigationHeader.tsx:72
@@ -2649,7 +2653,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/headers/PageNavigationHeader.tsx:73
 	// Reference: src/components/onboarding/FinalStep.tsx:229
-	// Reference: src/pages/settings/autoPush/index.tsx:216
+	// Reference: src/pages/settings/autoPush/index.tsx:226
 	__( 'Auto Push Settings', 'pushengage' ),
 
 	// Reference: src/components/headers/PageNavigationHeader.tsx:75
@@ -2770,7 +2774,7 @@ $generated_i18n_strings = array(
 	__( 'Update Location', 'pushengage' ),
 
 	// Reference: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:509
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:131
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:142
 	__( 'Learn More', 'pushengage' ),
 
 	// Reference: src/components/headers/siteAlert/ServiceWorkerIssueAlert.tsx:521
@@ -2849,31 +2853,31 @@ $generated_i18n_strings = array(
 	// Reference: src/components/onboarding/UpgradeAccount.tsx:69
 	__( 'Close and Exit Wizard without Saving', 'pushengage' ),
 
-	// Reference: src/components/onboarding/Welcome.tsx:184
+	// Reference: src/components/onboarding/Welcome.tsx:170
+	__( 'An error was encountered while connecting your account, please try again.', 'pushengage' ),
+
+	// Reference: src/components/onboarding/Welcome.tsx:177
 	// Reference: src/components/onboarding/setup/AddCampaigns.tsx:110
 	// Reference: src/components/onboarding/setup/RecoverSales.tsx:250
 	// Reference: src/components/onboarding/setup/SetupRetargeting.tsx:294
 	/* translators: 1 - The error code */
 	__( 'Error code: %1s', 'pushengage' ),
 
-	// Reference: src/components/onboarding/Welcome.tsx:290
-	__( 'An error was encountered while connecting your account, please try again.', 'pushengage' ),
-
-	// Reference: src/components/onboarding/Welcome.tsx:320
+	// Reference: src/components/onboarding/Welcome.tsx:252
 	__( 'Welcome to the PushEngage Setup Wizard!', 'pushengage' ),
 
-	// Reference: src/components/onboarding/Welcome.tsx:323
+	// Reference: src/components/onboarding/Welcome.tsx:255
 	__( 'Let’s get you set up.', 'pushengage' ),
 
-	// Reference: src/components/onboarding/Welcome.tsx:336
-	// Reference: src/pages/settings/siteDetails/index.tsx:374
+	// Reference: src/components/onboarding/Welcome.tsx:268
+	// Reference: src/pages/settings/siteDetails/index.tsx:368
 	__( 'Claim Your Free Account', 'pushengage' ),
 
-	// Reference: src/components/onboarding/Welcome.tsx:346
-	// Reference: src/pages/settings/siteDetails/index.tsx:385
+	// Reference: src/components/onboarding/Welcome.tsx:278
+	// Reference: src/pages/settings/siteDetails/index.tsx:379
 	__( 'Connect Your Existing Account', 'pushengage' ),
 
-	// Reference: src/components/onboarding/Welcome.tsx:355
+	// Reference: src/components/onboarding/Welcome.tsx:287
 	__( 'Go back to the dashboard', 'pushengage' ),
 
 	// Reference: src/components/onboarding/setup/AddCampaigns.tsx:106
@@ -2946,10 +2950,10 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/chatWidget/ChannelSettingsDrawer.tsx:512
 	// Reference: src/pages/design/TargetingRule.tsx:482
 	// Reference: src/pages/settings/advancedSettings/index.tsx:438
-	// Reference: src/pages/settings/autoPush/index.tsx:368
+	// Reference: src/pages/settings/autoPush/index.tsx:378
 	// Reference: src/pages/settings/defaultSettings/index.tsx:610
 	// Reference: src/pages/settings/misc/index.tsx:396
-	// Reference: src/pages/settings/siteDetails/index.tsx:581
+	// Reference: src/pages/settings/siteDetails/index.tsx:575
 	// Reference: src/pages/whatsapp/WhatsappSettings.tsx:231
 	__( 'Save Changes', 'pushengage' ),
 
@@ -3008,7 +3012,7 @@ $generated_i18n_strings = array(
 	__( ' Mobile', 'pushengage' ),
 
 	// Reference: src/components/onboarding/setup/EditSubscriptionDialog.tsx:121
-	// Reference: src/pages/settings/siteDetails/index.tsx:392
+	// Reference: src/pages/settings/siteDetails/index.tsx:386
 	__( 'Site Name', 'pushengage' ),
 
 	// Reference: src/components/onboarding/setup/EditSubscriptionDialog.tsx:129
@@ -3396,124 +3400,159 @@ $generated_i18n_strings = array(
 	// Reference: src/components/whatsapp/WhatsappCampaignCard.tsx:71
 	__( '14-day money-back guarantee. No questions asked.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:157
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:162
 	__( 'Cart abandoned cutoff time is required and must be greater than 0.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:165
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:170
 	__( 'Customer phone type is required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:174
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:179
 	__( 'Customer message template is required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:192
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:197
 	/* translators: %s is a list of variables */
 	__( 'Customer header variables %s are required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:204
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:209
 	/* translators: %s is a variable key */
 	__( 'Customer header variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:229
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:234
 	/* translators: %s is a list of variables */
 	__( 'Customer body variables %s are required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:239
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:244
 	/* translators: %s is a variable key */
 	__( 'Customer body variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:256
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:261
 	__( 'Admin phone numbers are required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:268
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:273
 	__( 'Invalid admin phone number. Numbers must include country code without + sign.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:278
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:283
 	__( 'Admin message template is required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:294
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:299
 	/* translators: %s is a list of variables */
 	__( 'Admin header variables %s are required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:304
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:309
 	/* translators: %s is a variable key */
 	__( 'Admin header variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:327
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:332
 	/* translators: %s is a list of variables */
 	__( 'Admin body variables %s are required.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:338
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:343
 	/* translators: %s is a variable key */
 	__( 'Admin body variable {{%s}} value cannot have new-line/tab characters or more than 4 consecutive spaces.', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:42
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:43
 	__( '(Not Supported)', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:596
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:616
 	// Reference: src/components/woocommerce/WooPushCampaignModal.tsx:271
 	__( 'Customer Notification', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:602
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:621
+	/* translators: %d - The number of messages */
+	__( 'To prevent abuse, each phone number receives at most %d order messages in 24 hours.', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:635
 	__( 'Send notification to customer', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:608
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:641
 	__( 'Customer Phone', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:609
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:642
 	__( 'Select which customer phone number to use for notifications', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:612
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:645
 	__( 'Select phone number type', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:617
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:650
 	// Reference: src/components/whatsapp/whatsappHelper.ts:202
 	__( 'Billing Phone', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:618
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:651
 	// Reference: src/components/whatsapp/whatsappHelper.ts:264
 	__( 'Shipping Phone', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:619
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:652
 	__( 'Both (Billing and Shipping)', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:626
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:659
 	__( 'Cart Abandoned Cutoff Time', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:627
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:660
 	__( 'Time in minutes after which a cart is considered abandoned', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:631
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:664
 	__( 'Enter cutoff time in minutes', 'pushengage' ),
 
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:681
+	__( 'Cart reminders are not being sent', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:682
+	__( 'Your checkout page uses the WooCommerce Checkout block, and the opt-in checkbox needs WooCommerce 8.9 or later to appear there. Customers cannot opt in until you update WooCommerce, so no cart reminders are sent.', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:692
+	__( 'How cart reminders are sent', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:696
+	__( 'Checkout shows a "Send me WhatsApp reminders about my cart" checkbox next to the customer\'s details.', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:702
+	__( 'If the customer leaves it ticked and does not finish the order, they get a reminder after the cutoff time above, up to 3 times, at least 12 hours apart.', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:708
+	__( 'Customers who untick it get no reminders. Carts from before this checkbox existed get none either.', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:716
+	/* translators: %d - The number of reminders */
+	__( 'To prevent abuse, each phone number receives at most %d cart reminders in 24 hours, across all carts.', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:727
+	__( 'Checkout Opt-in', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:728
+	__( 'When on, the checkbox starts ticked and customers untick it to opt out. Turn it off if your privacy rules require customers to tick it themselves.', 'pushengage' ),
+
 	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:738
+	__( 'Tick the WhatsApp opt-in checkbox by default', 'pushengage' ),
+
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:843
 	__( 'Customer Template Preview', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:754
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:859
 	// Reference: src/components/woocommerce/WooPushCampaignModal.tsx:345
 	__( 'Admin Notification', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:760
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:865
 	__( 'Send notification to admin', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:766
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:871
 	__( 'Admin Phone Numbers', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:767
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:872
 	__( 'Enter comma-separated phone numbers with country code without + sign e.g. 919876543210,918765432109', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:777
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:882
 	__( 'Message Template', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:779
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:884
 	__( 'Select Template', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:806
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:911
 	__( 'Header Variables', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:838
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:943
 	__( 'Body Variables', 'pushengage' ),
 
-	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:870
+	// Reference: src/components/whatsapp/WhatsappCampaignModal.tsx:975
 	__( 'Admin Template Preview', 'pushengage' ),
 
 	// Reference: src/components/whatsapp/WhatsappClickToChatForm.tsx:224
@@ -3703,7 +3742,7 @@ $generated_i18n_strings = array(
 	__( 'Delivered', 'pushengage' ),
 
 	// Reference: src/components/whatsapp/WhatsappTemplateAnalytics.tsx:176
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:243
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:268
 	__( 'Read', 'pushengage' ),
 
 	// Reference: src/components/whatsapp/WhatsappTemplateAnalytics.tsx:237
@@ -3998,7 +4037,7 @@ $generated_i18n_strings = array(
 
 	// Reference: src/components/whatsapp/whatsappHelper.ts:61
 	// Reference: src/constants/wooOrderNotificationTags.ts:33
-	// Reference: src/pages/settings/siteDetails/index.tsx:407
+	// Reference: src/pages/settings/siteDetails/index.tsx:401
 	__( 'Site URL', 'pushengage' ),
 
 	// Reference: src/components/whatsapp/whatsappHelper.ts:63
@@ -6485,7 +6524,7 @@ $generated_i18n_strings = array(
 	__( 'Drip Automations', 'pushengage' ),
 
 	// Reference: src/pages/dashboard/CampaignDropdownMenuBtn.tsx:37
-	// Reference: src/pages/triggeredCampaign/CreateOrEdit.tsx:306
+	// Reference: src/pages/triggeredCampaign/CreateOrEdit.tsx:314
 	// Reference: src/pages/triggeredCampaign/List.tsx:304
 	__( 'Triggered Campaigns', 'pushengage' ),
 
@@ -6576,69 +6615,69 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/dashboard/WelcomePanel.tsx:69
 	__( 'Read the Getting Started Guide', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:43
+	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:47
 	__( 'Your Site Is AI-Ready', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:46
+	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:50
 	/* translators: %d: number of registered abilities. */
 	_n_noop( '%d PushEngage ability is live for AI agents — send notifications, manage campaigns, and pull analytics. See what agents can do on your site.', '%d PushEngage abilities are live for AI agents — send notifications, manage campaigns, and pull analytics. See what agents can do on your site.', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:54
+	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:58
 	__( 'View Usage Details', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:59
+	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:63
 	__( 'Make Your Site AI-Ready', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:60
+	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:64
 	__( 'PushEngage now registers native WordPress abilities that AI agents can read and act on — send notifications, manage campaigns, and pull analytics.', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:86
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:174
+	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:90
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:199
 	__( 'Activate MCP Adapter', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:95
+	// Reference: src/pages/dashboard/buildAbilitiesRecommendation.ts:99
 	__( 'Explore AI Tools', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:123
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:134
 	__( 'Sync WooCommerce to QuickBooks Online with LedgerPort', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:124
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:135
 	__( 'Send your WooCommerce orders, customers and products to QuickBooks Online and skip the manual entry. The free LedgerPort plan covers up to 30 orders a month, no credit card required.', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:128
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:139
 	__( 'Free plan', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:141
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:152
 	__( 'Install LedgerPort', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:150
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:161
 	__( 'Activate LedgerPort', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:162
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:173
 	__( 'Installing and activating the plugin. This takes a few seconds.', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:169
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:180
 	__( 'Installing', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:179
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:190
 	__( 'LedgerPort is installed and active', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:182
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:193
 	__( 'Next, connect QuickBooks Online so your WooCommerce orders start syncing.', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:189
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:200
 	__( 'Connect QuickBooks Online', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:197
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:208
 	__( 'We could not install LedgerPort', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:198
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:209
 	__( 'The install did not finish. Try again in a minute, or add the plugin yourself from WordPress.org.', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:203
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:214
 	__( 'Try Again', 'pushengage' ),
 
-	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:206
+	// Reference: src/pages/dashboard/ledgerPortPromo/LedgerPortPromoCard.tsx:217
 	__( 'Get It From WordPress.org', 'pushengage' ),
 
 	// Reference: src/pages/dashboard/siteNotConnected/DefaultDashboard.tsx:100
@@ -7387,57 +7426,60 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/dashboard/siteNotConnected/components/WhatsAppSection.tsx:84
 	__( 'If you activate WooCommerce, you can automate:', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:116
+	// Reference: src/pages/debug/DebugLogs.tsx:112
+	__( 'Your browser blocked the new tab. Allow pop-ups for this site and try again.', 'pushengage' ),
+
+	// Reference: src/pages/debug/DebugLogs.tsx:140
+	__( 'Failed to load log file content', 'pushengage' ),
+
+	// Reference: src/pages/debug/DebugLogs.tsx:151
 	__( 'File Name', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:126
+	// Reference: src/pages/debug/DebugLogs.tsx:161
 	__( 'Size', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:166
+	// Reference: src/pages/debug/DebugLogs.tsx:201
 	__( 'Are you sure you want to delete this log file?', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:194
+	// Reference: src/pages/debug/DebugLogs.tsx:229
 	__( 'Debug Logs', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:197
+	// Reference: src/pages/debug/DebugLogs.tsx:232
 	__( 'Are you sure you want to delete all log files?', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:210
+	// Reference: src/pages/debug/DebugLogs.tsx:245
 	__( 'Delete All Logs', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:219
+	// Reference: src/pages/debug/DebugLogs.tsx:254
 	__( 'Refresh', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:237
+	// Reference: src/pages/debug/DebugLogs.tsx:272
 	__( 'Showing', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:237
+	// Reference: src/pages/debug/DebugLogs.tsx:272
 	__( 'of', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:240
+	// Reference: src/pages/debug/DebugLogs.tsx:275
 	__( 'files', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:243
+	// Reference: src/pages/debug/DebugLogs.tsx:278
 	__( 'No log files found', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:253
+	// Reference: src/pages/debug/DebugLogs.tsx:288
 	__( 'View Log File', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:268
+	// Reference: src/pages/debug/DebugLogs.tsx:303
 	__( 'Open in New Tab', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:276
+	// Reference: src/pages/debug/DebugLogs.tsx:311
 	__( 'File Size', 'pushengage' ),
 
-	// Reference: src/pages/debug/DebugLogs.tsx:277
+	// Reference: src/pages/debug/DebugLogs.tsx:312
 	// Reference: src/pages/settings/apiKeys/index.tsx:164
 	__( 'Created', 'pushengage' ),
 
 	// Reference: src/pages/debug/DebugLogs.tsx:47
 	__( 'Failed to fetch debug log files', 'pushengage' ),
-
-	// Reference: src/pages/debug/DebugLogs.tsx:64
-	__( 'Failed to load log file content', 'pushengage' ),
 
 	// Reference: src/pages/debug/DebugLogs.tsx:76
 	__( 'Log file deleted successfully', 'pushengage' ),
@@ -8150,62 +8192,65 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/settings/apiKeys/index.tsx:55
 	__( 'Could not load API keys. Please try again.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:163
+	// Reference: src/pages/settings/autoPush/index.tsx:127
+	__( 'Failed to load auto push settings. Please reload the page.', 'pushengage' ),
+
+	// Reference: src/pages/settings/autoPush/index.tsx:173
 	__( 'Auto push settings updated successfully', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:169
+	// Reference: src/pages/settings/autoPush/index.tsx:179
 	__( 'Failed to update auto push settings.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:195
+	// Reference: src/pages/settings/autoPush/index.tsx:205
 	__( 'You don\'t have permission to create/modify auto push settings. Please contact your admin.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:221
+	// Reference: src/pages/settings/autoPush/index.tsx:231
 	__( 'Auto Push is a convenient feature designed to streamline your workflow by automatically sending push notifications whenever you publish or edit a post. With Auto Push, you can ensure that your audience is promptly notified of any updates or new content you create.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:233
+	// Reference: src/pages/settings/autoPush/index.tsx:243
 	// Reference: src/pages/settings/integrations/components/IntegrationModal.tsx:50
 	__( 'Watch How to Get Started', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:240
+	// Reference: src/pages/settings/autoPush/index.tsx:250
 	__( 'You have an active RSS auto push campaign for this site. Please ensure that you really want to send your posts in Push Notification.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:250
+	// Reference: src/pages/settings/autoPush/index.tsx:260
 	__( 'Auto Push', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:255
+	// Reference: src/pages/settings/autoPush/index.tsx:265
 	__( 'Automatically send a push notification to your subscribers every time you publish a new post.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:274
+	// Reference: src/pages/settings/autoPush/index.tsx:284
 	__( 'Use featured image from post as notification large image', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:291
+	// Reference: src/pages/settings/autoPush/index.tsx:301
 	__( 'Enable Multi-action buttons', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:296
+	// Reference: src/pages/settings/autoPush/index.tsx:306
 	__( 'Post Types', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:303
+	// Reference: src/pages/settings/autoPush/index.tsx:313
 	__( 'Select Post Types', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:310
+	// Reference: src/pages/settings/autoPush/index.tsx:320
 	__( 'Choose post types for automatic push notifications. Whenever a post is published with one of the selected post types, a push notification will be sent to the specified users.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:319
+	// Reference: src/pages/settings/autoPush/index.tsx:329
 	__( 'Roles allowed', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:329
+	// Reference: src/pages/settings/autoPush/index.tsx:339
 	__( 'Select roles…', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:336
+	// Reference: src/pages/settings/autoPush/index.tsx:346
 	__( 'Users with these roles can see PushEngage settings in the post editor (e.g. the auto-push checkbox and pre-publish checklist). Administrators always have access.', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:345
+	// Reference: src/pages/settings/autoPush/index.tsx:355
 	__( 'Notification Icon Image ', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:349
+	// Reference: src/pages/settings/autoPush/index.tsx:359
 	__( 'Use featured image from post', 'pushengage' ),
 
-	// Reference: src/pages/settings/autoPush/index.tsx:353
+	// Reference: src/pages/settings/autoPush/index.tsx:363
 	__( 'Use site icon', 'pushengage' ),
 
 	// Reference: src/pages/settings/defaultSettings/index.tsx:234
@@ -8365,73 +8410,73 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/settings/misc/index.tsx:73
 	__( 'Failed to update misc settings.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:188
+	// Reference: src/pages/settings/siteDetails/index.tsx:182
 	__( 'Site disconnected', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:189
+	// Reference: src/pages/settings/siteDetails/index.tsx:183
 	__( 'The plugin\'s API key could not be revoked on PushEngage, so it may still be active. Revoke it from the API Keys page in your PushEngage dashboard.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:201
+	// Reference: src/pages/settings/siteDetails/index.tsx:195
 	__( 'Disconnect did not finish. Please try again.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:269
+	// Reference: src/pages/settings/siteDetails/index.tsx:263
 	__( 'Site details updated successfully', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:313
+	// Reference: src/pages/settings/siteDetails/index.tsx:307
 	__( 'You don\'t have permission to create/modify settings. Please contact your admin.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:339
+	// Reference: src/pages/settings/siteDetails/index.tsx:333
 	__( 'We make it effortless for you to implement web push notifications and send push notifications, right inside the WordPress dashboard.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:346
+	// Reference: src/pages/settings/siteDetails/index.tsx:340
 	__( 'License', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:363
+	// Reference: src/pages/settings/siteDetails/index.tsx:357
 	__( 'Disconnect', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:377
+	// Reference: src/pages/settings/siteDetails/index.tsx:371
 	__( 'or', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:420
+	// Reference: src/pages/settings/siteDetails/index.tsx:414
 	__( 'Upload Your Site icon', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:437
+	// Reference: src/pages/settings/siteDetails/index.tsx:431
 	__( 'Change Image', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:452
+	// Reference: src/pages/settings/siteDetails/index.tsx:446
 	__( 'Upload Image', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:463
+	// Reference: src/pages/settings/siteDetails/index.tsx:457
 	__( 'API Key', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:468
+	// Reference: src/pages/settings/siteDetails/index.tsx:462
 	__( 'Not available', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:472
+	// Reference: src/pages/settings/siteDetails/index.tsx:466
 	__( 'This plugin uses this key automatically. PushEngage stores only a fingerprint of it, so it cannot be shown again.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:480
+	// Reference: src/pages/settings/siteDetails/index.tsx:474
 	__( 'Manage API keys', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:486
+	// Reference: src/pages/settings/siteDetails/index.tsx:480
 	__( 'Website Time Zone', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:506
+	// Reference: src/pages/settings/siteDetails/index.tsx:500
 	__( 'Geolocation', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:512
+	// Reference: src/pages/settings/siteDetails/index.tsx:506
 	__( 'This helps you personalize your website notifications based on user’s location & timezones.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:518
+	// Reference: src/pages/settings/siteDetails/index.tsx:512
 	__( 'PushEngage branding', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:532
+	// Reference: src/pages/settings/siteDetails/index.tsx:526
 	__( 'Remove "Powered By PushEngage"', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:538
+	// Reference: src/pages/settings/siteDetails/index.tsx:532
 	__( 'Toggle the switch to enable/disable the "Powered by PushEngage" label. The changes may take up to 2 minutes to reflect on your site.', 'pushengage' ),
 
-	// Reference: src/pages/settings/siteDetails/index.tsx:564
+	// Reference: src/pages/settings/siteDetails/index.tsx:558
 	__( 'The "Powered by PushEngage" label cannot be removed on the free plan. <a>Upgrade to PushEngage Pro</a> to remove it.', 'pushengage' ),
 
 	// Reference: src/pages/settings/validateSettings.ts:10
@@ -8524,76 +8569,87 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/tools/Tools.tsx:47
 	__( 'Connect PushEngage to the AI assistants and browser tools you already use.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:109
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:101
+	/* translators: %d: number of registered abilities. */
+	_n_noop( 'PushEngage publishes %d ability to the WordPress Abilities API. Any AI agent connected to this site can discover and run it — no custom integration code required.', 'PushEngage publishes %d abilities to the WordPress Abilities API. Any AI agent connected to this site can discover and run them — no custom integration code required.', 'pushengage' ),
+
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:116
 	__( 'Reachable over MCP', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:113
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:120
 	__( 'The MCP Adapter plugin is active, so agents working on this site can run these abilities at:', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:124
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:131
 	__( 'Endpoint copied to clipboard', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:145
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:147
+	// Reference: src/pages/tools/toolsCatalog.tsx:102
+	__( 'Abilities in use', 'pushengage' ),
+
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:150
+	/* translators: 1: ability name, 2: date it last ran. */
+	__( '%1$s ran on %2$s while the MCP Adapter was not serving these abilities, so an AI agent or another client already reaches them a different way. There is nothing more to set up.', 'pushengage' ),
+
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:154
+	__( 'A PushEngage ability', 'pushengage' ),
+
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:170
 	__( 'The MCP Adapter plugin is active, but this site exposes no MCP server — its default server has been disabled, usually by the mcp_adapter_create_default_server filter in code or another plugin. Agents cannot reach these abilities until that server is re-enabled.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:157
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:182
 	__( 'Registered, but not reachable by agents yet', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:161
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:186
 	__( 'These abilities need a bridge before an AI agent can run them. The MCP Adapter, a free plugin from the WordPress AI team, exposes them automatically once activated — no configuration needed.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:180
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:205
 	__( 'The MCP Adapter is installed, but only a network administrator can activate it on this site.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:188
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:213
 	__( 'It is not on the WordPress plugin directory yet, so download the latest release and upload it under Plugins → Add New → Upload Plugin.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:198
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:223
 	__( 'Get MCP Adapter', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:209
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:234
 	__( 'Available abilities', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:214
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:239
 	__( 'Agent JSON copied to clipboard', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:217
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:242
 	__( 'Copy JSON for agents', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:222
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:247
 	__( 'No abilities registered.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:245
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:270
 	__( 'Write', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:260
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:285
 	__( 'Abilities marked "Write" can change your account — sending notifications, creating segments or updating settings. Everything runs as the logged-in WordPress administrator.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:267
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:292
 	__( 'These abilities cover this WordPress site. To manage your whole PushEngage account from Claude Desktop or Cursor instead, use the PushEngage MCP Server.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:41
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:43
 	__( 'Status check failed', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:42
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:44
 	__( 'We could not check the Abilities API and MCP Adapter status on this site. Reload the page to try again.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:55
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:57
 	__( 'The WordPress Abilities API lets plugins publish their features as structured, machine-readable capabilities that AI agents can discover and run.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:63
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:65
 	__( 'Not available on this site', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:66
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:68
 	/* translators: 1: required WP version, 2: current WP version. */
 	__( 'The Abilities API requires WordPress %1$s or later. This site is running WordPress %2$s.', 'pushengage' ),
 
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:81
+	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:83
 	__( 'Update WordPress', 'pushengage' ),
-
-	// Reference: src/pages/tools/components/AbilitiesDetail.tsx:94
-	/* translators: %d: number of registered abilities. */
-	_n_noop( 'PushEngage publishes %d ability to the WordPress Abilities API. Any AI agent connected to this site can discover and run it — no custom integration code required.', 'PushEngage publishes %d abilities to the WordPress Abilities API. Any AI agent connected to this site can discover and run them — no custom integration code required.', 'pushengage' ),
 
 	// Reference: src/pages/tools/components/McpDetail.tsx:100
 	__( 'This runs on your own machine and works against your whole PushEngage account — separate from the Abilities API on this card list, which exposes only this WordPress site to agents already working on it.', 'pushengage' ),
@@ -8700,74 +8756,78 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/tools/components/SkillsDetail.tsx:95
 	__( 'Install in Claude Code', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:100
+	// Reference: src/pages/tools/toolsCatalog.tsx:108
 	__( 'MCP Adapter active', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:102
+	// Reference: src/pages/tools/toolsCatalog.tsx:110
 	__( 'MCP Adapter inactive', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:104
+	// Reference: src/pages/tools/toolsCatalog.tsx:112
 	__( 'MCP Adapter not installed', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:118
+	// Reference: src/pages/tools/toolsCatalog.tsx:127
+	/* translators: %s: date a PushEngage ability last ran. */
+	__( 'A PushEngage ability last ran on %s, without the MCP Adapter.', 'pushengage' ),
+
+	// Reference: src/pages/tools/toolsCatalog.tsx:135
 	__( 'Abilities are registered but no agent can reach them yet — the MCP Adapter is active, but its MCP server is disabled.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:124
+	// Reference: src/pages/tools/toolsCatalog.tsx:141
 	__( 'Abilities are registered but no agent can reach them yet — activate the MCP Adapter plugin.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:128
+	// Reference: src/pages/tools/toolsCatalog.tsx:145
 	__( 'Abilities are registered but no agent can reach them yet — add the free MCP Adapter plugin.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:140
+	// Reference: src/pages/tools/toolsCatalog.tsx:157
 	__( 'PushEngage MCP Server', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:141
+	// Reference: src/pages/tools/toolsCatalog.tsx:158
 	__( 'Connect Claude Desktop, Claude Code or Cursor to your PushEngage account and manage campaigns in plain language.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:152
+	// Reference: src/pages/tools/toolsCatalog.tsx:169
 	__( 'Skills', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:153
+	// Reference: src/pages/tools/toolsCatalog.tsx:170
 	__( 'Teach your AI agents PushEngage workflows like mobile SDK installation, troubleshooting and campaign setup.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:159
+	// Reference: src/pages/tools/toolsCatalog.tsx:176
 	__( 'Available', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:164
+	// Reference: src/pages/tools/toolsCatalog.tsx:181
 	__( 'Chrome Extension', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:165
+	// Reference: src/pages/tools/toolsCatalog.tsx:182
 	__( 'Send and manage your push campaigns right from your browser with the PushEngage Chrome extension.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:170
+	// Reference: src/pages/tools/toolsCatalog.tsx:187
 	__( 'Coming soon', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:39
+	// Reference: src/pages/tools/toolsCatalog.tsx:41
 	__( 'Connect AI agents', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:40
+	// Reference: src/pages/tools/toolsCatalog.tsx:42
 	__( 'Let Claude, Cursor and ChatGPT run your push campaigns from inside WordPress.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:47
+	// Reference: src/pages/tools/toolsCatalog.tsx:49
 	__( 'Browser tools', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:48
+	// Reference: src/pages/tools/toolsCatalog.tsx:50
 	__( 'Send and manage campaigns without opening wp-admin.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:61
+	// Reference: src/pages/tools/toolsCatalog.tsx:63
 	__( 'Abilities API', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:62
+	// Reference: src/pages/tools/toolsCatalog.tsx:64
 	__( 'Your PushEngage account, exposed to WordPress as native abilities that AI agents can read and act on.', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:73
+	// Reference: src/pages/tools/toolsCatalog.tsx:75
 	__( 'Status unavailable', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:80
+	// Reference: src/pages/tools/toolsCatalog.tsx:82
 	/* translators: %s: required WordPress version. */
 	__( 'Needs WordPress %s+', 'pushengage' ),
 
-	// Reference: src/pages/tools/toolsCatalog.tsx:91
+	// Reference: src/pages/tools/toolsCatalog.tsx:93
 	/* translators: %d: number of registered abilities. */
 	_n_noop( 'Active · %d ability', 'Active · %d abilities', 'pushengage' ),
 
@@ -8790,7 +8850,7 @@ $generated_i18n_strings = array(
 	// Reference: src/pages/triggeredCampaign/CreateOrEdit.tsx:281
 	__( 'New triggered campaign created.', 'pushengage' ),
 
-	// Reference: src/pages/triggeredCampaign/CreateOrEdit.tsx:296
+	// Reference: src/pages/triggeredCampaign/CreateOrEdit.tsx:304
 	__( 'Campaign name already exists in your campaign list.', 'pushengage' ),
 
 	// Reference: src/pages/triggeredCampaign/DynamicCode.tsx:363

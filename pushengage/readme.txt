@@ -4,7 +4,7 @@ Tags: push notifications, web push notifications, woocommerce, cart abandonment,
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.3.1
+Stable tag: 4.3.2
 License: GNU General Public License v2.0 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -405,6 +405,13 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 == Changelog ==
 
 **Most Recent Changes:**
+= 4.3.2 =
+* NEW: WhatsApp cart reminders are now opt-in — shoppers choose at checkout (classic checkout, and block checkout on WooCommerce 8.9 or later), and you decide whether the box starts ticked. Daily per-number limits protect your WhatsApp sender from abuse.
+* Improved: Security hardening across the plugin — your PushEngage API key now stays on the server, previews and links are sanitized, and post permissions are checked before a push is saved or sent. We recommend updating.
+* Improved: Disconnecting the plugin revokes its API key from WordPress itself, so the key is not left active on PushEngage.
+* Improved: Debug logs are kept in a private folder, phone numbers in them are masked, and they are removed when the plugin is uninstalled.
+* Fix: Dashboard requests keep working on sites using plain permalinks and in tabs left open overnight.
+
 = 4.3.1 =
 * Improved: Clearer, more polished wording across the dashboard, onboarding and plan messages.
 * Fix: A temporary sign-in error no longer looks like a revoked API key, and Reconnect keeps a working key connected.
@@ -605,6 +612,9 @@ All users can post questions on the [WordPress.org support forum](https://wordpr
 * Please refer to the [PushEngage changelog](https://plugins.svn.wordpress.org/pushengage/trunk/CHANGELOG.md) for the full version history.
 
 == Upgrade Notice ==
+
+= 4.3.2 =
+Security update, recommended for all sites. Keeps your PushEngage API key on the server, hardens permissions and logs, and makes WhatsApp cart reminders opt-in at checkout.
 
 = 4.3.1 =
 Clearer wording across the plugin and more accurate API key error messages, so a temporary error never leads you to disconnect a working site.

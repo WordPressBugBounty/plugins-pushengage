@@ -75,6 +75,49 @@ class AttributesMetaSync {
 	}
 
 	/**
+	 * Whether a user meta key may be mapped to a subscriber attribute and
+	 * sent to PushEngage.
+	 *
+	 * Refuses keys that hold credentials or access data, whatever an admin
+	 * maps: underscore-prefixed (private) keys, WordPress session tokens,
+	 * capabilities and user level, and keys that look like passwords, tokens,
+	 * secrets, sessions or API keys.
+	 *
+	 * A private per-site user option is stored with the table prefix in
+	 * front (update_user_option( $id, '_stripe_customer_id' ) saves
+	 * `wp__stripe_customer_id`, or `wp_2__stripe_customer_id` on site 2 of a
+	 * network), so it no longer starts with an underscore. Those are refused
+	 * too, as are this plugin's own subscriber id records.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param string $meta_key The user meta key.
+	 * @return bool
+	 */
+	public static function is_syncable_meta_key( $meta_key ) {
+		global $wpdb;
+
+		$meta_key = (string) $meta_key;
+		$blocked  = '' === $meta_key
+			|| 0 === strpos( $meta_key, '_' )
+			|| (bool) preg_match( '/^' . preg_quote( $wpdb->base_prefix, '/' ) . '(\d+_)?_/', $meta_key )
+			|| 0 === strpos( $meta_key, SubscriberSync::INDEX_META_PREFIX )
+			|| 'pushengage_subscriber_ids' === $meta_key
+			|| in_array( $meta_key, array( 'session_tokens', 'default_password_nag', 'community-events-location', $wpdb->prefix . 'capabilities', $wpdb->prefix . 'user_level' ), true )
+			|| (bool) preg_match( '/(capabilities|user_level|session|password|passwd|passphrase|token|secret|credential|private_?key|access_?key|api[-_]?key|nonce|jwt|(^|[-_])(pass|pwd|otp|totp|seed)([-_]|$)|(^|[-_])o?auth2?([-_]|$))/i', $meta_key );
+
+		/**
+		 * Filters whether a user meta key may be synced as a subscriber attribute.
+		 *
+		 * @since 4.3.2
+		 *
+		 * @param bool   $syncable Whether the key may be synced.
+		 * @param string $meta_key The user meta key.
+		 */
+		return (bool) apply_filters( 'pushengage_syncable_user_meta_key', ! $blocked, $meta_key );
+	}
+
+	/**
 	 * Get Attribute → WP user_meta mapping from site settings.
 	 *
 	 * @since 4.1.6
@@ -92,7 +135,8 @@ class AttributesMetaSync {
 				$attr_key = trim( sanitize_text_field( (string) $attr_key ) );
 				$meta_key = trim( sanitize_text_field( (string) $meta_key ) );
 
-				if ( '' !== $attr_key && '' !== $meta_key ) {
+				// Mappings saved before 4.3.2 may name a protected key.
+				if ( '' !== $attr_key && self::is_syncable_meta_key( $meta_key ) ) {
 					$mapping[ $attr_key ] = $meta_key;
 				}
 			}

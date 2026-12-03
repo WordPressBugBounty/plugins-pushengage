@@ -179,6 +179,9 @@ class HttpAPI {
 		$args = array(
 			'method'     => ! empty( $options['method'] ) ? $options['method'] : 'GET',
 			'timeout'    => 10,
+			// Never follow redirects: the request carries a credential, and a
+			// redirect would re-send it to whatever host the Location names.
+			'redirection' => 0,
 			'headers'    => $headers,
 			'user-agent' => self::get_user_agent(),
 		);
@@ -256,6 +259,9 @@ class HttpAPI {
 		$args = array(
 			'method'     => ! empty( $options['method'] ) ? $options['method'] : 'GET',
 			'timeout'    => 10,
+			// Never follow redirects: the request carries a credential, and a
+			// redirect would re-send it to whatever host the Location names.
+			'redirection' => 0,
 			'headers'    => $headers,
 			'user-agent' => self::get_user_agent(),
 		);
@@ -334,6 +340,9 @@ class HttpAPI {
 		$args = array(
 			'method'     => ! empty( $options['method'] ) ? $options['method'] : 'GET',
 			'timeout'    => 10,
+			// Never follow redirects: the request carries a credential, and a
+			// redirect would re-send it to whatever host the Location names.
+			'redirection' => 0,
 			'headers'    => $headers,
 			'user-agent' => self::get_user_agent(),
 		);

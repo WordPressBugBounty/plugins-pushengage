@@ -64,6 +64,21 @@ class ToolsStatus {
 	const MCP_RELEASES_URL = 'https://github.com/WordPress/mcp-adapter/releases';
 
 	/**
+	 * Option holding the last successful run of a PushEngage ability.
+	 *
+	 * @var string
+	 */
+	const USAGE_OPTION = 'pushengage_abilities_last_used';
+
+	/**
+	 * Minimum seconds between usage writes, so an agent running abilities in
+	 * a loop does not turn every call into an options-table write.
+	 *
+	 * @var int
+	 */
+	const USAGE_WRITE_INTERVAL = 300;
+
+	/**
 	 * Build the full status payload for the Tools screen.
 	 *
 	 * Deliberately carries only the two live readings. Site identity (name,
@@ -94,6 +109,9 @@ class ToolsStatus {
 			'capability'        => AbstractRegistrar::REQUIRED_CAPABILITY,
 			'count'             => 0,
 			'groups'            => array(),
+			'lastUsedAt'        => null,
+			'lastUsedAbility'   => null,
+			'lastUsedViaAdapter' => null,
 		);
 
 		// The Abilities API ships in WP 6.9+. On older versions the plugin never
@@ -103,6 +121,15 @@ class ToolsStatus {
 		}
 
 		$status['supported'] = true;
+
+		$usage = get_option( self::USAGE_OPTION );
+		if ( is_array( $usage ) && ! empty( $usage['at'] ) ) {
+			$status['lastUsedAt']      = (int) $usage['at'];
+			$status['lastUsedAbility'] = isset( $usage['ability'] ) ? (string) $usage['ability'] : null;
+			// True when the MCP Adapter was serving the abilities at the time,
+			// so the run does not show that another connector reaches them.
+			$status['lastUsedViaAdapter'] = ! empty( $usage['adapter'] );
+		}
 
 		$abilities = self::get_pushengage_abilities();
 		$grouped   = array();
@@ -139,6 +166,55 @@ class ToolsStatus {
 		$status['groups'] = self::sort_groups( $grouped );
 
 		return $status;
+	}
+
+	/**
+	 * Record that a PushEngage ability just ran successfully.
+	 *
+	 * The MCP Adapter is only one way to reach abilities: other connectors
+	 * call them through the Abilities API REST routes or PHP directly, and
+	 * none of them can be detected up front. A recent run is the one signal
+	 * that holds for all of them, so the Tools screen uses it to tell an
+	 * agent is already connected.
+	 *
+	 * Hooked to `wp_after_execute_ability`, which fires only after the
+	 * ability's permission check passed and its output validated.
+	 *
+	 * @since 4.3.2
+	 *
+	 * @param string $ability_name Name of the ability that ran.
+	 * @return void
+	 */
+	public static function record_ability_usage( $ability_name ) {
+		if ( ! is_string( $ability_name ) || 0 !== strpos( $ability_name, self::ABILITY_CATEGORY . '/' ) ) {
+			return;
+		}
+
+		$now     = time();
+		$adapter = self::is_mcp_adapter_running() && null !== self::get_mcp_endpoint();
+		$usage   = get_option( self::USAGE_OPTION );
+		if ( is_array( $usage ) && ! empty( $usage['at'] ) ) {
+			// A stored time ahead of the clock (clock stepped back, database
+			// moved between hosts) must not block writes forever.
+			$elapsed      = $now - (int) $usage['at'];
+			$same_adapter = ! empty( $usage['adapter'] ) === $adapter;
+			if ( $same_adapter && $elapsed >= 0 && $elapsed < self::USAGE_WRITE_INTERVAL ) {
+				return;
+			}
+		}
+
+		// `adapter` records whether the MCP Adapter was serving the abilities
+		// when this ran. The hook cannot tell which client made the call, so a
+		// run counts as proof of another connector only when it was not.
+		update_option(
+			self::USAGE_OPTION,
+			array(
+				'at'      => $now,
+				'ability' => $ability_name,
+				'adapter' => $adapter,
+			),
+			false
+		);
 	}
 
 	/**
